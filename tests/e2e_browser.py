@@ -117,8 +117,81 @@ def open_lesson(page, server_for, lesson, lang=None):
     return Play(page, frame, lesson)
 
 
+def next_page(game):
+    """Next on a Learn page; if the page has a turn, its questions answered right, back to the next page (or, after
+    the last page's turn, on to what comes next: Try, or the ready-for-the-check screen)."""
+    turn = game.text("#learn-next") == "Your turn"
+    game.click("#learn-next")
+    while turn:
+        game.wait_for(ITEM_READY + " || !document.getElementById('learn').hidden || " + AFTER)
+        if not game.js("!document.getElementById('learn').hidden || !document.getElementById('after').hidden"
+                       " || document.getElementById('phase').textContent !== 'Your turn'"):
+            kolibri_play.do_item(game)
+        else:
+            break
+
+
+def play_try(game):
+    """One rhythm in Try, tapped right, its buttons left as they are (do_item goes on to another)."""
+    game.wait_for(ITEM_READY)
+    game.click("#tap-start")
+    game.wait_for("document.getElementById('work').hasAttribute('data-notes')")
+    game.js(kolibri_play.AUTOPLAY)
+    game.wait_for(AFTER, 40)
+    game.js("document.getElementById('work').removeAttribute('data-notes')")
+    return game.text("#feedback")
+
+
+def turns(page, server_for, shots):
+    """Your turn: a Learn page's own questions, the page's words shown above them, unscored (a wrong answer is
+    tried again), then the next page; Back to the lesson goes back to the page. A lesson about knowing something
+    has no Practise: after its last page's turn, it's ready for the check. A lesson that plays has Try after."""
+    game = open_lesson(page, server_for, "staff-1")
+    game.wait_for("!document.getElementById('learn').hidden")
+    first_words = game.text("#learn-text")[:30]
+    assert game.text("#learn-next") == "Your turn", game.text("#learn-next")
+    game.click("#learn-next")
+    game.wait_for(ITEM_READY)
+    assert game.text("#phase") == "Your turn" and game.text("#progress") == "1 of 1", (game.text("#phase"), game.text("#progress"))
+    assert game.text("#turn-text").startswith(first_words), game.text("#turn-text")
+    want = game.js("document.getElementById('music').getAttribute('data-answer')")
+    assert want == "line", "page 1 is about lines"
+    game.click("#answers button.answer:not([data-answer='line'])")
+    game.wait_for("document.getElementById('feedback').textContent.indexOf('Not quite') === 0")
+    assert game.js("document.querySelector('#answers button.answer[disabled]') !== null"), "the wrong answer is crossed off"
+    assert game.js("document.getElementById('learn').hidden"), "and the question stays, to try again"
+    shot(page, shots, "your-turn")
+    game.click("#answers button.answer[data-answer='line']")
+    game.wait_for("!document.getElementById('learn').hidden")
+    assert game.text("#learn-progress") == "Page 2 of 4", game.text("#learn-progress")
+    game.click("#learn-next")                                       # page 2's turn, then back to page 2
+    game.wait_for(ITEM_READY)
+    game.click("#quit")
+    game.wait_for("!document.getElementById('learn').hidden")
+    assert game.text("#learn-progress") == "Page 2 of 4", game.text("#learn-progress")
+
+    game = open_lesson(page, server_for, "treble-2")               # one page, with a turn: then the check
+    game.wait_for("!document.getElementById('learn').hidden")
+    next_page(game)
+    game.wait_for(AFTER)
+    assert game.text("#question") == "That's everything this lesson teaches. Ready for the check?", game.text("#question")
+    game.click("#go-on")
+    game.wait_for(ITEM_READY)
+    assert game.text("#phase") == "Check" and game.js("document.getElementById('turn-text').hidden")
+
+    game = open_lesson(page, server_for, "rhythm-3")               # turns, then Try (it plays)
+    game.wait_for("!document.getElementById('learn').hidden")
+    while game.text("#learn-next") != "Practise":
+        next_page(game)
+    game.click("#learn-next")
+    game.wait_for(ITEM_READY)
+    assert game.text("#phase") == "Practise" and game.text("#progress") == "Try 1"
+    assert game.js("!document.getElementById('tap-box').hidden"), "Try is rhythms only"
+
+
 def learn_and_try(page, server_for, shots):
-    """Rhythm 1 the whole way: every Learn page (with Listen), every Try exercise, then the check."""
+    """Rhythm 1 the whole way: every Learn page (with Listen); Try, one rhythm at a time (one missed, Try this
+    again, then another), told after two good ones that they're ready; then the check."""
     game = open_lesson(page, server_for, "rhythm-1")
     game.wait_for("!document.getElementById('learn').hidden")
     pages = 0
@@ -132,20 +205,24 @@ def learn_and_try(page, server_for, shots):
             shot(page, shots, "learn-listen")
         game.click("#learn-next")
     assert pages == 3
-    assert "Practise" in game.text("#phase")
+    assert "Practise" in game.text("#phase") and game.text("#progress") == "Try 1", game.text("#progress")
     # Try: one exercise not tapped at all, then again, right.
     game.wait_for(ITEM_READY)
     game.click("#tap-start")
     game.wait_for(AFTER, 40)
     assert "0 of 8" in game.text("#feedback"), game.text("#feedback")
     assert game.text("#marks").count("✗") == 8
+    assert game.text("#go-on") == "Another one" and game.js("!document.getElementById('to-check').hidden")
     shot(page, shots, "try-missed")
     game.click("#again-tap")
-    for _ in range(2):                 # Try: two rhythms (the first again, then the second)
-        said = kolibri_play.do_item(game)
-        assert "8 of 8 notes right" in said, said
-    assert game.wait_for("document.getElementById('go-on').textContent === 'Start the check'")
-    game.click("#go-on")
+    said = play_try(game)              # the first again: one good one
+    assert "8 of 8 notes right" in said and "ready" not in said, said
+    game.click("#go-on")               # another one
+    assert game.text("#progress") == "Try 2", game.text("#progress")
+    said = play_try(game)              # two good ones: ready
+    assert said.endswith("You're ready for the check."), said
+    assert game.js("!document.getElementById('to-check').hidden")
+    game.click("#to-check")
     game.wait_for(ITEM_READY)
     assert "Check" in game.text("#phase")
     for _ in range(4):                 # Check: four rhythms
@@ -171,13 +248,13 @@ def check_lessons(page, server_for, shots, lessons):
 
 
 def staff_lesson(page, server_for, shots):
-    """Lines and spaces the whole way: the Learn pages (the piano drawing what's played on the staff), Try (a
-    wrong answer, a hint, then the right one), and a check at 100%."""
+    """Lines and spaces the whole way: the Learn pages and their turns (the piano drawing what's played on the
+    staff on the last), then straight to the check, at 100%."""
     game = open_lesson(page, server_for, "staff-1")
     game.wait_for("!document.getElementById('learn').hidden")
     assert game.frame.locator("#learn-music svg").count() == 1, "a staff on the first page"
-    while game.js("document.getElementById('learn-next').textContent") != "Practise":
-        game.click("#learn-next")
+    while game.js("document.getElementById('learn-next').textContent") != "Start the check":
+        next_page(game)
     assert game.js("!document.getElementById('piano').hidden"), "the last page has a piano"
     game.click("#piano .key[data-midi='67']")                       # G4: the second line
     assert "G" in game.js("document.getElementById('learn-music').getAttribute('data-abc')"), "the key shows on the staff"
@@ -185,18 +262,7 @@ def staff_lesson(page, server_for, shots):
     shot(page, shots, "staff-mirror")
     game.click("#learn-next")
     game.wait_for(ITEM_READY)
-    assert "Practise" in game.text("#phase")
-    want = game.js("document.getElementById('music').getAttribute('data-answer')")
-    game.click("#answers button.answer:not([data-answer='%s'])" % want)
-    game.wait_for("document.getElementById('feedback').textContent.indexOf('Not quite') === 0")
-    assert game.js("document.querySelector('#answers button.answer[disabled]') !== null"), "the wrong answer is crossed off"
-    game.click("#answers button.answer[data-answer='%s']" % want)
-    game.wait_for("document.getElementById('feedback').textContent === 'Right!'")
-    game.page.wait_for_timeout(900)
-    for _ in range(2):
-        kolibri_play.do_item(game)
-    assert game.wait_for("document.getElementById('go-on').textContent === 'Start the check'")
-    game.click("#go-on")
+    assert "Check" in game.text("#phase"), "no Practise: the turns were the practice"
     for _ in range(6):
         said = kolibri_play.do_item(game)
         assert said == "Right!", said
@@ -232,7 +298,7 @@ def show_me(page, server_for, shots):
     heard = game.js("heard")
     assert len(heard) == 2 and heard[1][1] - heard[0][1] > 400, "a half step's two notes one after another: %s" % heard
     for _ in range(3):
-        game.click("#learn-next")
+        next_page(game)
     game.click("#show-me")
     assert game.wait_for("document.querySelector('#learn-music .abcjs-note.now') !== null", 5), "a staff note lit"
     shot(page, shots, "staff-show-me")
@@ -329,7 +395,7 @@ def clef_letters(page, server_for, shots):
     game = open_lesson(page, server_for, "treble-7")
     game.wait_for("!document.getElementById('learn').hidden")
     for _ in range(2):
-        game.click("#learn-next")
+        next_page(game)
     assert game.js("document.querySelector('.piano-top').hidden"), "no letters, so no letter range, on a Learn page"
     assert game.text("#piano .key[data-midi='60']") == "C", game.text("#piano .key[data-midi='60']")
     assert game.js("!document.querySelector('.piano-hint').hidden"), "the line saying the letter keys play it"
@@ -547,6 +613,7 @@ def main():
                 ("menu", lambda: check_menu(page, shots)),
                 ("play-steps", lambda: testing.play_steps(page, server_for("rhythm-2"), ROOT, shots=shots)),
                 ("learn-and-try", lambda: learn_and_try(page, server_for, shots)),
+                ("turns", lambda: turns(page, server_for, shots)),
                 ("lessons", lambda: check_lessons(page, server_for, shots,
                                                   ["rhythm-3", "rhythm-5", "rhythm-6", "rhythm-7", "rhythm-8", "rhythm-r"])),
                 ("mouse-on-button", lambda: check_mouse_on_button(page, server_for)),

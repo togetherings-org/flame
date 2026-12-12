@@ -377,6 +377,34 @@ test("the clef lessons 1 to 4 bring two new notes each, and never a note again a
   });
 });
 
+test("Your turn: every Learn page's questions are about the lesson, made right, and the two clef paths match", function () {
+  var random = R.seeded(5);
+  Object.keys(L.TURNS).forEach(function (id) {
+    var lesson = L.find(id), turns = L.TURNS[id];
+    assert.strictEqual(turns.length, lesson.learn.length, id + ": a turn (or null) for each Learn page");
+    turns.forEach(function (turn) {
+      (turn || []).forEach(function (q) {
+        assert.ok(lesson.questions.indexOf(q[0]) >= 0, id + " asks " + q[0] + ", a kind the lesson has");
+        if (q[0] === "value") { assert.ok(R.BEATS[q[1]] > 0, id + " " + q[1]); return; }
+        if (q[0] === "bar") { assert.ok([-1, 0, 1].indexOf(q[1]) >= 0, id); return; }
+        var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: L.STAFF[lesson.clef], asks: lesson.asks } : null;
+        if (ctx && q[0] !== "staffhalf") assert.ok(lesson.notes.indexOf(q[1]) >= 0, id + ": " + q[1] + " is taught by then");
+        for (var k = 0; k < 20; k++) {
+          var made = Q.make(q[0], q[1], random, lesson.names, ctx), what = id + " " + JSON.stringify(made);
+          if (made.options) assert.ok(made.options.map(String).indexOf(String(made.answer)) >= 0, what);
+          if (made.example) assert.ok(made.answer.ok(made.example), what);
+        }
+      });
+    });
+  });
+  for (var n = 1; n <= 7; n++) {
+    var kinds = function (id) { return L.TURNS[id].map(function (t) { return (t || []).map(function (q) { return q[0]; }).join(); }); };
+    assert.deepStrictEqual(kinds("treble-" + n), kinds("bass-" + n), "lesson " + n + "'s turns");
+  }
+  // Reviews and the Playing lessons have no turns: reviews have no Learn pages, and playing is practised in Try.
+  L.LESSONS.forEach(function (l) { if (l.review || l.kind === "play") assert.ok(!L.TURNS[l.id], l.id); });
+});
+
 test("Playing: every lesson's tunes stay in the hand, start on C, E or G, end on C, and move by steps and skips", function () {
   var random = R.seeded(7);
   L.LESSONS.filter(function (l) { return l.kind === "play"; }).forEach(function (lesson) {

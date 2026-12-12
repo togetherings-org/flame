@@ -10,9 +10,10 @@
      rhythm     what its rhythms are made of: {groups, must, beats (in a bar), meter, bpm, tie}
      hold       letting go of a long note (2 beats or more) too soon counts
      counting   what the counting shows as it plays: "beats" (1 2 3 4) or "halves" (1 and 2 and)
-     questions  the kinds of question in Try and Check, besides tapping: "bar" (how many beats in this bar),
+     questions  the kinds of question (Your turn and Check), besides tapping: "bar" (how many beats in this bar),
                 "value" (how many beats does this note or rest last)
-     practise   how many questions and rhythms to tap Try has (a review has none: it goes straight to its check)
+     (Try has no count: one rhythm at a time, as many as the learner likes. The questions are practised on the
+     Learn pages: see TURNS below. A review has no Learn pages: it goes straight to its check.)
      check      how many questions and rhythms to tap Check has */
 (function (root) {
   "use strict";
@@ -26,7 +27,7 @@
 
   var LESSONS = [
     { id: "rhythm-1", name: "lesson.rhythm-1", next: "rhythm-2", counting: "beats", questions: [],
-      practise: { questions: 0, taps: 2 }, check: { questions: 0, taps: 4 },
+      check: { questions: 0, taps: 4 },
       rhythm: spec(FOUR, { groups: ["q"], bpm: 80, tempos: [70, 80, 90, 100, 76] }),
       learn: [
         { text: "learn.rhythm-1.1", example: { bars: [["q", "q", "q", "q"], ["q", "q", "q", "q"]], meter: "4/4", bpm: 80, clicksOnly: true } },
@@ -34,7 +35,7 @@
         { text: "learn.tapping" }
       ] },
     { id: "rhythm-2", name: "lesson.rhythm-2", next: "rhythm-3", counting: "beats", questions: ["bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q"], bpm: 80 }),
       learn: [
         { text: "learn.rhythm-2.1", example: { bars: [["q", "q", "q", "q"]], meter: "4/4", bpm: 80 } },
@@ -42,7 +43,7 @@
         { text: "learn.rhythm-2.3" }
       ] },
     { id: "rhythm-3", name: "lesson.rhythm-3", next: "rhythm-4", counting: "beats", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q", "h"], must: ["h"], bpm: 80 }),
       learn: [
         { text: "learn.rhythm-3.1", example: { bars: [["h", "h"]], meter: "4/4", bpm: 80 } },
@@ -50,35 +51,35 @@
         { text: "learn.holding" }
       ] },
     { id: "rhythm-4", name: "lesson.rhythm-4", next: "rhythm-5", counting: "beats", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q", "h", "w"], must: ["w"], bpm: 80 }),
       learn: [
         { text: "learn.rhythm-4.1", example: { bars: [["w"], ["h", "h"]], meter: "4/4", bpm: 80 } },
         { text: "learn.rhythm-4.2", example: { bars: [["h", "q", "q"], ["w"]], meter: "4/4", bpm: 80 } }
       ] },
     { id: "rhythm-5", name: "lesson.rhythm-5", next: "rhythm-6", counting: "beats", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q", "h", "rq", "rh", "rw"], must: ["rq", "rh"], bpm: 80 }),
       learn: [
         { text: "learn.rhythm-5.1", example: { bars: [["q", "rq", "q", "rq"], ["q", "q", "rh"]], meter: "4/4", bpm: 80 } },
         { text: "learn.rhythm-5.2", example: { bars: [["h", "q", "q"], ["rw"]], meter: "4/4", bpm: 80 } }
       ] },
     { id: "rhythm-6", name: "lesson.rhythm-6", next: "rhythm-7", counting: "halves", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q", "ee", "h", "rq"], must: ["ee"], bpm: 66 }),
       learn: [
         { text: "learn.rhythm-6.1", example: { bars: [["e", "e", "e", "e", "e", "e", "e", "e"]], meter: "4/4", bpm: 66 } },
         { text: "learn.rhythm-6.2", example: { bars: [["q", "e", "e", "q", "e", "e"], ["e", "e", "q", "h"]], meter: "4/4", bpm: 66 } }
       ] },
     { id: "rhythm-7", name: "lesson.rhythm-7", next: "rhythm-8", counting: "halves", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(THREE, { groups: ["q", "h", "dh", "ee", "rq"], must: ["dh", "h"], bpm: 80 }),
       learn: [
         { text: "learn.rhythm-7.1", example: { bars: [["q", "q", "q"], ["q", "q", "q"]], meter: "3/4", bpm: 80 } },
         { text: "learn.rhythm-7.2", example: { bars: [["dh"], ["h", "q"]], meter: "3/4", bpm: 80 } }
       ] },
     { id: "rhythm-8", name: "lesson.rhythm-8", next: "rhythm-r", counting: "halves", hold: true, questions: ["value", "bar"],
-      practise: { questions: 1, taps: 1 }, check: { questions: 2, taps: 3 },
+      check: { questions: 2, taps: 3 },
       rhythm: spec(FOUR, { groups: ["q", "h", "ee", "dqe"], must: ["dqe"], tie: true, bpm: 66 }),
       learn: [
         { text: "learn.rhythm-8.1", example: { bars: [["dq", "e", "q", "q"], ["dq", "e", "h"]], meter: "4/4", bpm: 66 } },
@@ -101,7 +102,7 @@
   // Try and Check. names: the note names taught so far; newNames: the ones this lesson asks most about.
   function notes(id, name, next, questions, learn, more) {
     var lesson = { id: id, name: name, next: next, kind: "notes", questions: questions, learn: learn,
-      practise: { questions: 3 }, check: { questions: 6 }, piano: true, names: [], newNames: [] };
+      check: { questions: 6 }, piano: true, names: [], newNames: [] };
     Object.keys(more || {}).forEach(function (k) { lesson[k] = more[k]; });
     return lesson;
   }
@@ -153,7 +154,7 @@
     ], { names: ALL }),
     notes("staff-r", "lesson.staff-r", "treble-1", ["linespace", "whichline", "higher", "stepskip", "playstep",
       "whichgroup", "findname", "namekey", "halfwhole", "playhalf", "playacc", "nameblack"], [], {
-      review: true, practise: { questions: 0 }, check: { questions: 12 }, names: ALL, newNames: ALL })
+      review: true, check: { questions: 12 }, names: ALL, newNames: ALL })
   );
 
   // ---- The treble clef and the bass clef: two paths side by side, each lesson's purpose and pace the same as its
@@ -210,7 +211,7 @@
       { text: "learn.mirror_clef", example: { notes: [], piano: true, mirror: true } }
     ]),
     clef("treble-r", "lesson.treble-r", "play-t1", T, span("A3", "C6"), span("A3", "C6"), ["readname", "readplay", "findnote", "staffhalf"], T_WIDE, [],
-      { review: true, practise: { questions: 0 }, check: { questions: 10 } }),
+      { review: true, check: { questions: 10 } }),
 
     // New notes in lessons 1 to 4: two each (F and middle C; B and A; G and E; D and C)
     clef("bass-1", "lesson.bass-1", "bass-2", B, ["F3", "C4"], ["F3", "C4"], ["findnote", "readplay", "readname"], B_RANGE, [
@@ -244,7 +245,7 @@
       { text: "learn.mirror_clef", example: { notes: [], piano: true, mirror: true } }
     ]),
     clef("bass-r", "lesson.bass-r", "play-b1", B, span("E2", "E4"), span("E2", "E4"), ["readname", "readplay", "findnote", "staffhalf"], B_WIDE, [],
-      { review: true, practise: { questions: 0 }, check: { questions: 10 } })
+      { review: true, check: { questions: 10 } })
   );
 
   // ---- Playing (in the learner's clef): tunes read from the staff and played on the piano, with one hand on five
@@ -256,7 +257,7 @@
   //          hold (long notes must be held)}
   //   learn  pages as the clef lessons'; an example with a tune ({tune: {bars, pitches, meter, bpm}}) can be
   //          shown note by note (Show me, untimed lessons) or played with its count-in (Listen)
-  //   practise / check  {tunes: how many}
+  //   check  {tunes: how many} (Try: one tune at a time, as many as the learner likes)
   function octave(names, o) { return names.map(function (n) { return n.replace(/\d$/, String(o)); }); }
   function play(c, n, next, tunes, learn, more) {
     var clefName = c === "t" ? T : B, o = c === "t" ? 4 : 3;
@@ -270,7 +271,7 @@
         else if (ex && ex.notes) out.example = { notes: octave(ex.notes, o), labels: ex.labels, play: true, piano: true };
         return out;
       }),
-      practise: { tunes: 1 }, check: { tunes: 3 } };
+      check: { tunes: 3 } };
     return more ? spec(lesson, more) : lesson;
   }
   var HAND = ["C4", "D4", "E4", "F4", "G4"], HAND_LABELS = ["note.C", "note.D", "note.E", "note.F", "note.G"];
@@ -302,8 +303,8 @@
         { text: "learn.play-4.1", example: { tune: { bars: [["q", "q", "q", "rq"], ["h", "rh"]], meter: "4/4", bpm: 72,
           pitches: ["C4", "E4", "D4", "C4"] } } },
         { text: "learn.play-4.2" }
-      ], { practise: { tunes: 1 }, check: { tunes: 2 } }),
-      play(c, "r", "keys-1", REVIEW_TUNES, [], { review: true, practise: { tunes: 0 }, check: { tunes: 4 } })
+      ], { check: { tunes: 2 } }),
+      play(c, "r", "keys-1", REVIEW_TUNES, [], { review: true, check: { tunes: 4 } })
     );
   });
 
@@ -315,7 +316,48 @@
     return null;
   }
 
-  var Lessons = { LESSONS: LESSONS, STAFF: STAFF, find: find };
+  // ---- Your turn: a question or two at the end of a Learn page, about that page only, unscored, with the page's
+  // words still shown. Lessons about knowing something (rhythm's note values and bars, the staff, the clefs) have
+  // no Practise of their own: the turns are it, then the Check. Each turn is [kind, want], as js/staffq.js's
+  // make() (or game.js's rhythm questions: ["value", a note value], ["bar", beats more or fewer than a whole bar])
+  // takes them. null: no turn on that page (a page to play with, or one that teaches nothing to ask about).
+  var TURNS = {
+    "rhythm-2": [null, [["bar", 0], ["bar", -1]], null],
+    "rhythm-3": [[["value", "h"]], [["bar", 0]], null],
+    "rhythm-4": [[["value", "w"]], [["bar", 1]]],
+    "rhythm-5": [[["value", "rq"]], [["value", "rw"], ["bar", 0]]],
+    "rhythm-6": [[["bar", 0]], [["bar", 1]]],
+    "rhythm-7": [[["bar", 0]], [["value", "dh"]]],
+    "rhythm-8": [[["value", "dq"]], [["bar", 0]]],
+    "staff-1": [[["linespace", "line"]], [["linespace", "space"]], [["whichline", 4], ["whichline", 3]], null],
+    "staff-2": [[["higher", "higher"]], [["higher", "lower"]], [["direction", "up"]]],
+    "staff-3": [[["stepskip", "step"]], [["stepskip", "skip"]], [["playstep", "step-up"], ["playstep", "skip-down"]]],
+    "staff-4": [[["group", 2], ["group", 3]], [["whichgroup", 3]]],
+    "staff-5": [[["findname", "C"]], [["middlec", 60]], [["namekey", "D"], ["findname", "E"]]],
+    "staff-6": [[["findname", "F"], ["namekey", "A"]], [["namekey", "B"]]],
+    "staff-7": [[["halfwhole", "half"]], [["halfwhole", "whole"]], [["playhalf", "half-up"]], null],
+    "staff-8": [[["playacc", "sharp"]], [["playacc", "flat"]], [["nameblack", "flat"]], [["playacc", "natural"]], null],
+    "treble-1": [[["readplay", "G4"]], [["findnote", "G4"]], [["readplay", "C4"], ["readname", "C4"]], null],
+    "treble-2": [[["readname", "D4"], ["readplay", "E4"]]],
+    "treble-3": [[["readname", "F4"]], [["readplay", "A4"], ["staffhalf", "half"]]],
+    "treble-4": [[["readname", "B4"], ["readplay", "C5"]], [["staffhalf", "half"]]],
+    "treble-5": [[["readplay", "F4"]], [["staffhalf", "half"], ["staffhalf", "whole"]]],
+    "treble-6": [[["readname", "D5"], ["readplay", "F5"]], [["readname", "E5"]]],
+    "treble-7": [[["readplay", "A3"], ["readname", "B3"]], [["readplay", "A5"], ["readname", "C6"]], null],
+    "bass-1": [[["readplay", "F3"]], [["findnote", "F3"]], [["readplay", "C4"], ["readname", "C4"]], null],
+    "bass-2": [[["readname", "B3"], ["readplay", "A3"]]],
+    "bass-3": [[["readname", "G3"]], [["readplay", "E3"], ["staffhalf", "half"]]],
+    "bass-4": [[["readname", "D3"], ["readplay", "C3"]], [["staffhalf", "whole"]]],
+    "bass-5": [[["readplay", "G3"]], [["staffhalf", "half"], ["staffhalf", "whole"]]],
+    "bass-6": [[["readname", "A2"], ["readplay", "G2"]], [["readname", "B2"]]],
+    "bass-7": [[["readplay", "E2"], ["readname", "F2"]], [["readplay", "D4"], ["readname", "E4"]], null]
+  };
+  Object.keys(TURNS).forEach(function (id) {
+    var lesson = find(id);
+    TURNS[id].forEach(function (turn, i) { if (turn) lesson.learn[i].turn = turn; });
+  });
+
+  var Lessons = { LESSONS: LESSONS, STAFF: STAFF, find: find, TURNS: TURNS };
   if (typeof module !== "undefined" && module.exports) module.exports = Lessons;
   else root.FlameLessons = Lessons;
 })(this);

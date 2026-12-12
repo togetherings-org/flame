@@ -12,7 +12,7 @@ French.
 
 ## Lessons so far
 
-Each lesson is its own zip: in Kolibri, its own resource. Each teaches one thing, lets you practise it, then checks
+Each lesson is its own zip: in Kolibri, its own resource. Each teaches one thing, with a question or two after each page to try it (and, for rhythms and tunes, as many to play as you like), then checks
 it; 80% in the check passes. On the website, a menu lists them.
 
 **Rhythm**
