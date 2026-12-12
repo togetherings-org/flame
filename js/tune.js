@@ -14,23 +14,26 @@
   var MOVES = [-2, -1, -1, -1, 0, 1, 1, 1, 2];
 
   /** A tune for a lesson. spec: {notes: names it may use, low to high (a hand position: "C4" to "G4"), groups,
-      must, beats, meter (as js/rhythm.js's makeRhythm), bars: how many}. Every bar has a note in it. It starts on
-      the first, third or fifth note (C, E or G), ends on the first (C, home), and uses at least three different
-      notes. */
+      must, beats, meter (as js/rhythm.js's makeRhythm), bars: how many, home and starts}. Every bar has a note in
+      it. It starts on one of `starts` (the hand's notes, counted from 0: the first, third or fifth, C, E or G, if
+      not given), ends on `home` (the first, C, if not given), and uses at least three different notes. A key
+      lesson's hand is the key's 4th to 8th notes (G major: C D E F♯ G), so it has the key's new sharp or flat,
+      and its home is the key note at the top. */
   function make(spec, random) {
-    var top = spec.notes.length - 1;
+    var top = spec.notes.length - 1, home = spec.home === undefined ? 0 : spec.home;
+    var starts = spec.starts || [0, 2, 4];
     for (var tries = 0; tries < 500; tries++) {
       var bars = R.makeRhythm(spec, spec.bars, random);
       if (bars.some(function (bar) { return bar.every(function (code) { return R.symbol(code).rest; }); })) continue;
-      var count = R.notes(bars).length, at = [0, 2, 4].filter(function (i) { return i <= top; });
+      var count = R.notes(bars).length, at = starts.filter(function (i) { return i <= top; });
       var walk = [at[Math.floor(random() * at.length)]];
       while (walk.length < count - 1) {
         var to = walk[walk.length - 1] + MOVES[Math.floor(random() * MOVES.length)];
         if (to >= 0 && to <= top) walk.push(to);
       }
       if (count > 1) {
-        if (walk[walk.length - 1] > 2) continue;              // home is a step or a skip away
-        walk.push(0);
+        if (Math.abs(walk[walk.length - 1] - home) > 2) continue;   // home is a step or a skip away
+        walk.push(home);
       }
       var used = walk.filter(function (w, i) { return walk.indexOf(w) === i; }).length;
       if (count > 2 && used < 3) continue;
@@ -40,18 +43,24 @@
   }
 
   /** The tune in ABC notation on a clef's staff ("treble" or "bass"), in L:1/8 lengths, two bars to a line (so
-      the notes stay big enough to read on a phone). */
-  function toAbc(tune, clef) {
-    var k = 0, body = "";
+      the notes stay big enough to read on a phone). key: its key signature ("G"; C major if not given), with a
+      sign only on notes the key and the bar don't already give (js/music.js's spell). */
+  function toAbc(tune, clef, key) {
+    var k = 0, j = 0, body = "", marked = [];
+    tune.bars.forEach(function (bar) {
+      bar.forEach(function (code) { if (!R.symbol(code).rest) marked.push(tune.pitches[j++]); });
+      marked.push("|");
+    });
+    var written = M.spell(marked, key || "C").filter(function (x) { return x !== "|"; });
     tune.bars.forEach(function (bar, i) {
       body += bar.map(function (code) {
         var s = R.symbol(code), len = String(s.beats * 2);
         if (s.rest) return "z" + len;
-        return M.abc(tune.pitches[k++]) + len;
+        return written[k++] + len;
       }).join(" ");
       if (i < tune.bars.length - 1) body += i % 2 === 1 ? " |\n" : " | ";   // two bars to a line
     });
-    return "X:1\nM:" + tune.meter + "\nL:1/8\n%%stretchlast 1\n%%staffsep 14\nK:C clef=" + clef + "\n" + body + " |]\n";
+    return "X:1\nM:" + tune.meter + "\nL:1/8\n%%stretchlast 1\n%%staffsep 14\nK:" + (key || "C") + " clef=" + clef + "\n" + body + " |]\n";
   }
 
   /** The notes to play, with their MIDI notes: [{at, beats, symbols, midi}] (js/rhythm.js's notes). */

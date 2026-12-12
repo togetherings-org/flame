@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- FLAME is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit). **Each lesson is a package**
+- Flame Music (FLAME until 0.6.0; Flame stands for Fundamentals of Learning and Applying Musical Elements) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit). **Each lesson is a package**
   (its own zip, Kolibri resource and scoreboard; `edugame.json` "packages", config `{"lesson": id}`): ids like
   `rhythm-3` are the scoreboards' names, so never change one after a release. A score in %, 80% passes. A lesson
   can't open another in Kolibri: the result names the next one; on the website, `EduGame.site().next` is a button.
@@ -11,17 +11,18 @@
   `vendor/abcjs/`), written pitch is step/alter/octave in scientific pitch notation, played pitch is a MIDI note
   number, computer keys are KeyboardEvent `code` values.
 - `js/lessons.js` has the lessons (Learn pages, what rhythms and questions they use); `js/rhythm.js` makes, writes
-  (ABC) and judges rhythms; `js/staffq.js` makes the staff and keyboard lessons' questions; `js/tune.js` makes, writes
+  (ABC) and judges rhythms; `js/staffq.js` makes the pitch, clef, and key lessons' questions; `js/tune.js` makes, writes
   (ABC with a clef) and judges the Playing lessons' tunes; `js/music.js` the music basics; all five run in Node
   (`tests/unit.js`). `js/sound.js` is sound and timing, `js/piano.js` the piano (keys
   carry data-midi; lit keys get a mark as well as a colour; the computer's letters show on them only once the
   learner has pressed a key on the computer keyboard, or as Options say; note names only on Learn pages), `game.js` Learn (with each page's turn: `TURNS` in js/lessons.js), Try (lessons that play) and Check for both kinds of
   lesson ("notes" lessons, with or without a clef, and rhythm ones). `menu.html` and `menu/` are the website's menu
   (the kit's starter, never in a zip, unchanged: update it by copying the kit's). Each unit is a card
-  (`config.menu.group`), numbered from 1 (`"numbers": "card"` in `pages.menu`); a review has `"review": true` (the
-  whole row, a ★, not counted).
+  (`config.menu.group`); a unit with paths has a section for each (`config.menu.heading`), and each section (or card
+  with none) is numbered from 1 with its own "x of y done" (`"numbers": "heading"` in `pages.menu`); a review has
+  `"review": true` (the whole row, a ★, not counted), and a lesson to take or leave after it `"optional": true`.
 - A new lesson needs: its data in `js/lessons.js`, its package in `edugame.json` (with `config.menu.group`, its
-  unit's card), its board name in `scoring.boards.names`, and its words in every `lang/*.json`.
+  unit's card, and `heading`, its section), its board name in `scoring.boards.names`, and its words in every `lang/*.json`.
 - The browser test answers questions from `#music`'s `data-answer` (a button) or `data-play` (keys to play): keep
   them when changing questions.
 - Focus moves only just after the learner tapped or pressed a key (`focus()` in game.js,
@@ -35,8 +36,11 @@
 - Every word players see is in `lang/*.json`, in every language (English and French; no other language without the
   owner's permission). Sentence case for everything (titles, buttons, labels too), plain words, active voice, and the
   Oxford comma in English lists. Note names: letters in English, do ré mi in French.
-- Every update: bump `version` in `edugame.json`, add a CHANGELOG section (a plain `## X.Y.Z` heading), and run
-  `edugame check .`, `node tests/unit.js` and `python -m tests.e2e_browser` (about 10 minutes: it plays rhythms in
+- **The version changes only in the first pull request after a release is published**, never again before the next
+  release (check the latest release first): a significant update bumps the minor number (0.6.0 to 0.7.0), a smaller
+  one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a plain
+  `## X.Y.Z` heading).
+- Every update: run `edugame check .`, `node tests/unit.js` and `python -m tests.e2e_browser` (about 10 minutes: it plays rhythms in
   real time; `--only lessons` and so on runs a part). GitHub also plays it in a real Kolibri
   and on the Edugame Hub games page.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

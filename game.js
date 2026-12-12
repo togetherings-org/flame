@@ -52,7 +52,29 @@
     letters: lettersOn,
     hint: function () { return EduGame.option("letters") !== "off"; }
   });
-  EduGame.on("optionchange", function (e) { if (e.key === "letters" && piano.active) piano.relabel(); });
+  EduGame.on("optionchange", function (e) {
+    if (e.key === "letters" && piano.active) piano.relabel();
+    if (e.key === "clef" && lesson && lesson.kind === "key") useClef(e.value);
+  });
+  // The key lessons are for every learner, in the clef they read: Options has the choice, kept on this device (and
+  // the first Learn page says which it is). Only in a key lesson, where it means something.
+  var opening = (function () {
+    var pkg = EduGame.config.package;
+    return find(pkg && pkg.config && pkg.config.lesson) || null;
+  })();
+  if (opening && opening.kind === "key") {
+    EduGame.addOption({ key: "clef", label: "option.clef", keep: "device", "default": "treble", choices: [
+      { value: "treble", label: "clef.treble" }, { value: "bass", label: "clef.bass" }] });
+  }
+  /** The learner chose a clef: the key lesson is drawn in it from here on (a page of Learn again at once; Practise
+      and the Check with the next tune or question). */
+  function useClef(clefName) {
+    if (!lesson || lesson.kind !== "key" || lesson.clef === clefName) return;
+    var base = find(lesson.id);
+    var now = window.FlameLessons.forClef(base, clefName);
+    Object.keys(now).forEach(function (k) { lesson[k] = now[k]; });
+    if (!$("learn").hidden) showLearn(page);
+  }
 
   // Questions answered with a note's name: the piano doesn't play from the computer keyboard then, and in a language
   // that names notes with letters (English: C D E F G A B), the key with that letter chooses the name.
@@ -71,6 +93,7 @@
   var RHYTHM_ITEMS = { tap: true, bar: true, value: true };
   function notesLesson() { return !!lesson && lesson.kind === "notes"; }
   function playLesson() { return !!lesson && lesson.kind === "play"; }
+  function keyLesson() { return !!lesson && lesson.kind === "key"; }
 
   function screen(name) {
     ["learn", "work", "done"].forEach(function (id) { $(id).hidden = id !== name; });
@@ -165,14 +188,61 @@
   /** A staff with a clef and named notes ("G4"), labels above them as in drawStaff. In a clef lesson the staff
       always has room for the lesson's highest and lowest notes, so it doesn't jump as ledger lines come and go;
       width: the same for every question (they have one to three notes), so they're all drawn the same size. */
-  function drawClef(el, clefName, notes, labels, label, width) {
-    var body = notes.map(function (n, i) {
+  function drawClef(el, clefName, notes, labels, label, width, key) {
+    var written = M.spell(notes, key || "C");
+    var body = written.map(function (w, i) {
+      if (w === "|") return "|";
       var l = labels && labels[i] ? labels[i] : null;
       var text = l === null ? "" : '"^' + (String(l).indexOf(".") > 0 ? t(l) : l).replace(/"/g, "") + '"';
-      return text + M.abc(n);
+      return text + w;
     });
-    draw(el, "X:1\nM:none\nL:1/1\n%%stretchlast 1\nK:C clef=" + clefName + "\nx " + (body.join(" ") || "x") + " x\n",
-      label || t(clefName === "bass" ? "music.bass" : "music.treble"), width || 150 + 30 * notes.length, roomFor(clefName));
+    draw(el, "X:1\nM:none\nL:1/1\n%%stretchlast 1\nK:" + (key || "C") + " clef=" + clefName + "\nx " + (body.join(" ") || "x") + " x\n",
+      label || t(key ? (clefName === "bass" ? "music.bass_key" : "music.treble_key") : clefName === "bass" ? "music.bass" : "music.treble"),
+      width || 150 + 30 * notes.length + (key ? 12 * Math.abs(M.KEY_SIGNS[key]) : 0), roomFor(clefName));
+  }
+  /** The circle of fifths: the twelve major keys round a circle, C at the top; clockwise each is a fifth higher
+      with one more sharp, counter-clockwise a fifth lower with one more flat. At the bottom, two names share a
+      place (B and C♭, F♯ and G♭, C♯ and D♭): the same keys on the piano. The lesson's key is filled in, and its
+      section's keys before it are ringed, so each new key has a place to hang on. */
+  var CIRCLE = [["C"], ["G"], ["D"], ["A"], ["E"], ["B", "Cb"], ["F#", "Gb"], ["Db", "C#"], ["Ab"], ["Eb"], ["Bb"], ["F"]];
+  function drawCircle(el, key) {
+    var signs = M.KEY_SIGNS[key], svgNS = "http://www.w3.org/2000/svg";
+    function named(id) { return t("note." + id.charAt(0)) + ({ "#": "♯", "b": "♭" }[id.charAt(1)] || ""); }
+    function count(id) { var k = M.KEY_SIGNS[id]; return k === 0 ? "" : Math.abs(k) + (k > 0 ? "♯" : "♭"); }
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 340 340");
+    svg.setAttribute("class", "circle-of-fifths");
+    function add(tag, attrs, text) {
+      var e = document.createElementNS(svgNS, tag);
+      Object.keys(attrs).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+      if (text !== undefined) e.textContent = text;
+      svg.appendChild(e);
+      return e;
+    }
+    add("circle", { cx: 170, cy: 170, r: 128, style: "fill: none; stroke: var(--line); stroke-width: 2" });
+    CIRCLE.forEach(function (ids, i) {
+      var a = (i * 30 - 90) * Math.PI / 180, x = 170 + 128 * Math.cos(a), y = 170 + 128 * Math.sin(a);
+      var here = ids.indexOf(key) >= 0;
+      var before = ids.some(function (id) {
+        var k = M.KEY_SIGNS[id];
+        return id !== key && (k === 0 || (k > 0) === (signs > 0) && Math.abs(k) < Math.abs(signs));
+      });
+      add("circle", { cx: x, cy: y, r: 28, style: here ? "fill: var(--accent); stroke: var(--accent); stroke-width: 2"
+        : before ? "fill: var(--card); stroke: var(--accent); stroke-width: 3" : "fill: var(--card); stroke: var(--line); stroke-width: 1.5" });
+      var color = here ? "var(--on-accent)" : "var(--text)";
+      ids.forEach(function (id, j) {
+        add("text", { x: x, y: y + (ids.length === 2 ? (j === 0 ? -4 : 13) : 2), "text-anchor": "middle",
+          style: "fill: " + color + "; font-size: " + (ids.length === 2 ? 14 : 18) + "px; font-weight: " + (here ? 700 : 500) }, named(id));
+      });
+      if (ids.length === 1 && count(ids[0])) add("text", { x: x, y: y + 18, "text-anchor": "middle", style: "fill: " + color + "; font-size: 11px" }, count(ids[0]));
+    });
+    add("text", { x: 170, y: 166, "text-anchor": "middle", style: "fill: var(--muted); font-size: 13px" }, t("circle.sharps"));
+    add("text", { x: 170, y: 184, "text-anchor": "middle", style: "fill: var(--muted); font-size: 13px" }, t("circle.flats"));
+    el.textContent = "";
+    el.appendChild(svg);
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", t("music.circle", { key: keyName(key) }));
+    el.removeAttribute("data-abc");
   }
   /** Where the staff sits in a drawing: the room above its top line and below its bottom line, in the drawing's
       own units (abcjs's, as its paddings are). */
@@ -186,7 +256,7 @@
   var rooms = {};
   function roomFor(clefName) {
     if (!lesson || !lesson.notes || !lesson.notes.length || lesson.clef !== clefName) return null;
-    var key = lesson.id;
+    var key = lesson.id + ":" + clefName;
     if (rooms[key] !== undefined) return rooms[key];
     var sorted = lesson.notes.slice().sort(function (a, b) { return M.diatonic(M.parse(a)) - M.diatonic(M.parse(b)); });
     var probe = document.createElement("div");
@@ -220,7 +290,8 @@
   }
 
   function open(ls, tapped) {
-    lesson = ls;
+    lesson = ls.kind === "key" ? window.FlameLessons.forClef(ls, EduGame.option("clef") || "treble") : ls;
+    ls = lesson;
     turnPage = null;
     $("lesson-title").textContent = t(ls.name);
     if (ls.learn.length) showLearn(0, tapped);
@@ -242,6 +313,8 @@
     rich($("learn-text"), t(pg.text));
     var ex = pg.example;
     $("learn-example").hidden = !ex;
+    $("clef-line").hidden = !(keyLesson() && p === 0);
+    if (keyLesson()) $("clef-now").textContent = t(lesson.clef === "bass" ? "clef.now_bass" : "clef.now_treble");
     $("listen").hidden = !(ex && (ex.bars || (ex.tune && !ex.play)));
     $("show-me").hidden = !(ex && (ex.play || ex.show));
     $("learn-count").textContent = "";
@@ -254,7 +327,8 @@
       showPiano();
     } else if (ex) {
       if (ex.staff) drawStaff($("learn-music"), ex.staff, ex.labels);
-      if (ex.notes) drawClef($("learn-music"), lesson.clef, ex.notes, ex.labels);
+      if (ex.notes) drawClef($("learn-music"), lesson.clef, ex.notes, ex.labels, null, null, ex.key);
+      if (ex.circle) drawCircle($("learn-music"), ex.circle);
       if (ex.piano) {
         $("learn-piano-slot").appendChild($("piano"));
         showPiano();
@@ -278,13 +352,15 @@
   }
   /** A lesson with a Try of its own: one that plays rhythms or tunes. */
   function practises() { return playLesson() || (!notesLesson() && !lesson.review); }
+  $("clef-change").addEventListener("click", function () { EduGame.openOptions(); });
   $("learn-skip").addEventListener("click", startCheck);
   // Show me: plays the staff's notes in turn, each lit on the staff and on the piano, or lights groups of keys.
   $("show-me").addEventListener("click", function () {
     var ex = lesson.learn[page].example, steps = [];
     stopShowing();
     if (ex.play && ex.tune) ex.tune.pitches.forEach(function (n, i) { steps.push({ note: i, keys: [M.midi(n)] }); });
-    else if (ex.play && ex.notes) ex.notes.forEach(function (n, i) { steps.push({ note: i, keys: [M.midi(n)] }); });
+    else if (ex.play && ex.notes) ex.notes.filter(function (n) { return n !== "|"; })
+      .forEach(function (n, i) { steps.push({ note: i, keys: [M.midi(n)] }); });
     else if (ex.play) ex.staff.forEach(function (p, i) { steps.push({ note: i, keys: [Q.midiAt(p)] }); });
     else ex.show.forEach(function (keys) { steps.push({ keys: keys }); });
     // Each note sounds on its own, one after another, never together (that would be a chord): a step with several
@@ -376,9 +452,14 @@
     return out;
   }
   // A notes lesson's questions: kinds from a balanced deck, and each kind's answers from a balanced deck too.
+  /** What js/staffq.js needs to know about the lesson: its clef and notes, and a key lesson's keys. */
+  function questionCtx() {
+    return lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: window.FlameLessons.STAFF[lesson.clef], asks: lesson.asks,
+      keys: lesson.keys, ladder: lesson.ladder } : null;
+  }
   function noteQuestions(count) {
     var kinds = deck(lesson.questions, count), decks = {}, used = {};
-    var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: window.FlameLessons.STAFF[lesson.clef], asks: lesson.asks } : null;
+    var ctx = questionCtx();
     lesson.questions.forEach(function (k) {
       var names = k === "findname" || k === "namekey" ? (lesson.newNames.length ? lesson.newNames : lesson.names) : lesson.names;
       decks[k] = deck(Q.wants(k, names, ctx), count);
@@ -387,12 +468,24 @@
     return kinds.map(function (k) { return Q.make(k, decks[k][used[k]++], Math.random, lesson.names, ctx); });
   }
   // A Playing lesson's tunes: each made from the lesson's tunes, taken in turn
-  function tuneItems(count) {
+  // A key lesson's: its scale and a tune in the key, its hand on the key's 4th to 8th notes (a review takes a key
+  // at random each time). from: which of the lesson's tunes comes first (Practise takes them in turn).
+  function tuneItems(count, from) {
     var out = [];
     for (var i = 0; i < count; i++) {
-      var spec = lesson.tunes[i % lesson.tunes.length], tune = Tune.make(spec, Math.random);
+      var spec = lesson.tunes[(i + (from || 0)) % lesson.tunes.length], tune, key = null;
+      if (keyLesson()) {
+        key = lesson.keys[Math.floor(Math.random() * lesson.keys.length)];
+        var scale = window.FlameLessons.keyScale(key, lesson.clef);
+        if (spec.scale) tune = { bars: [["q", "q", "q", "q"], ["q", "q", "q", "q"]], meter: spec.meter, pitches: scale };
+        else {
+          var handSpec = { notes: scale.slice(3) };
+          Object.keys(spec).forEach(function (k) { if (k !== "notes") handSpec[k] = spec[k]; });
+          tune = Tune.make(handSpec, Math.random);
+        }
+      } else tune = Tune.make(spec, Math.random);
       out.push({ kind: "tune", bars: tune.bars, pitches: tune.pitches, meter: tune.meter, bpm: spec.bpm,
-        timed: !!spec.timed, hold: !!spec.hold });
+        timed: !!spec.timed, hold: !!spec.hold, key: key, scale: !!spec.scale });
     }
     return out;
   }
@@ -414,7 +507,7 @@
     stop();
     turnPage = p;
     phase = "try";
-    var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: window.FlameLessons.STAFF[lesson.clef], asks: lesson.asks } : null;
+    var ctx = questionCtx();
     begin(lesson.learn[p].turn.map(function (q, i) {
       if (q[0] === "value") return valueItem(i, q[1]);
       if (q[0] === "bar") return barItem(i, specFor(i).beats + q[1]);
@@ -431,7 +524,7 @@
   // Try (lessons that play): one rhythm or tune at a time, as many as the learner likes: Listen, Try this again,
   // Another one, and Start the check whenever they're ready. After two good tries, it says they're ready.
   var goodTries = 0;
-  function tryItem(i) { return playLesson() ? tuneItems(1)[0] : tapItem(i); }
+  function tryItem(i) { return playLesson() || keyLesson() ? tuneItems(1, i)[0] : tapItem(i); }
   function startTry() {
     phase = "try";
     goodTries = 0;
@@ -457,6 +550,7 @@
     var taps = [], list;
     if (notesLesson()) list = noteQuestions(lesson.check.questions);
     else if (playLesson()) list = tuneItems(lesson.check.tunes);
+    else if (keyLesson()) list = mix(noteQuestions(lesson.check.questions), tuneItems(lesson.check.tunes));
     else {
       for (var i = 0; i < lesson.check.taps; i++) taps.push(tapItem(i));
       list = mix(questions(lesson.check.questions), taps);
@@ -501,7 +595,7 @@
     // stays below.
     var slot = $("work-piano-slot");
     slot.parentNode.insertBefore($("tap-box"), item.kind === "tune" ? slot : slot.nextSibling);
-    if ((notesLesson() || playLesson()) && lesson.piano) {
+    if ((notesLesson() || playLesson() || keyLesson()) && lesson.piano) {
       $("work-piano-slot").appendChild($("piano"));
       showPiano();
     } else piano.hide();
@@ -567,12 +661,19 @@
       case "playhalf": return t("q.playhalf." + q.say);
       case "findnote": return t("q.findnote", { name: t("note." + q.say) });
       case "playacc": return t("q.playacc", { name: signedName(q.say) });
+      case "keyplay": return t("q.keyplay", { key: keyName(q.key) });
       default: return t("q." + q.kind);
     }
   }
   /** A note's name with its sign, from js/staffq.js's ids: "F#" is F♯ (fa♯ in French), "Bb" B♭, "F=" F♮. */
   function signedName(id) { return t("note." + id.charAt(0)) + { "#": "♯", "b": "♭", "=": "♮" }[id.charAt(1)]; }
+  /** A major key's name, "G major" (sol majeur), from its id ("G", "Bb", "F#"). */
+  function keyName(id) {
+    var letter = t("note." + id.charAt(0)), sign = { "#": "♯", "b": "♭" }[id.charAt(1)] || "";
+    return t("key.major", { name: letter + sign });
+  }
   function hintFor(q) {
+    if (q.kind === "keyname") return t(M.KEY_SIGNS[q.key] > 0 ? "hint.keyname_sharps" : M.KEY_SIGNS[q.key] < 0 ? "hint.keyname_flats" : "hint.keyname_none");
     if (q.kind === "readplay" || q.kind === "readname" || q.kind === "findnote") return t("hint.read_" + q.clef);
     return t("hint." + q.kind);
   }
@@ -580,6 +681,7 @@
     if (q.kind === "whichgroup") return t(o === 2 ? "a.two" : "a.three");
     if (q.kind === "namekey" || q.kind === "readname") return t("note." + o);
     if (q.kind === "nameblack") return signedName(o);
+    if (q.kind === "keyname") return keyName(o);
     if (q.kind === "findnote") return t(["a.first", "a.second", "a.third"][o - 1]);
     if (typeof o === "number") return String(o);
     return t("a." + o);
@@ -588,7 +690,7 @@
     var q = item;
     q.played = [];
     $("question").textContent = questionText(q);
-    if (q.clef) drawClef($("music"), q.clef, q.notes, null, null, 240);
+    if (q.clef) drawClef($("music"), q.clef, q.notes, null, null, 240, q.key);
     else if (q.positions) drawStaff($("music"), q.positions);
     else { $("music").textContent = ""; $("music").removeAttribute("data-abc"); }
     piano.clearAll();
@@ -626,9 +728,13 @@
     if (!$("work").hidden && item && item.kind === "tune") return tuneNote(midi, time);
     if ($("work").hidden || !item || item.done || !item.answer || !item.answer.ok) return;
     item.played.push(midi);
+    if (item.answer.notes > 2 && noteEls($("music"))[item.played.length - 1]) {   // a row of notes: where you are
+      noteEls($("music"))[item.played.length - 1].classList.add("now");
+    }
     if (item.played.length < item.answer.notes) return;
     var ok = item.answer.ok(item.played);
     item.played = [];
+    Array.prototype.forEach.call(noteEls($("music")), function (el) { el.classList.remove("now"); });
     if (phase === "try" && !ok) {
       say(t("try_again", { hint: hintFor(item) }), "bad");
       return;
@@ -652,11 +758,11 @@
     q.hits = 0;
     q.missed = {};
     q.notes = Tune.notes(q);
-    $("question").textContent = t(q.timed ? "q.tune_time" : "q.tune_read");
-    draw($("music"), Tune.toAbc(q, lesson.clef), t(lesson.clef === "bass" ? "music.tune_bass" : "music.tune_treble"), 290);
+    $("question").textContent = q.scale ? t("q.scale", { key: keyName(q.key) }) : t(q.timed ? "q.tune_time" : "q.tune_read");
+    draw($("music"), Tune.toAbc(q, lesson.clef, q.key), t(lesson.clef === "bass" ? "music.tune_bass" : "music.tune_treble"), 290);
     $("music").removeAttribute("data-answer");
     piano.clearAll();
-    $("hint").textContent = helpOn() ? t(q.timed ? (q.hold ? "hint.tune_hold" : "hint.tune_time") : "hint.tune_read") : "";
+    $("hint").textContent = helpOn() ? t(q.scale ? "hint.scale" : q.key ? "hint.tune_key" : q.timed ? (q.hold ? "hint.tune_hold" : "hint.tune_time") : "hint.tune_read") : "";
     if (q.timed) {
       $("music").removeAttribute("data-play");
       $("tap-start").hidden = false;

@@ -2,6 +2,40 @@
 
 ## 0.6.0
 
+### FLAME is now Flame Music
+
+- **The new name:** Flame Music ("Musique Flame" in French), in the header, the title, the About panel, the README,
+  and the docs. The About panel says that Flame stands for Fundamentals of Learning and Applying Musical Elements.
+  The game's id, its saves, and its website's address don't change.
+
+### Key signatures, sharps and flats on the staff, and units with sections
+
+- **Key signatures** (`sharps-1` to `sharps-7`, `flats-1` to `flats-7`, and a review for each), for everyone, in
+  either order: G, D, A, and E major, then a review, then B, F♯, and C♯ major as optional lessons; and F, B♭, E♭, and
+  A♭ major, a review, then D♭, G♭, and C♭ major. Each shows the key's scale with its key signature and its place on
+  the **circle of fifths**; each section's first lesson says what a key signature is, its second gives the shortcut
+  for naming the key, and its third the order sharps or flats come in. Questions: which major key has this key
+  signature; play a note as the key signature says. Practise and the Check also play the key's **scale** and a
+  **short tune in the key**, with the hand on the key's 4th to 8th notes, so it has the newest sharp or flat.
+- **Your clef for key signatures:** a choice in Options ("Clef for key signatures", kept on this device, treble
+  by default). A key lesson's first page says which clef it is on, with a link to choose.
+- **Sharps and flats on the staff** (`treble-8`, `bass-8`), each clef's last lesson before its review: a sign goes
+  just before its note, lasts to the end of the bar, and a natural or the bar line ends it. Questions: play a note
+  with a sign; play a few notes in a bar where a sign is repeated, cancelled by a natural, or ended by a bar line
+  (each note is marked on the staff as it's played). The clef reviews ask about them too (twelve questions).
+- **Notes are written as an engraver writes them:** a sign only where the key signature and the bar don't already
+  give the note (`spell` in `js/music.js`), in questions, Learn pages, and tunes.
+- **The staff and the keyboard is now Pitch** (ids `pitch-1` to `pitch-8` and `pitch-r`, which were `staff-1` and
+  so on). It was never in a release, so no scoreboards change.
+- **The menu's cards:** Rhythm, Pitch, Clefs (Treble clef, Bass clef), Playing (Treble clef, Bass clef), and Key
+  signatures (Sharps, Flats). Each section is numbered from 1 and has its own "x of y done", and the keys with 5 to
+  7 sharps or flats say "Optional", aren't counted, and are never "Next". Edugame Kit 0.6.4 (was 0.6.2), with its
+  `menu/menu.js` and `menu/menu.css`.
+- The Playing reviews now name G major as next. CLAUDE.md has the kit's rule for version numbers: only in the
+  first pull request after a release.
+
+### Practice on the Learn pages
+
 - **Practice moves onto the Learn pages.** A page that teaches something ends with **Your turn**: one or two
   questions about that page only, with its words still shown above them, not scored (a wrong answer is crossed off
   and tried again), then the next page. Lessons about knowing something (the staff, the clefs, sharps and flats)

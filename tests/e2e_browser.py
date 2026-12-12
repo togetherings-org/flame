@@ -101,7 +101,7 @@ def check_themes(page, base, shots):
         frame.wait_for_function(ITEM_READY)
         bad += frame.evaluate(CONTRAST)
         shot(page, shots, "check-%s" % theme)
-        frame = testing.open_game(page, server_for_theme("staff-7"))
+        frame = testing.open_game(page, server_for_theme("pitch-7"))
         frame.evaluate("document.documentElement.setAttribute('data-theme', %r)" % theme)
         frame.wait_for_selector("#learn:not([hidden])")
         frame.click("#learn-skip")
@@ -146,7 +146,7 @@ def turns(page, server_for, shots):
     """Your turn: a Learn page's own questions, the page's words shown above them, unscored (a wrong answer is
     tried again), then the next page; Back to the lesson goes back to the page. A lesson about knowing something
     has no Practise: after its last page's turn, it's ready for the check. A lesson that plays has Try after."""
-    game = open_lesson(page, server_for, "staff-1")
+    game = open_lesson(page, server_for, "pitch-1")
     game.wait_for("!document.getElementById('learn').hidden")
     first_words = game.text("#learn-text")[:30]
     assert game.text("#learn-next") == "Your turn", game.text("#learn-next")
@@ -250,7 +250,7 @@ def check_lessons(page, server_for, shots, lessons):
 def staff_lesson(page, server_for, shots):
     """Lines and spaces the whole way: the Learn pages and their turns (the piano drawing what's played on the
     staff on the last), then straight to the check, at 100%."""
-    game = open_lesson(page, server_for, "staff-1")
+    game = open_lesson(page, server_for, "pitch-1")
     game.wait_for("!document.getElementById('learn').hidden")
     assert game.frame.locator("#learn-music svg").count() == 1, "a staff on the first page"
     while game.js("document.getElementById('learn-next').textContent") != "Start the check":
@@ -273,7 +273,7 @@ def staff_lesson(page, server_for, shots):
 
 def wrong_key(page, server_for, shots):
     """A question answered on the piano, wrong in the check: the right key is marked ✓."""
-    game = open_lesson(page, server_for, "staff-5")
+    game = open_lesson(page, server_for, "pitch-5")
     game.click("#learn-skip")
     game.wait_for(ITEM_READY)
     while not game.js("document.getElementById('music').hasAttribute('data-play')"):
@@ -289,7 +289,7 @@ def wrong_key(page, server_for, shots):
 
 def show_me(page, server_for, shots):
     """Show me lights the keys, and the staff's notes in turn."""
-    game = open_lesson(page, server_for, "staff-7")
+    game = open_lesson(page, server_for, "pitch-7")
     game.wait_for("!document.getElementById('learn').hidden")
     game.js("""(() => { window.heard = []; var note = FlameSound.note;
       FlameSound.note = function (m) { heard.push([m, performance.now()]); return note.apply(this, arguments); }; })()""")
@@ -459,6 +459,47 @@ def name_keys(page, server_for, shots):
     shot(page, shots, "name-keys")
 
 
+def key_lesson(page, server_for, shots):
+    """A key lesson in the learner's clef: the first page says which, and Options changes it (the staff redraws
+    with the same key signature on the other clef). Its turns, then Practise: the key's scale, then a tune in the
+    key, each with the key signature and no signs of their own. Then the Check, done right."""
+    game = open_lesson(page, server_for, "sharps-1")
+    game.wait_for("!document.getElementById('learn').hidden")
+    assert game.text("#clef-now") == "These key signatures are on the treble clef.", game.text("#clef-now")
+    abc = game.js("document.getElementById('learn-music').getAttribute('data-abc')")
+    assert "K:G clef=treble" in abc and "^" not in abc, abc                    # every F is F♯, with no sign
+    game.click("#clef-change")
+    game.frame.get_by_label("Bass clef").check()
+    game.frame.get_by_role("button", name="Apply").click()
+    game.wait_for("document.getElementById('learn-music').getAttribute('data-abc').indexOf('clef=bass') > 0")
+    assert game.text("#clef-now") == "These key signatures are on the bass clef."
+    shot(page, shots, "key-bass")
+    for _ in range(3):
+        next_page(game)
+    game.wait_for(ITEM_READY)
+    assert game.text("#question") == "Play the scale of G major on the piano, one note at a time, up from its key note."
+    abc = game.js("document.getElementById('music').getAttribute('data-abc')")
+    assert "K:G clef=bass" in abc and "G,,2 A,,2 B,,2 C,2 | D,2 E,2 F,2 G,2" in abc, abc
+    kolibri_play.do_item(game)
+    game.wait_for(AFTER)
+    game.click("#go-on")                                            # Another one: a tune in G major
+    game.wait_for(ITEM_READY)
+    assert game.text("#question") != "", "a tune"
+    keys = json.loads(game.js("document.getElementById('music').getAttribute('data-play')"))
+    assert keys[-1] == 55, "home on G3, the key note: %s" % keys
+    shot(page, shots, "key-tune")
+    kolibri_play.do_item(game)
+    game.wait_for(AFTER)
+    game.click("#to-check")
+    while not game.js(DONE):
+        game.wait_for(ITEM_READY + " || " + DONE)
+        if game.js(DONE):
+            break
+        said = kolibri_play.do_item(game)
+        assert "Not quite" not in said, said
+    assert "100%" in game.text("#result"), game.text("#result")
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each unit, numbered from 1, and a review alone in its row takes the row."""
     import functools
@@ -478,18 +519,26 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards == ["Rhythm", "The staff and the keyboard", "Treble clef", "Bass clef", "Playing: treble clef",
-                         "Playing: bass clef"], cards
+        assert cards == ["Rhythm", "Pitch", "Clefs", "Playing", "Key signatures"], cards
         numbers = page.eval_on_selector_all(".eg-menu-card:nth-child(2) .eg-menu-mark", "ms => ms.map(m => m.textContent)")
         assert numbers[0] == "1" and numbers[-1] == "★", numbers
         wide = page.eval_on_selector_all("li[data-review]", "ls => ls.map(l => l.className === 'wide')")
-        assert wide == [True] * 6, "every review takes the whole row: %s" % wide
-        # A Playing lesson's short name on the menu: its card already says which clef
-        names = page.eval_on_selector_all(".eg-menu-card:nth-child(5) .eg-menu-item .eg-menu-name",
+        assert wide == [True] * 8, "every review takes the whole row: %s" % wide
+        # Clefs, Playing, and Key signatures: a section for each heading, numbered from 1, each with its own
+        # "x of y done", and no total for the card
+        heads = page.eval_on_selector_all(".eg-menu-heading", "hs => hs.map(h => h.textContent)")
+        assert heads == ["Treble clef 0 of 8 done", "Bass clef 0 of 8 done", "Treble clef 0 of 4 done",
+                         "Bass clef 0 of 4 done", "Sharps 0 of 4 done", "Flats 0 of 4 done"], heads
+        keys = page.locator(".eg-menu-card").nth(4)
+        marks = keys.locator(".eg-menu-mark").evaluate_all("ms => ms.map(m => m.textContent)")
+        assert marks == ["1", "2", "3", "4", "★", "5", "6", "7"] * 2, marks
+        assert keys.locator(".eg-menu-optional").count() == 6, "keys 5 to 7: optional"
+        assert keys.locator("li[data-optional] .eg-menu-name").first.inner_text().startswith("B major (5 sharps)")
+        # A Playing lesson's short name on the menu: its section already says which clef
+        names = page.eval_on_selector_all(".eg-menu-card:nth-child(4) .eg-menu-item .eg-menu-name",
                                           "ts => ts.map(t => t.firstChild.textContent)")     # (without "Next")
         assert names[:2] == ["Play what you see", "Play in time"], names
-        # The staff unit has 7 lessons: lesson 7 keeps its row, with the space beside it empty, and the review
-        # goes on the next row.
+        # The review goes on a row of its own, after the last lesson.
         staff = page.locator(".eg-menu-card").nth(1)
         last, review = staff.locator("li:not([data-review])").last.bounding_box(), staff.locator("li[data-review]").bounding_box()
         assert review["y"] > last["y"] + last["height"] - 1 and review["width"] > last["width"] * 1.8, (last, review)
@@ -545,7 +594,7 @@ def check_french(page, server_for, shots):
     game.wait_for("!document.getElementById('learn').hidden")
     assert "croche" in game.text("#learn-text"), game.text("#learn-text")
     shot(page, shots, "learn-fr")
-    game = open_lesson(page, server_for, "staff-6", lang="fr")
+    game = open_lesson(page, server_for, "pitch-6", lang="fr")
     game.wait_for("!document.getElementById('learn').hidden")
     assert game.text("#piano .key[data-midi='60']") == "do", "the names taught on the keys, in French"
     game.click("#learn-skip")
@@ -601,9 +650,12 @@ def main():
                 ("wrong-key", lambda: wrong_key(page, server_for, shots)),
                 ("show-me", lambda: show_me(page, server_for, shots)),
                 ("staff-checks", lambda: check_lessons(page, server_for, shots,
-                                                       ["staff-2", "staff-3", "staff-4", "staff-5", "staff-6", "staff-7", "staff-8", "staff-r"])),
+                                                       ["pitch-2", "pitch-3", "pitch-4", "pitch-5", "pitch-6", "pitch-7", "pitch-8", "pitch-r"])),
                 ("clef-checks", lambda: check_lessons(page, server_for, shots,
-                                                      ["treble-%s" % i for i in "1234567r"] + ["bass-%s" % i for i in "1234567r"])),
+                                                      ["treble-%s" % i for i in "12345678r"] + ["bass-%s" % i for i in "12345678r"])),
+                ("key-checks", lambda: check_lessons(page, server_for, shots,
+                                                     ["sharps-%s" % i for i in "1234r567"] + ["flats-%s" % i for i in "1234r567"])),
+                ("keys", lambda: key_lesson(page, server_for, shots)),
                 ("play-checks", lambda: check_lessons(page, server_for, shots,
                                                       ["play-t%s" % i for i in "1234r"] + ["play-b%s" % i for i in "1234r"])),
                 ("playing", lambda: playing(page, server_for, shots)),

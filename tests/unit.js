@@ -202,7 +202,7 @@ test("every lesson's Learn examples add up to whole bars", function () {
 
 test("every lesson's next lesson exists, or is a lesson still to build", function () {
   L.LESSONS.forEach(function (lesson) {
-    assert.ok(L.find(lesson.next) || lesson.next === "keys-1", lesson.id + " -> " + lesson.next);
+    assert.ok(L.find(lesson.next), lesson.id + " -> " + lesson.next);
   });
 });
 
@@ -315,7 +315,7 @@ test("the clefs' staves: treble E4 to F5, bass G2 to A3, and middle C between th
 });
 
 test("the treble and bass paths go side by side: same number of lessons, same kinds of question", function () {
-  for (var i = 1; i <= 7; i++) {
+  for (var i = 1; i <= 8; i++) {
     var tr = L.find("treble-" + i), ba = L.find("bass-" + i);
     assert.deepStrictEqual(tr.questions, ba.questions, "lesson " + i);
     assert.strictEqual(tr.learn.length, ba.learn.length, "lesson " + i + "'s Learn pages");
@@ -331,7 +331,7 @@ test("every clef lesson's questions, made 30 times for each note it asks about, 
     lesson.asks.forEach(function (n) { assert.ok(lesson.notes.indexOf(n) >= 0, lesson.id + " asks about " + n + ", which it taught"); });
     lesson.notes.forEach(function (n) { assert.ok(onPiano(M.midi(n)), lesson.id + ": " + n + " on its piano"); });
     lesson.learn.forEach(function (page) {
-      (page.example && page.example.notes || []).forEach(function (n) { assert.ok(onPiano(M.midi(n)), lesson.id + ": " + n); });
+      (page.example && page.example.notes || []).forEach(function (n) { if (n !== "|") assert.ok(onPiano(M.midi(n)), lesson.id + ": " + n); });
     });
     assert.strictEqual(lesson.range.base % 12, 0, lesson.id + ": the letter keys start on a C");
     lesson.questions.forEach(function (kind) {
@@ -345,6 +345,20 @@ test("every clef lesson's questions, made 30 times for each note it asks about, 
             assert.ok(!q.answer.ok([q.example[0] + 12]) && !q.answer.ok([q.example[0] + 1]), "only its own key: " + what);
           }
           if (q.options) assert.ok(q.options.map(String).indexOf(String(q.answer)) >= 0, what);
+          if (kind === "barrule") {
+            var plays = q.notes.filter(function (x) { return x !== "|"; });
+            assert.deepStrictEqual(q.example, plays.map(function (x) { return M.midi(x); }), what);
+            assert.ok(!q.answer.ok(q.example.slice().reverse()) || q.example[0] === q.example[2], "in order: " + what);
+            var shown = M.spell(q.notes, "C");
+            assert.strictEqual(shown[0].charAt(0), q.notes[0].charAt(1) === "#" ? "^" : "_", "the first note has its sign: " + what);
+            if (want === "lasts") assert.ok(/^[A-Ga-g]/.test(shown[2]), "no sign again in the bar: " + what);
+            if (want === "natural") assert.strictEqual(shown[2].charAt(0), "=", "a natural: " + what);
+            if (want === "barline") assert.ok(shown[2] === "|" && /^[A-Ga-g]/.test(shown[3]), "a bar line ends it: " + what);
+          }
+          if (kind === "readacc") {
+            assert.ok(!Q.isWhite(q.example[0]), "a sign makes a white key black here: " + what);
+            assert.ok(/^[\^_]/.test(M.spell(q.notes, "C")[0]), what);
+          }
           if (kind === "readplay") assert.strictEqual(q.example[0], M.midi(q.notes[0]), what);
           if (kind === "readname") assert.strictEqual(q.answer, M.parse(q.notes[0]).step, what);
           if (kind === "findnote") {
@@ -379,16 +393,24 @@ test("the clef lessons 1 to 4 bring two new notes each, and never a note again a
 
 test("Your turn: every Learn page's questions are about the lesson, made right, and the two clef paths match", function () {
   var random = R.seeded(5);
+  var each = [];
   Object.keys(L.TURNS).forEach(function (id) {
-    var lesson = L.find(id), turns = L.TURNS[id];
+    var l = L.find(id);
+    if (l.kind === "key") each.push(L.forClef(l, "treble"), L.forClef(l, "bass"));
+    else each.push(l);
+  });
+  each.forEach(function (lesson) {
+    var id = lesson.id, turns = L.TURNS[id];
     assert.strictEqual(turns.length, lesson.learn.length, id + ": a turn (or null) for each Learn page");
     turns.forEach(function (turn) {
       (turn || []).forEach(function (q) {
         assert.ok(lesson.questions.indexOf(q[0]) >= 0, id + " asks " + q[0] + ", a kind the lesson has");
         if (q[0] === "value") { assert.ok(R.BEATS[q[1]] > 0, id + " " + q[1]); return; }
         if (q[0] === "bar") { assert.ok([-1, 0, 1].indexOf(q[1]) >= 0, id); return; }
-        var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: L.STAFF[lesson.clef], asks: lesson.asks } : null;
-        if (ctx && q[0] !== "staffhalf") assert.ok(lesson.notes.indexOf(q[1]) >= 0, id + ": " + q[1] + " is taught by then");
+        var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: L.STAFF[lesson.clef], asks: lesson.asks,
+          keys: lesson.keys, ladder: lesson.ladder } : null;
+        if (lesson.kind === "key") assert.ok(lesson.keys.indexOf(String(q[1]).split(":")[0]) >= 0, id + ": " + q[1] + " is the lesson's key");
+        else if (ctx && ["staffhalf", "readacc", "barrule"].indexOf(q[0]) < 0) assert.ok(lesson.notes.indexOf(q[1]) >= 0, id + ": " + q[1] + " is taught by then");
         for (var k = 0; k < 20; k++) {
           var made = Q.make(q[0], q[1], random, lesson.names, ctx), what = id + " " + JSON.stringify(made);
           if (made.options) assert.ok(made.options.map(String).indexOf(String(made.answer)) >= 0, what);
@@ -397,7 +419,7 @@ test("Your turn: every Learn page's questions are about the lesson, made right, 
       });
     });
   });
-  for (var n = 1; n <= 7; n++) {
+  for (var n = 1; n <= 8; n++) {
     var kinds = function (id) { return L.TURNS[id].map(function (t) { return (t || []).map(function (q) { return q[0]; }).join(); }); };
     assert.deepStrictEqual(kinds("treble-" + n), kinds("bass-" + n), "lesson " + n + "'s turns");
   }
@@ -477,6 +499,120 @@ test("Playing: judging keys played in time", function () {
   assert.strictEqual(some.score, 0);
   // The right key a little late, after the device's delay is taken off, is on time.
   assert.deepStrictEqual(T.judge(notes, [press(60, 1100, 1300), press(62, 1600, 1800), press(64, 2100, 2900)], 100).results, ["ok", "ok", "ok"]);
+});
+
+
+// ---- Key signatures
+
+test("keys: each one's sharps or flats, in their order, and its scale's whole and half steps", function () {
+  assert.deepStrictEqual(M.keyAlters("D"), { F: 1, C: 1 });
+  assert.deepStrictEqual(M.keyAlters("Eb"), { B: -1, E: -1, A: -1 });
+  assert.deepStrictEqual(M.keyAlters("C"), {});
+  assert.deepStrictEqual(Object.keys(M.keyAlters("C#")), ["F", "C", "G", "D", "A", "E", "B"]);
+  assert.deepStrictEqual(Object.keys(M.keyAlters("Cb")), ["B", "E", "A", "D", "G", "C", "F"]);
+  Object.keys(M.KEY_SIGNS).forEach(function (key) {
+    var sc = M.scale(key, 4), steps = [];
+    for (var i = 1; i < 8; i++) steps.push(M.midi(sc[i]) - M.midi(sc[i - 1]));
+    assert.deepStrictEqual(steps, [2, 2, 1, 2, 2, 2, 1], key + " major: whole, whole, half, whole, whole, whole, half");
+    assert.strictEqual(sc.slice(0, 7).map(function (n) { return n.charAt(0); }).sort().join(""), "ABCDEFG", key + ": each letter once");
+    assert.strictEqual(sc[0].replace(/\d/, ""), key, key + " starts on its key note");
+  });
+  assert.strictEqual(M.midi(M.scale("Cb", 4)[0]), 59, "C♭4 is the key for B3");
+  assert.strictEqual(M.midi(M.scale("C#", 4)[6]), 72, "B♯4 is the key for C5");
+});
+
+test("notes as the staff writes them: the key signature, signs to the end of the bar, naturals, and bar lines", function () {
+  assert.deepStrictEqual(M.spell(["F#4", "G4", "F#4", "|", "F#4", "F4"], "C"), ["^F", "G", "F", "|", "^F", "=F"]);
+  assert.deepStrictEqual(M.spell(["F#4", "F#5", "F4", "F#4"], "G"), ["F", "f", "=F", "^F"], "the key's F♯ needs no sign, F♮ does");
+  assert.deepStrictEqual(M.spell(["Bb4", "B4", "|", "Bb4"], "F"), ["B", "=B", "|", "B"]);
+  assert.deepStrictEqual(M.spell(["F#4", "F#5"], "C"), ["^F", "^f"], "a sign is for its own octave only");
+  assert.deepStrictEqual(M.spell(["E#4", "Cb5"], "C"), ["^E", "_c"]);
+  var tune = { bars: [["q", "q", "h"], ["q", "q", "h"]], pitches: ["G4", "F#4", "E4", "F#4", "F4", "G4"], meter: "4/4" };
+  var abc = T.toAbc(tune, "treble", "G");
+  assert.ok(abc.indexOf("K:G clef=treble") >= 0, abc);
+  assert.ok(abc.indexOf("G2 F2 E4 | F2 =F2 G4 |]") >= 0, abc);
+});
+
+test("key lessons: two sections of 7 keys, a review after the 4th, keys 5 to 7 optional, and every key's turns", function () {
+  ["sharps", "flats"].forEach(function (section) {
+    var ids = L.LESSONS.filter(function (l) { return l.id.indexOf(section + "-") === 0; }).map(function (l) { return l.id; });
+    assert.deepStrictEqual(ids, [1, 2, 3, 4, "r", 5, 6, 7].map(function (n) { return section + "-" + n; }));
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (n) {
+      var l = L.find(section + "-" + n), signs = M.KEY_SIGNS[l.keys[0]];
+      assert.strictEqual(Math.abs(signs), n, l.id + ": " + n + " sharps or flats");
+      assert.strictEqual(signs > 0, section === "sharps", l.id);
+      assert.strictEqual(!!l.optional, n > 4, l.id + " optional?");
+      assert.ok(!l.review && l.learn.length >= 2, l.id);
+      assert.ok(l.learn.some(function (p) { return p.example && p.example.circle; }), l.id + ": the circle of fifths");
+    });
+    assert.ok(L.find(section + "-1").learn[0].example.signature, section + "-1 starts with what a key signature is");
+    assert.deepStrictEqual(L.find(section + "-r").keys.length, 4);
+  });
+});
+
+test("key lessons in each clef: every question right, every note on the piano, tunes in the hand ending on the key note", function () {
+  var random = R.seeded(3);
+  L.LESSONS.filter(function (l) { return l.kind === "key"; }).forEach(function (base) {
+    ["treble", "bass"].forEach(function (clefName) {
+      var lesson = L.forClef(base, clefName), what0 = lesson.id + " (" + clefName + ")";
+      function onPiano(m) { return m >= lesson.range.low && m <= lesson.range.high; }
+      var ctx = { clef: clefName, pool: lesson.notes, staff: L.STAFF[clefName], keys: lesson.keys, ladder: lesson.ladder };
+      lesson.questions.forEach(function (kind) {
+        Q.wants(kind, lesson.names, ctx).forEach(function (want) {
+          for (var k = 0; k < 10; k++) {
+            var q = Q.make(kind, want, random, lesson.names, ctx), what = what0 + " " + JSON.stringify(q);
+            assert.ok(lesson.keys.indexOf(q.key) >= 0, what);
+            if (kind === "keyname") {
+              assert.strictEqual(q.options.length, 3, what);
+              assert.ok(q.options.indexOf(q.key) >= 0 && q.answer === q.key, what);
+              q.options.forEach(function (o) { assert.ok(lesson.ladder.indexOf(o) >= 0, "another key from the section: " + what); });
+            } else {
+              var note = M.parse(q.notes[0]);
+              assert.ok(L.STAFF[clefName].indexOf(note.step + note.octave) >= 0, "on the staff: " + what);
+              assert.strictEqual(note.alter, M.keyAlters(q.key)[note.step] || 0, "as the key has it: " + what);
+              assert.ok(/^[A-Ga-g]/.test(M.spell(q.notes, q.key)[0]), "no sign of its own: " + what);
+              assert.ok(onPiano(q.example[0]) && q.answer.ok(q.example) && !q.answer.ok([q.example[0] + 1]), what);
+            }
+          }
+        });
+      });
+      lesson.keys.forEach(function (key) {
+        var sc = L.keyScale(key, clefName);
+        sc.forEach(function (n) { assert.ok(onPiano(M.midi(n)), what0 + " " + key + ": " + n + " on the piano"); });
+        var hand = sc.slice(3);
+        lesson.tunes.filter(function (s) { return !s.scale; }).forEach(function (spec) {
+          var handSpec = { notes: hand };
+          Object.keys(spec).forEach(function (k) { if (k !== "notes") handSpec[k] = spec[k]; });
+          for (var k = 0; k < 20; k++) {
+            var tune = T.make(handSpec, random);
+            tune.pitches.forEach(function (n) { assert.ok(hand.indexOf(n) >= 0, what0 + " in the hand: " + n); });
+            assert.strictEqual(tune.pitches[tune.pitches.length - 1], sc[7], what0 + ": ends on the key note");
+          }
+        });
+        assert.ok(hand.some(function (n) { return /[#b]/.test(n); }) || key === "C", what0 + ": the hand has the key's sharp or flat");
+      });
+      lesson.learn.forEach(function (page) {
+        (page.example && page.example.notes || []).forEach(function (n) { assert.ok(onPiano(M.midi(n)), what0 + ": " + n); });
+      });
+      assert.strictEqual(lesson.range.base % 12, 0, what0);
+    });
+  });
+});
+
+test("the menu: every lesson a package in its card and section, a review the whole row, keys 5 to 7 optional", function () {
+  var game = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "edugame.json"), "utf8"));
+  assert.strictEqual(game.pages.menu.numbers, "heading");
+  var byId = {};
+  game.packages.forEach(function (p) { byId[p.id] = p; });
+  assert.deepStrictEqual(game.packages.map(function (p) { return p.id; }), L.LESSONS.map(function (l) { return l.id; }));
+  L.LESSONS.forEach(function (l) {
+    var menu = byId[l.id].config.menu;
+    assert.strictEqual(byId[l.id].config.lesson, l.id);
+    assert.strictEqual(!!menu.review, !!l.review, l.id);
+    assert.strictEqual(!!menu.optional, !!l.optional, l.id);
+    assert.ok(game.scoring.boards.names[l.id], l.id + "'s scoreboard");
+    if (["clefs", "playing", "keys"].indexOf(menu.group) >= 0) assert.ok(menu.heading, l.id + ": a section");
+  });
 });
 
 console.log(passed + " tests passed.");

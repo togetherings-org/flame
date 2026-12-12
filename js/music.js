@@ -51,6 +51,47 @@
     return s + p.step + new Array(5 - p.octave).join(",");
   }
 
+  // ---- Keys. A major key is named by its key note as ABC's K: field names it ("G", "Bb", "F#"), and has a number
+  // of sharps (more than 0) or flats (less than 0). Sharps come in the order F C G D A E B, flats B E A D G C F.
+  var KEY_SIGNS = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7 };
+  var SHARP_ORDER = ["F", "C", "G", "D", "A", "E", "B"], FLAT_ORDER = ["B", "E", "A", "D", "G", "C", "F"];
+
+  /** The steps a key's signature raises or lowers: {F: 1, C: 1} for D major, {B: -1} for F major. */
+  function keyAlters(key) {
+    var n = KEY_SIGNS[key], out = {};
+    if (n === undefined) throw new Error("not a key: " + key);
+    (n > 0 ? SHARP_ORDER : FLAT_ORDER).slice(0, Math.abs(n)).forEach(function (step) { out[step] = n > 0 ? 1 : -1; });
+    return out;
+  }
+
+  /** The major scale of a key, up from its key note in an octave: 8 notes ("G4" ... "G5"). */
+  function scale(key, octave) {
+    var alters = keyAlters(key), first = diatonic({ step: key.charAt(0), alter: 0, octave: octave }), out = [];
+    for (var i = 0; i < 8; i++) {
+      var p = fromDiatonic(first + i);
+      p.alter = alters[p.step] || 0;
+      out.push(name(p));
+    }
+    return out;
+  }
+
+  /** Notes as a key's staff writes them, in ABC notation: a sharp, flat or natural sign only where the key
+      signature and the bar so far don't already give the note. A sign lasts to the end of its bar, on its own
+      line or space (the same note name and octave); "|" in the list is a bar line, which ends them. pitches are
+      the notes as played ("F#4"); the result has the same length, with "|" kept. */
+  function spell(pitches, key) {
+    var alters = keyAlters(key || "C"), bar = {};
+    return pitches.map(function (n) {
+      if (n === "|") { bar = {}; return "|"; }
+      var p = typeof n === "string" ? parse(n) : n, place = p.step + p.octave;
+      var now = bar[place] !== undefined ? bar[place] : alters[p.step] || 0;
+      var plain = abc({ step: p.step, alter: 0, octave: p.octave });
+      if (p.alter === now) return plain;
+      bar[place] = p.alter;
+      return (p.alter === 1 ? "^" : p.alter === -1 ? "_" : "=") + plain;
+    });
+  }
+
   // The bottom line of each staff, as a diatonic number: E4 for the treble clef, G2 for the bass clef.
   var BOTTOM_LINE = { treble: diatonic("E4"), bass: diatonic("G2") };
 
@@ -115,6 +156,7 @@
   var Music = {
     STEPS: STEPS, KEYS: KEYS, OCTAVE_KEYS: OCTAVE_KEYS,
     parse: parse, name: name, midi: midi, diatonic: diatonic, fromDiatonic: fromDiatonic, abc: abc,
+    KEY_SIGNS: KEY_SIGNS, keyAlters: keyAlters, scale: scale, spell: spell,
     staffPlace: staffPlace, atPosition: atPosition, pitchClass: pitchClass,
     keyNote: keyNote, shiftOctave: shiftOctave,
     median: median, tapDelay: tapDelay
