@@ -101,3 +101,7 @@ button.tap.down { transform: scale(.94); filter: brightness(1.15); }
   .piano-keys { grid-template-rows: 7rem; }
   .piano .key { font-size: .7rem; }
 }
+/* A key lesson's first page: which clef its key signatures are on, and a link to choose the other */
+.clef-line { margin: 0 0 .6rem; color: var(--muted); }
+.clef-line .link { margin-left: .3rem; }
+.music svg.circle-of-fifths { max-width: 20rem; margin: 0 auto; }

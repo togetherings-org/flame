@@ -18,7 +18,14 @@
    With a clef (the treble and bass clef lessons), notes are named ("G4"), and ctx says which: {clef, pool (the
    notes the lesson has taught: pairs for "staffhalf" come from it), staff (every note on the clef's staff, for
    "findnote"'s other notes)}. Kinds: "readplay" (play the note shown), "readname" (name it), "findnote" (which of
-   three notes is the one named), "staffhalf" (a half step or a whole step between two notes). */
+   three notes is the one named), "staffhalf" (a half step or a whole step between two notes), "readacc" (play a
+   note with a sharp or flat sign), "barrule" (play a few notes in a bar where a sign is repeated, cancelled by a
+   natural, or ended by a bar line).
+
+   Notes are as played ("F#4"); the game writes them as the staff would (js/music.js's spell), with "|" for a bar
+   line, and q.key for a key signature. The key lessons' kinds (ctx.keys: the keys the lesson asks about, ctx.ladder:
+   its section's keys from C, for other answers): "keyname" (which major key has this key signature?) and
+   "keyplay" (play a note, in the key: want is "G:F", F in G major). */
 (function (root) {
   "use strict";
   var M = root.FlameMusic || (typeof require !== "undefined" ? require("./music.js") : null);
@@ -40,6 +47,9 @@
   /** A black key's name as a sharp (the white key below it, raised) or a flat (the white key above it, lowered). */
   function blackName(m, form) { return form === "sharp" ? nameOf(m - 1) + "#" : nameOf(m + 1) + "b"; }
 
+  /** The highest and lowest of some notes: a sign on them could take a note off the piano. */
+  function highest(notes) { return notes.reduce(function (a, b) { return M.midi(b) > M.midi(a) ? b : a; }); }
+  function lowest(notes) { return notes.reduce(function (a, b) { return M.midi(b) < M.midi(a) ? b : a; }); }
   function only(list) { return { notes: 1, ok: function (played) { return list.indexOf(played[0]) >= 0; } }; }
 
   /** One question of a kind. `want` picks the answer (from a balanced deck); `names` are the note names the
@@ -59,6 +69,51 @@
         var row = [want, a, b];
         for (var i = 2; i > 0; i--) { var j = Math.floor(random() * (i + 1)), x0 = row[i]; row[i] = row[j]; row[j] = x0; }
         return { kind: kind, clef: ctx.clef, notes: row, say: M.parse(want).step, answer: row.indexOf(want) + 1, options: [1, 2, 3] };
+      }
+      case "readacc": {       // want: "sharp" or "flat"; a note taught, with its sign (no E♯, B♯, F♭ or C♭), on the piano
+        var plain = ctx.pool.filter(function (n) {
+          var st = M.parse(n).step;
+          return want === "sharp" ? st !== "E" && st !== "B" && n !== highest(ctx.pool) : st !== "F" && st !== "C" && n !== lowest(ctx.pool);
+        });
+        var base = M.parse(pick(plain, random));
+        base.alter = want === "sharp" ? 1 : -1;
+        m = M.midi(base);
+        return { kind: kind, clef: ctx.clef, notes: [M.name(base)], answer: only([m]), example: [m] };
+      }
+      case "barrule": {       // want: "lasts" (F♯ G F: still F♯), "natural" (F♯ G F♮) or "barline" (F♯ G | F)
+        var notesIn = ctx.pool.filter(function (n) {
+          var st = M.parse(n).step, up = M.fromDiatonic(M.diatonic(n) + 1);
+          return st !== "E" && st !== "B" && ctx.pool.indexOf(M.name(up)) >= 0 && n !== lowest(ctx.pool);
+        });
+        var plainNote = M.parse(pick(notesIn, random)), sign = random() < 0.5 ? 1 : -1;
+        if (sign === -1 && (plainNote.step === "F" || plainNote.step === "C")) sign = 1;   // (never the highest note: sharp is safe)
+        var signed = { step: plainNote.step, alter: sign, octave: plainNote.octave };
+        var other = M.fromDiatonic(M.diatonic(plainNote) + (random() < 0.5 ? 1 : -1));
+        if (ctx.pool.indexOf(M.name(other)) < 0) other = M.fromDiatonic(M.diatonic(plainNote) + 1);
+        var row = want === "lasts" ? [signed, other, signed] : want === "natural" ? [signed, other, plainNote]
+          : [signed, other, "|", plainNote];
+        var written = row.map(function (x) { return x === "|" ? x : M.name(x); });
+        var midis = row.filter(function (x) { return x !== "|"; }).map(function (x) { return M.midi(x); });
+        return { kind: kind, clef: ctx.clef, notes: written, answer: { notes: midis.length, ok: function (played) {
+          return played.length === midis.length && played.every(function (x, i) { return x === midis[i]; });
+        } }, example: midis };
+      }
+      case "keyname": {       // want: a key ("G"); its key signature alone; three keys to choose from
+        var at = ctx.ladder.indexOf(want), near = [];
+        [1, -1, 2, -2, 3, -3].forEach(function (d) {
+          var k = ctx.ladder[at + d];
+          if (k !== undefined && near.length < 2) near.push(k);
+        });
+        var choices = [want].concat(near).sort(function (a, b) { return ctx.ladder.indexOf(a) - ctx.ladder.indexOf(b); });
+        return { kind: kind, clef: ctx.clef, key: want, notes: [], answer: want, options: choices };
+      }
+      case "keyplay": {       // want: "G:F", F in G major; a note of that name on the staff, played as the key has it
+        var key = want.split(":")[0], step = want.split(":")[1];
+        var on = ctx.staff.filter(function (n) { return M.parse(n).step === step; });
+        var note = M.parse(pick(on, random));
+        note.alter = M.keyAlters(key)[step] || 0;
+        m = M.midi(note);
+        return { kind: kind, clef: ctx.clef, key: key, notes: [M.name(note)], answer: only([m]), example: [m] };
       }
       case "staffhalf": {     // want: "half" or "whole"; two notes a step apart, from the notes taught
         var pairs = [];
@@ -161,6 +216,20 @@
     switch (kind) {
       case "readplay": case "readname": case "findnote": return ctx.asks.slice();
       case "staffhalf": return ["half", "whole"];
+      case "readacc": return ["sharp", "flat"];
+      case "barrule": return ["lasts", "natural", "barline"];
+      case "keyname": return ctx.keys.slice();
+      case "keyplay": {       // in each key: its sharps or flats twice as often as its other notes
+        var out = [];
+        ctx.keys.forEach(function (key) {
+          var alters = M.keyAlters(key);
+          NAMES.forEach(function (st) {
+            out.push(key + ":" + st);
+            if (alters[st]) out.push(key + ":" + st);
+          });
+        });
+        return out;
+      }
       case "linespace": return ["line", "space"];
       case "whichline": return [0, 1, 2, 3, 4, 5, 6, 7, 8];
       case "higher": return ["higher", "lower"];
