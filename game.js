@@ -221,6 +221,7 @@
 
   function open(ls, tapped) {
     lesson = ls;
+    turnPage = null;
     $("lesson-title").textContent = t(ls.name);
     if (ls.learn.length) showLearn(0, tapped);
     else startCheck();                   // a review has no Learn pages and no practice: just the check
@@ -260,14 +261,23 @@
       }
     }
     $("learn-back").hidden = p === 0;
-    $("learn-next").textContent = t(p === lesson.learn.length - 1 ? "start_try" : "next_page");
+    $("learn-next").textContent = t(pg.turn ? "your_turn" : p < lesson.learn.length - 1 ? "next_page" : practises() ? "start_try" : "start_check");
     screen("learn");
     if (tapped) focus($("learn-text"));
   }
   $("learn-back").addEventListener("click", function () { showLearn(page - 1, true); });
   $("learn-next").addEventListener("click", function () {
-    if (page < lesson.learn.length - 1) showLearn(page + 1, true); else startTry();
+    if (lesson.learn[page].turn) startTurn(page); else afterPage(page);
   });
+  /** After a Learn page (and its turn): the next page; after the last, Try (lessons that play: rhythms, tunes) or
+      the Check (lessons about knowing something, whose turns were their practice). */
+  function afterPage(p) {
+    if (p < lesson.learn.length - 1) return showLearn(p + 1, true);
+    if (practises()) return startTry();
+    startCheck();
+  }
+  /** A lesson with a Try of its own: one that plays rhythms or tunes. */
+  function practises() { return playLesson() || (!notesLesson() && !lesson.review); }
   $("learn-skip").addEventListener("click", startCheck);
   // Show me: plays the staff's notes in turn, each lit on the staff and on the piano, or lights groups of keys.
   $("show-me").addEventListener("click", function () {
@@ -396,17 +406,53 @@
     return out;
   }
 
-  // ---- Try and Check
+  // ---- Your turn, Try, and Check
+  // Your turn: a Learn page's own question or two (js/lessons.js's TURNS), unscored, the page's words still shown,
+  // then on to the next page. It's the practice for what the page teaches.
+  var turnPage = null;
+  function startTurn(p) {
+    stop();
+    turnPage = p;
+    phase = "try";
+    var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: window.FlameLessons.STAFF[lesson.clef], asks: lesson.asks } : null;
+    begin(lesson.learn[p].turn.map(function (q, i) {
+      if (q[0] === "value") return valueItem(i, q[1]);
+      if (q[0] === "bar") return barItem(i, specFor(i).beats + q[1]);
+      return Q.make(q[0], q[1], Math.random, lesson.names, ctx);
+    }));
+  }
+  function endTurn() {
+    var p = turnPage;
+    turnPage = null;
+    if (p < lesson.learn.length - 1) return showLearn(p + 1, true);
+    if (practises()) return startTry();
+    endTry();                          // the last page's turn: ready for the Check?
+  }
+  // Try (lessons that play): one rhythm or tune at a time, as many as the learner likes: Listen, Try this again,
+  // Another one, and Start the check whenever they're ready. After two good tries, it says they're ready.
+  var goodTries = 0;
+  function tryItem(i) { return playLesson() ? tuneItems(1)[0] : tapItem(i); }
   function startTry() {
     phase = "try";
-    if (notesLesson()) return begin(noteQuestions(lesson.practise.questions));
-    if (playLesson()) return begin(tuneItems(lesson.practise.tunes));
-    var taps = [];
-    for (var i = 0; i < lesson.practise.taps; i++) taps.push(tapItem(i));
-    begin(mix(questions(lesson.practise.questions), taps));
+    goodTries = 0;
+    begin([tryItem(0)]);
   }
+  /** A rhythm or tune in Try is done: its buttons, and the nudge to the Check after two good ones. */
+  function triedOne(score) {
+    if (score >= 0.8) goodTries += 1;
+    $("after").hidden = false;
+    $("again-tap").hidden = false;
+    $("go-on").textContent = t("another_one");
+    $("to-check").hidden = false;
+    if (goodTries >= 2) {
+      $("feedback").textContent += " " + t("try_ready");
+      focus($("to-check"));
+    } else focus($("go-on"));
+  }
+  $("to-check").addEventListener("click", startCheck);
   function startCheck() {
     stop();
+    turnPage = null;
     phase = "check";
     var taps = [], list;
     if (notesLesson()) list = noteQuestions(lesson.check.questions);
@@ -419,18 +465,31 @@
   }
   function begin(list) {
     items = list; n = 0; points = 0;
-    $("phase").textContent = t(phase === "try" ? "phase.try" : "phase.check");
-    $("phase-about").textContent = t(phase === "try" ? "phase.try_about" : "phase.check_about");
+    phaseWords();
+    var turn = turnPage !== null;
+    $("turn-text").hidden = !turn;
+    if (turn) rich($("turn-text"), t(lesson.learn[turnPage].text));
     screen("work");
     next();
   }
+  function phaseWords() {
+    var turn = turnPage !== null;
+    $("phase").textContent = t(turn ? "phase.turn" : phase === "try" ? "phase.try" : "phase.check");
+    $("phase-about").textContent = t(turn ? "phase.turn_about" : phase === "try" ? "phase.try_about" : "phase.check_about");
+  }
 
+  function progressWords() {
+    $("progress").textContent = phase === "try" && turnPage === null ? t("try_count", { n: n })
+      : t("progress", { n: n, total: items.length });
+  }
   function next() {
     stop();
     item = items[n];
     n += 1;
-    $("progress").textContent = t("progress", { n: n, total: items.length });
+    progressWords();
     $("feedback").textContent = "";
+    $("to-check").hidden = true;
+    $("go-on").textContent = t("next");
     $("feedback").className = "feedback";
     $("marks").textContent = "";
     $("answers").textContent = "";
@@ -640,6 +699,7 @@
     $("marks").textContent = q.notes.map(function (n, i) { return q.missed[i] ? "✗" : "✓"; }).join(" ");
     $("hint").textContent = "";
     say(t("tune.first", { hits: q.hits, total: q.notes.length }), score >= 0.8 ? "good" : "bad");
+    if (phase === "try") return triedOne(score);
     setTimeout(advance, 2200);
   }
   function pianoRelease(midi, time) {
@@ -771,6 +831,7 @@
     item.done = true;
     item.score = r.score;
     if (phase === "check") points += r.score;
+    if (phase === "try" && turnPage === null) return triedOne(r.score);
     $("after").hidden = false;
     $("again-tap").hidden = phase !== "try";
     focus($("go-on"));
@@ -819,13 +880,14 @@
     next();
   });
   $("go-on").addEventListener("click", function () {
-    if (phase !== "tried") return advance();
-    $("go-on").textContent = t("next");
-    startCheck();
+    if (phase === "tried") { $("go-on").textContent = t("next"); return startCheck(); }
+    if (phase === "try" && turnPage === null) { items.push(tryItem(items.length)); return next(); }   // another one
+    advance();
   });
 
   function advance() {
     if (n < items.length) return next();
+    if (turnPage !== null) return endTurn();
     if (phase === "try") return endTry();
     finish();
   }
@@ -881,6 +943,7 @@
   $("quit").addEventListener("click", function () {
     stop();
     if (phase === "check") EduGame.abandon();
+    if (turnPage !== null) { var p = turnPage; turnPage = null; return showLearn(p, true); }   // back to its page
     open(lesson, true);
   });
 
@@ -931,8 +994,8 @@
     if (!$("work").hidden && item && !RHYTHM_ITEMS[item.kind] && !item.done) showNoteQuestion();
     if (!$("learn").hidden) return showLearn(page);
     if (!$("done").hidden) return showDone();
-    $("phase").textContent = t(phase === "try" ? "phase.try" : "phase.check");
-    $("phase-about").textContent = t(phase === "try" ? "phase.try_about" : "phase.check_about");
-    $("progress").textContent = t("progress", { n: n, total: items.length });
+    phaseWords();
+    progressWords();
+    if (turnPage !== null) rich($("turn-text"), t(lesson.learn[turnPage].text));
   });
 })();

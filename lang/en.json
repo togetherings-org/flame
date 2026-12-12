@@ -20,7 +20,9 @@
     "credits": "The About panel: other people's work FLAME uses. Keep names as they are.",
     "option.letters": "Options: whether the piano's keys show the computer keyboard's letters. Until a learner presses a key on the computer keyboard, they don't, so a beginner doesn't take the letter on a key for its note's name.",
     "keys.t_names": "In the list of keys: in a language whose note names are letters (C D E F G A B), pressing that letter chooses that note's name as the answer.",
-    "piano.hint": "Under the piano while its keys don't show the computer's letters (not on phones and tablets)."
+    "piano.hint": "Under the piano while its keys don't show the computer's letters (not on phones and tablets).",
+    "phase.turn_about": "Your turn: the question or two at the end of a Learn page, about that page only. Unscored.",
+    "try_ready": "Added after a rhythm or tune in Try, once two have gone well (80% or more)."
   },
   "note.C": "C",
   "note.D": "D",
@@ -67,7 +69,7 @@
   "phase.learn": "Learn",
   "phase.try": "Practise",
   "phase.check": "Check",
-  "phase.try_about": "Practice doesn't count: take your time, and try again as often as you like.",
+  "phase.try_about": "Practice doesn't count: listen, try again, or try another as often as you like, and start the check when you're ready.",
   "phase.check_about": "This counts: score 80% to pass the lesson.",
   "learn_page": "Page {n} of {total}",
   "back": "Back",
@@ -104,7 +106,7 @@
     "one": "1 extra tap.",
     "other": "{n} extra taps."
   },
-  "try_done": "Practice done. Ready for the check?",
+  "try_done": "That's everything this lesson teaches. Ready for the check?",
   "start_check": "Start the check",
   "score": "Score: {score}%.",
   "passed": "You passed this lesson!",
@@ -389,5 +391,11 @@
   "q.playacc": "Play {name}.",
   "hint.playacc": "♯ is the next key to the right, ♭ the next key to the left, and ♮ is the white key itself.",
   "q.nameblack": "Which is a name of the lit key?",
-  "hint.nameblack": "A black key's sharp name comes from the white key on its left, and its flat name from the white key on its right."
+  "hint.nameblack": "A black key's sharp name comes from the white key on its left, and its flat name from the white key on its right.",
+  "your_turn": "Your turn",
+  "phase.turn": "Your turn",
+  "phase.turn_about": "A question or two about the page you just read. It doesn't count: take your time.",
+  "another_one": "Another one",
+  "try_ready": "You're ready for the check.",
+  "try_count": "Try {n}"
 }

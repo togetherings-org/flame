@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+- **Practice moves onto the Learn pages.** A page that teaches something ends with **Your turn**: one or two
+  questions about that page only, with its words still shown above them, not scored (a wrong answer is crossed off
+  and tried again), then the next page. Lessons about knowing something (the staff, the clefs, sharps and flats)
+  have no separate Practise any more: after the last page, the check.
+- **Try is open-ended in lessons that play** (rhythms and tunes): one at a time, as many as the learner likes, with
+  Listen, Try this again, Another one, and Start the check whenever they're ready. After two good ones, it says
+  they're ready.
+
 ## 0.5.0
 
 - **Playing**, two paths side by side (treble clef and bass clef), in English and French, each a card of its own on

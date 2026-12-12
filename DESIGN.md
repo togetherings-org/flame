@@ -87,13 +87,22 @@ from the web.
 Like LIT: first teach one small thing, then practise it, then check it. Each lesson only uses what earlier lessons
 taught.
 
-1. **Learn:** one to three short pages, each teaching one idea. Pages about notes show **a staff above a piano**:
+1. **Learn:** one to five short pages, each teaching one idea. Pages about notes show **a staff above a piano**:
    tapping a key shows its note on the staff, and tapping a note lights its key, so learners read the staff and learn
    the piano together.
-2. **Try:** about five practice questions, not scored. A wrong answer gets a hint and another try, and the right
-   note and key light up.
-3. **Check:** ten scored questions, about seven on the new idea and three reviewing earlier lessons in the same
-   path. 80% passes. On a wrong answer, the right note shows on the staff and its key lights, then the round goes on.
+   - **Your turn:** a page that teaches something ends with one or two questions about **that page only**
+     (js/lessons.js's `TURNS`), with the page's words still shown above them. Not scored: a wrong answer is crossed
+     off, a hint shows, and it's tried again. Then the next page. "Back to the lesson" goes back to the page.
+2. **Try**, only in lessons that **play** (rhythms and tunes): one rhythm or tune at a time, as many as the learner
+   likes. Listen first, Try this again, Another one, and Start the check whenever they're ready; after two good ones
+   (80% or more), it says they're ready. Not scored. Lessons about **knowing** something (the staff, the clefs, sharps
+   and flats) have no Try: the turns were their practice, and after the last page comes the check.
+3. **Check:** scored. 80% passes. On a wrong answer, the right note shows on the staff and its key lights, then the
+   round goes on.
+
+Practice used to be a separate round of questions before the check, too much like the check itself. If the turns and
+the open Try don't work out, **guided practice** is the idea to try next: a Practise round again, but stepping from
+help to none (the first question shows its answer, the second its hint, the third is on the learner's own).
 
 **Questions come from a balanced set:** each answer as often as the others, shuffled, and never the same question
 twice in a row. Answers are mostly played **on the piano** (on the screen, or the computer keyboard), so naming a note
@@ -194,8 +203,8 @@ while it's held.
 
 - **Learn:** two or three pages, each with an example to **Listen** to (a bar of clicks to count in, then the
   rhythm, with each note lit as it plays and the count shown).
-- **Try:** one question and one rhythm (rhythm 1: two rhythms). A wrong answer gets a hint and another go; a
-  rhythm can be listened to first and tried again as often as wanted.
+- **Your turn** on the Learn pages: how long a note lasts, and whether a bar adds up (rhythm 1 has none).
+- **Try:** rhythms, one at a time, as many as the learner likes (above).
 - **Check:** two questions and three rhythms (rhythm 1: four rhythms at different tempos; the review: four
   questions and six rhythms, with no Learn or Try). A question is a point, and a rhythm is the share of its notes
   tapped right (an extra tap takes a note away). The count shows while playing until the learner knows the lesson.
@@ -225,8 +234,7 @@ come from `js/staffq.js`.
 - **Learn:** pages with a staff, a piano, or both. **Show me** plays the staff's notes in turn, each lit on the staff
   and on the piano, or lights groups of keys. Some pages let the learner play: each white key played shows on the
   staff.
-- **Try:** three questions; a wrong answer gets a hint and another go. **Check:** six questions (the review: ten,
-  with no Learn or Try). Answers are buttons, or keys played on the piano (the screen's, or the computer keyboard).
+- **Your turn** on the Learn pages, no Try. **Check:** six questions (the review: twelve, with no Learn pages). Answers are buttons, or keys played on the piano (the screen's, or the computer keyboard).
   On a wrong key in the check, the right key is marked ✓.
 
 | Id | Lesson | Learn | Questions |
@@ -246,8 +254,8 @@ The note names took two lessons, not one (C, D, and E, then F, G, A, and B), for
 ### Treble clef and bass clef (parallel; treble is the default) — built in 0.4.0
 
 Each lesson reads notes on the staff and plays them on the piano at once. From the first lesson, playing a note asks
-for the right octave. Lessons work as in the staff and keyboard unit (Learn with Show me and "Try it" pages, three
-questions to practise, six in the check, ten in a review), with a clef on the staff and notes named ("G4").
+for the right octave. Lessons work as in the staff and keyboard unit (Learn with Show me and "Try it" pages, a turn
+after the pages that teach, six questions in the check, ten in a review), with a clef on the staff and notes named ("G4").
 
 - **Questions** (`js/staffq.js`): play the note shown (its own key, in its own octave); name it (the seven name
   buttons); which of three notes is the one named; a half step or a whole step between two notes taught. Each
@@ -295,7 +303,8 @@ card of its own on the menu ("Playing: treble clef", "Playing: bass clef"; each 
   time (the rhythm lessons' window), and long notes held into their last beat. A key on time but wrong is "on the
   wrong key"; keys no note took are extra, and each takes a note away. While a tune plays, a key sounds as long as
   it's held. **Listen** (Learn, and Try) plays the tune, each key lit as its note sounds.
-- **Try:** one tune (Try this again, as for rhythms). **Check:** three tunes (A whole tune: two; the review: four,
+- **Try:** one tune at a time, as many as the learner likes, as for rhythms. No turns: playing is practised in Try.
+  **Check:** three tunes (A whole tune: two; the review: four,
   one of each lesson's kind, the last four bars long). A tune scores the share of its notes played right.
 
 | Treble id | Bass id | Lesson | Tunes |
@@ -354,10 +363,14 @@ for later.
   note; tied notes as one tap; judging on time, held long enough, and extra taps; every lesson's rhythms, made 40
   times each, add up to whole bars, start long notes on strong beats, and have what the lesson teaches), and
   `js/tune.js` (every Playing lesson's tunes, made 40 times each, stay in the hand, start on C, E, or G, end on C,
-  and move by steps and skips; ABC with a clef and rests; judging keys in time).
+  and move by steps and skips; ABC with a clef and rests; judging keys in time), and every Learn page's turn (a
+  turn or none for each page, only kinds the lesson has, about notes taught by then, made right; the two clef paths
+  match page for page).
 - `python -m tests.e2e_browser` (`--only` runs some parts): each lesson served as its own package, as learners get
   it. Both languages open and fit a phone; every word reads 4.5:1 in both themes. Rhythm 1 the whole way (Learn
-  with Listen, a missed exercise and Try this again, Try, Check at 100%), and the checks of rhythm 3, 5, 6, 7, 8, and
+  with Listen, a missed exercise and Try this again, Another one, ready after two good ones, Check at 100%); turns
+  (the page's words shown, a wrong answer crossed off and tried again, back to the page, ready for the check after
+  the last page's turn, Try after a rhythm lesson's), and the checks of rhythm 3, 5, 6, 7, 8, and
   the review at 100% (by key presses sent when each note is due). A long note held with a key while the mouse rests
   on the Tap button's edge. A check done badly scores 0%. French Learn pages. Every Playing lesson's check at 100%
   (tunes read by tapping each key, tunes in time by each note's own computer key when it's due), and a tune read

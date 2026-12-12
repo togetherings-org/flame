@@ -48,7 +48,7 @@
   "phase.learn": "Apprendre",
   "phase.try": "S'entraîner",
   "phase.check": "Contrôle",
-  "phase.try_about": "L'entraînement ne compte pas : prends ton temps, et recommence autant que tu veux.",
+  "phase.try_about": "L'entraînement ne compte pas : écoute, recommence ou essaie-en un autre autant que tu veux, et commence le contrôle quand tu es prêt.",
   "phase.check_about": "Ceci compte : obtiens 80 % pour réussir la leçon.",
   "learn_page": "Page {n} sur {total}",
   "back": "Retour",
@@ -85,7 +85,7 @@
     "one": "1 frappe en trop.",
     "other": "{n} frappes en trop."
   },
-  "try_done": "Entraînement fini. Prêt pour le contrôle ?",
+  "try_done": "C'est tout ce que cette leçon enseigne. Prêt pour le contrôle ?",
   "start_check": "Commencer le contrôle",
   "score": "Score : {score} %.",
   "passed": "Tu as réussi cette leçon !",
@@ -370,5 +370,11 @@
   "q.playacc": "Joue {name}.",
   "hint.playacc": "♯, c'est la touche juste à droite ; ♭, la touche juste à gauche ; ♮, la touche blanche elle-même.",
   "q.nameblack": "Lequel de ces noms est celui de la touche allumée ?",
-  "hint.nameblack": "Le nom en dièse d'une touche noire vient de la touche blanche à sa gauche, et son nom en bémol de la touche blanche à sa droite."
+  "hint.nameblack": "Le nom en dièse d'une touche noire vient de la touche blanche à sa gauche, et son nom en bémol de la touche blanche à sa droite.",
+  "your_turn": "À toi",
+  "phase.turn": "À toi",
+  "phase.turn_about": "Une question ou deux sur la page que tu viens de lire. Cela ne compte pas : prends ton temps.",
+  "another_one": "Un autre",
+  "try_ready": "Tu es prêt pour le contrôle.",
+  "try_count": "Essai {n}"
 }
