@@ -668,4 +668,19 @@ test("time signature lessons: bars that fit, 5/4's long notes inside their group
   assert.ok(L.find("time-2").learn.some(function (p) { return p.example && p.example.meter === "C"; }), "C, common time");
 });
 
+test("a lesson that asks how many beats a bar adds up to has a rhythm that can make those bars (not only 6/8)", function () {
+  var random = R.seeded(13);
+  L.LESSONS.filter(function (l) { return l.questions && l.questions.indexOf("bar") >= 0; }).forEach(function (l) {
+    var fit = (Array.isArray(l.rhythm) ? l.rhythm : [l.rhythm]).filter(function (sp) { return R.meter(sp.meter).count !== 0.5; });
+    assert.ok(fit.length, l.id);
+    fit.forEach(function (sp) {
+      var unit = R.meter(sp.meter).count, n = sp.beats / unit;
+      var groups = sp.groups.filter(function (g) { return R.GROUPS[g].length === 1 || g === "ee"; });
+      [-1, 0, 1].forEach(function (off) {
+        for (var k = 0; k < 10; k++) assert.strictEqual(R.barBeats(R.makeBar(groups, (n + off) * unit, random)), (n + off) * unit, l.id);
+      });
+    });
+  });
+});
+
 console.log(passed + " tests passed.");

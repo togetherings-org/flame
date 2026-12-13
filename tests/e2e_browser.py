@@ -11,6 +11,7 @@ work, and plays lessons through Learn, Try, and Check. It fails on any error or 
 """
 import argparse
 import json
+import time
 import os
 import sys
 
@@ -698,8 +699,9 @@ def main():
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):
+                    began = time.time()
                     run()
-                    print("ok   " + name)
+                    print("ok   %s (%d s)" % (name, time.time() - began), flush=True)
             browser.close()
     finally:
         for server, _ in servers.values():

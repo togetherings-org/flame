@@ -419,8 +419,12 @@
   function counts(s, quarters) { return quarters / R.meter(s.meter).count; }
   // How many beats a bar adds up to: one beat fewer than the time signature, the same, or one more. Where the
   // beat isn't a quarter note, the question says which time signature it's counted in.
-  function barItem(i, wanted) {
-    var s = specFor(i), unit = R.meter(s.meter).count, n = counts(s, s.beats);
+  // (6/8 counts eighth notes, and its groups can't make a bar one count short or over: a review takes another.)
+  function barItem(i, off) {
+    var s = specFor(i), all = Array.isArray(lesson.rhythm) ? lesson.rhythm : [lesson.rhythm];
+    var others = all.filter(function (x) { return R.meter(x.meter).count !== 0.5; });
+    if (R.meter(s.meter).count === 0.5) s = others[i % others.length];
+    var unit = R.meter(s.meter).count, n = counts(s, s.beats), wanted = n + off;
     var groups = s.groups.filter(function (g) { return R.GROUPS[g].length === 1 || g === "ee"; });
     var bar = R.makeBar(groups, wanted * unit, Math.random);
     return { kind: "bar", bars: [bar], answer: wanted, options: [n - 1, n, n + 1, n + 2],
@@ -475,8 +479,7 @@
     var out = [], kinds = deck(lesson.questions, count);
     var values = deck(askable(), count), sizes = deck([-1, 0, 1], count);
     kinds.forEach(function (k, i) {
-      var s = specFor(i);
-      out.push(k === "bar" ? barItem(i, counts(s, s.beats) + sizes[i]) : k === "meter" ? meterItem(i)
+      out.push(k === "bar" ? barItem(i, sizes[i]) : k === "meter" ? meterItem(i)
         : k === "symbol" ? symbolItem(i) : valueItem(i, values[i]));
     });
     return out;
@@ -540,7 +543,7 @@
     var ctx = questionCtx();
     begin(lesson.learn[p].turn.map(function (q, i) {
       if (q[0] === "value") return valueItem(i, q[1]);
-      if (q[0] === "bar") return barItem(i, counts(specFor(i), specFor(i).beats) + q[1]);
+      if (q[0] === "bar") return barItem(i, q[1]);
       if (q[0] === "meter") return meterItem(i);
       if (q[0] === "symbol") return symbolItem(q[1] === "C" ? 0 : 1);
       return Q.make(q[0], q[1], Math.random, lesson.names, ctx);
