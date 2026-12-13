@@ -90,7 +90,7 @@
     }
     return keys;
   }
-  var RHYTHM_ITEMS = { tap: true, bar: true, value: true };
+  var RHYTHM_ITEMS = { tap: true, bar: true, value: true, meter: true, symbol: true };
   function notesLesson() { return !!lesson && lesson.kind === "notes"; }
   function playLesson() { return !!lesson && lesson.kind === "play"; }
   function keyLesson() { return !!lesson && lesson.kind === "key"; }
@@ -142,6 +142,13 @@
       });
       el.appendChild(p);
     });
+  }
+  /** A time signature as words can say it: "4/4", and "2/2" for ABC's "C|" (the ¢ sign is drawn, not written). */
+  function meterText(m) { return m === "C" ? "4/4" : m === "C|" ? "2/2" : m; }
+  function rhythmHint(q) {
+    if (q.kind === "meter" || q.kind === "symbol") return t("hint." + q.kind);
+    if (q.kind === "bar") return t(q.meter ? "hint.bar_cut" : "hint.bar");
+    return t(q.eighths ? "hint.value_counts" : "hint.value");
   }
   function beatsText(b) {
     var whole = Math.floor(b), half = b % 1 !== 0;
@@ -393,7 +400,8 @@
   $("listen").addEventListener("click", function () {
     var ex = lesson.learn[page].example;
     if (ex.tune) return play(ex.tune, $("learn-music"), $("learn-count"), false);
-    play({ bars: ex.bars, meter: ex.meter, bpm: ex.bpm, clicksOnly: ex.clicksOnly }, $("learn-music"), $("learn-count"), false);
+    play({ bars: ex.bars, meter: ex.meter, bpm: ex.bpm, clicksOnly: ex.clicksOnly, click: ex.click, counting: ex.counting },
+      $("learn-music"), $("learn-count"), false);
   });
 
   // ---- Making Try's and Check's items
@@ -403,28 +411,48 @@
   }
   function tapItem(i) {
     var s = specFor(i);
-    return { kind: "tap", bars: R.makeRhythm(s, 2, Math.random), meter: s.meter, bpm: s.tempos ? s.tempos[i % s.tempos.length] : s.bpm };
+    return { kind: "tap", bars: R.makeRhythm(s, 2, Math.random), meter: s.meter, bpm: s.tempos ? s.tempos[i % s.tempos.length] : s.bpm,
+      counting: s.counting };
   }
-  // How many beats a bar adds up to: one beat fewer than the time signature, the same, or one more.
+  // Beats are counted as the time signature counts them: a half note is 1 beat in cut time, and in 6/8 the
+  // counts are eighth notes (a dotted quarter note is 3). R.BEATS are quarter notes.
+  function counts(s, quarters) { return quarters / R.meter(s.meter).count; }
+  // How many beats a bar adds up to: one beat fewer than the time signature, the same, or one more. Where the
+  // beat isn't a quarter note, the question says which time signature it's counted in.
   function barItem(i, wanted) {
-    var s = specFor(i);
+    var s = specFor(i), unit = R.meter(s.meter).count, n = counts(s, s.beats);
     var groups = s.groups.filter(function (g) { return R.GROUPS[g].length === 1 || g === "ee"; });
-    var bar = R.makeBar(groups, wanted, Math.random);
-    return { kind: "bar", bars: [bar], answer: wanted, options: [s.beats - 1, s.beats, s.beats + 1, s.beats + 2] };
+    var bar = R.makeBar(groups, wanted * unit, Math.random);
+    return { kind: "bar", bars: [bar], answer: wanted, options: [n - 1, n, n + 1, n + 2],
+      meter: unit === 1 ? null : s.meter };
   }
   // How many beats one note or rest lasts.
   // The bar comes from a rhythm that uses the value (a review mixes rhythms, and not all of them have rests).
   function valueItem(i, value) {
     var made = R.barWith(lesson.rhythm, value, Math.random), bars = made.bars, s = made.spec, where = made.at;
-    var b = R.BEATS[value];
-    var choices = [0.5, 1, 1.5, 2, 3, 4].filter(function (x) { return knownBeats().indexOf(x) >= 0 || x === b; });
+    var b = counts(s, R.BEATS[value]);
+    var choices = [0.5, 1, 1.5, 2, 3, 4, 6].filter(function (x) {
+      return knownBeats().map(function (k) { return counts(s, k); }).indexOf(x) >= 0 || x === b;
+    });
     while (choices.length > 4) {       // keep the answer and the three nearest it
       var far = choices.reduce(function (a, x) { return Math.abs(x - b) > Math.abs(a - b) ? x : a; }, b);
       choices.splice(choices.indexOf(far), 1);
     }
     [1, 2, 4, 0.5].forEach(function (x) { if (choices.length < 3 && choices.indexOf(x) < 0) choices.push(x); });
     choices.sort(function (x, y) { return x - y; });
-    return { kind: "value", bars: bars, meter: s.meter, at: where, rest: value.charAt(0) === "r", answer: b, options: choices };
+    return { kind: "value", bars: bars, meter: s.meter, at: where, rest: value.charAt(0) === "r", answer: b, options: choices,
+      eighths: R.meter(s.meter).count === 0.5 };
+  }
+  // Which time signature a bar fits (shown with none): the lesson's time signatures, each a different length.
+  function meterItem() {
+    var all = lesson.meters, m = all[Math.floor(Math.random() * all.length)], quarters = R.meter(m).bar;
+    var spec = { beats: quarters, meter: m, groups: ["q", "h", "ee", "rq"].concat(quarters >= 3 ? ["dh"] : []) };
+    return { kind: "meter", bars: R.makeRhythm(spec, 1, Math.random), answer: m, options: all.slice() };
+  }
+  // What C and ¢ stand for: the same as 4/4 (common time) and 2/2 (cut time).
+  function symbolItem(i) {
+    var sign = i % 2 ? "C|" : "C";
+    return { kind: "symbol", sign: sign, answer: sign === "C" ? "4/4" : "2/2", options: ["2/4", "4/4", "2/2"] };
   }
   // The note and rest values this lesson's questions can ask about (no eighths alone, no tied notes).
   function askable() {
@@ -447,7 +475,9 @@
     var out = [], kinds = deck(lesson.questions, count);
     var values = deck(askable(), count), sizes = deck([-1, 0, 1], count);
     kinds.forEach(function (k, i) {
-      out.push(k === "bar" ? barItem(i, specFor(i).beats + sizes[i]) : valueItem(i, values[i]));
+      var s = specFor(i);
+      out.push(k === "bar" ? barItem(i, counts(s, s.beats) + sizes[i]) : k === "meter" ? meterItem(i)
+        : k === "symbol" ? symbolItem(i) : valueItem(i, values[i]));
     });
     return out;
   }
@@ -510,7 +540,9 @@
     var ctx = questionCtx();
     begin(lesson.learn[p].turn.map(function (q, i) {
       if (q[0] === "value") return valueItem(i, q[1]);
-      if (q[0] === "bar") return barItem(i, specFor(i).beats + q[1]);
+      if (q[0] === "bar") return barItem(i, counts(specFor(i), specFor(i).beats) + q[1]);
+      if (q[0] === "meter") return meterItem(i);
+      if (q[0] === "symbol") return symbolItem(q[1] === "C" ? 0 : 1);
       return Q.make(q[0], q[1], Math.random, lesson.names, ctx);
     }));
   }
@@ -616,21 +648,28 @@
   function showQuestion() {
     var q = item;
     if (q.kind === "bar") {
-      $("question").textContent = t("q.bar");
+      $("question").textContent = q.meter ? t("q.bar_in", { meter: meterText(q.meter) }) : t("q.bar");
       draw($("music"), R.toAbc(q.bars, "none"), t("music.bar"));
+    } else if (q.kind === "meter") {
+      $("question").textContent = t("q.meter");
+      draw($("music"), R.toAbc(q.bars, "4/4", { hideMeter: true }), t("music.bar"));
+    } else if (q.kind === "symbol") {
+      $("question").textContent = t("q.symbol");
+      draw($("music"), "X:1\nM:" + q.sign + "\nL:1/8\nK:C clef=perc stafflines=1\nx8 |]\n", t("music.time_signature"), 150);
     } else {
-      $("question").textContent = t(q.rest ? "q.value_rest" : "q.value_note");
+      $("question").textContent = t(q.eighths ? (q.rest ? "q.value_rest_counts" : "q.value_note_counts")
+        : q.rest ? "q.value_rest" : "q.value_note");
       draw($("music"), R.toAbc(q.bars, q.meter, { mark: q.at }), t("music.rhythm_marked"));
       mark($("music"), q.at, "ask", true);
     }
-    $("hint").textContent = helpOn() ? t(q.kind === "bar" ? "hint.bar" : "hint.value") : "";
+    $("hint").textContent = helpOn() ? rhythmHint(q) : "";
     q.options.forEach(function (o, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "answer";
       b.setAttribute("data-answer", String(o));
       b.setAttribute("data-number", String(i + 1));
-      b.textContent = beatsText(o);
+      b.textContent = typeof o === "string" ? meterText(o) : beatsText(o);
       b.addEventListener("click", function () { answer(o, b); });
       $("answers").appendChild(b);
     });
@@ -644,12 +683,12 @@
     var ok = rhythm ? value === item.answer : Q.right(item, value);
     if (phase === "try" && !ok) {        // Try: say so, and let them try again
       button.disabled = true;
-      say(t("try_again", { hint: rhythm ? t(item.kind === "bar" ? "hint.bar" : "hint.value") : hintFor(item) }), "bad");
+      say(t("try_again", { hint: rhythm ? rhythmHint(item) : hintFor(item) }), "bad");
       return;
     }
     item.done = true;
     if (ok) points += 1;
-    say(ok ? t("right") : rhythm ? t("wrong", { answer: beatsText(item.answer) }) : t("wrong_answer", { answer: optionText(item, item.answer) }), ok ? "good" : "bad");
+    say(ok ? t("right") : rhythm ? t("wrong", { answer: typeof item.answer === "string" ? meterText(item.answer) : beatsText(item.answer) }) : t("wrong_answer", { answer: optionText(item, item.answer) }), ok ? "good" : "bad");
     setTimeout(advance, ok ? 700 : 1800);
   }
   // ---- The notes lessons' questions
@@ -846,16 +885,22 @@
   function play(r, musicEl, countEl, tapping) {
     stop();
     if (!Sound.start()) return;
-    var beatsPerBar = r.meter === "3/4" ? 3 : 4, ms = 60000 / r.bpm;
+    // bpm counts the time signature's beat (a half note in cut time, a dotted quarter in 6/8); ms is a quarter
+    // note's length, since note lengths and places are in quarter notes. An example can click faster (r.click:
+    // 6/8's eighth notes, to start with).
+    var info = R.meter(r.meter), barQ = info.bar, beatMs = 60000 / r.bpm, ms = beatMs / info.beat;
     var syms = R.symbols(r.bars), notes = r.pitches ? Tune.notes(r) : R.notes(r.bars);
     var hold = r.pitches ? !!r.hold : !!lesson.hold;
-    var total = r.bars.length * beatsPerBar, first = Sound.now() + 0.5;
+    var total = r.bars.length * barQ, first = Sound.now() + 0.5;
     var t0 = Sound.toPageTime(first);                 // the first count-in click, on the page's clock
-    for (var b = 0; b < beatsPerBar + total; b++) Sound.click(first + b * ms / 1000, b % beatsPerBar === 0);
-    var start = t0 + beatsPerBar * ms;                // the rhythm's first beat
+    var barClicks = R.clicks(r.meter, r.click);
+    for (var b = 0; b <= r.bars.length; b++) {        // a bar to count in, then each bar
+      barClicks.forEach(function (c) { Sound.click(first + (b * barQ + c.at) * ms / 1000, c.strong, c.accent); });
+    }
+    var start = t0 + barQ * ms;                       // the rhythm's first beat
     if (!tapping && !r.clicksOnly) {
       notes.forEach(function (nt) {
-        var when = first + (beatsPerBar + nt.at) * ms / 1000;
+        var when = first + (barQ + nt.at) * ms / 1000;
         Sound.note(r.pitches ? nt.midi : TONE, nt.beats * ms / 1000 * 0.9, when);
         if (r.pitches && piano.active) {           // the key lights as its note sounds
           var on = (Sound.toPageTime(when) - performance.now());
@@ -865,16 +910,19 @@
       });
     }
     playing = {
-      tapping: tapping, musicEl: musicEl, countEl: countEl, ms: ms, beatsPerBar: beatsPerBar, syms: syms,
-      start: start, end: start + total * ms, countIn: [], presses: [], shown: null, halves: lesson.counting === "halves",
+      tapping: tapping, musicEl: musicEl, countEl: countEl, ms: ms, beatMs: beatMs, barQ: barQ, meter: r.meter, syms: syms,
+      start: start, end: start + total * ms, countIn: [], presses: [], shown: null,
+      halves: (r.counting || lesson.counting) === "halves",
       tune: !!r.pitches,
       notesMs: notes.map(function (nt) {
         var at = start + nt.at * ms;
-        return { at: at, end: at + nt.beats * ms, hold: hold && nt.beats >= 2, holdUntil: R.holdUntil(at, nt.beats, ms),
+        // a note of two beats or more is held into its last beat (in cut time a whole note, in 6/8 a dotted half)
+        return { at: at, end: at + nt.beats * ms, hold: hold && nt.beats >= 2 * info.beat,
+          holdUntil: R.holdUntil(at, nt.beats / info.beat, beatMs),
           symbols: nt.symbols, midi: nt.midi };
       })
     };
-    for (var c = 0; c < beatsPerBar; c++) playing.countIn.push(t0 + c * ms);
+    R.clicks(r.meter).forEach(function (c) { playing.countIn.push(t0 + c.at * ms); });   // the count-in's beats
     $("work").setAttribute("data-notes", JSON.stringify(playing.notesMs.map(function (x) {
       return x.midi === undefined ? [Math.round(x.at), Math.round(x.end)] : [Math.round(x.at), Math.round(x.end), x.midi];
     })));                                            // for the tests: when each note starts and ends (and its key)
@@ -889,17 +937,17 @@
     playing = null;
   }
 
-  // Counts as it plays ("1 2 3 4", or "1 and 2 and"), and lights each note as it comes.
+  // Counts as it plays ("1 2 3 4", "1 + 2 +", or 6/8's "1 2 3 4 5 6"), and lights each note as it comes.
   function frame() {
     var p = playing;
     if (!p) return;
     var now = performance.now(), beat = (now - p.start) / p.ms, count = "";
     if (now < p.start) {
-      var c = Math.floor((now - p.countIn[0]) / p.ms);
-      count = c >= 0 ? String(c + 1) : "";
+      var c = (now - p.countIn[0]) / p.ms;              // the count-in counts as the time signature does
+      count = c >= 0 ? R.countAt(p.meter, c % p.barQ, false) : "";
     } else if (now < p.end && (!p.tapping || phase === "try" || helpOn())) {
-      var inBar = beat % p.beatsPerBar;
-      count = inBar % 1 >= 0.5 && p.halves ? t("count_and") : String(Math.floor(inBar) + 1);
+      count = R.countAt(p.meter, beat % p.barQ, p.halves);
+      if (count === "+") count = t("count_and");
     }
     if (count !== p.shown) { p.shown = count; p.countEl.textContent = count; }
     p.syms.forEach(function (s) {
@@ -916,9 +964,9 @@
     p.countEl.textContent = "";
     if (!p.tapping) return;
     $("tap").disabled = true;
-    var split = p.start - p.ms / 2;
+    var split = p.start - p.beatMs / 2;
     var counted = p.presses.filter(function (x) { return x.down < split; }).map(function (x) { return x.down; });
-    if (counted.length >= 2) delay = M.tapDelay(p.countIn, counted, p.ms);
+    if (counted.length >= 2) delay = M.tapDelay(p.countIn, counted, p.beatMs);
     var later = p.presses.filter(function (x) { return x.down >= split; });
     var r = p.tune ? Tune.judge(p.notesMs, later, delay) : R.judge(p.notesMs, later, delay);
     $("work").setAttribute("data-judged", JSON.stringify({ delay: Math.round(delay), results: r.results,

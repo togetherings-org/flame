@@ -68,7 +68,14 @@ lesson shows the key's scale, its place on the circle of fifths, and a short tun
 5. **Review.**
 6. Optional, after the review: **B, F♯, and C♯ major** (5 to 7 sharps) / **D♭, G♭, and C♭ major** (5 to 7 flats).
 
-[DESIGN.md](DESIGN.md) has the plan for the lessons to come (more clefs, choir, tonic sol-fa, drum kit), the standards the game uses (ABC notation, MIDI note numbers), and how the computer keyboard plays like a
+**Time signatures** (everyone; percussion can take it straight after Rhythm):
+1. **2/4 time.**
+2. **Common time and cut time:** C is 4/4; in cut time (¢ or 2/2) the half note gets the beat.
+3. **6/8 time:** six eighth-note counts, then felt in two.
+4. **Review.**
+5. Optional, after the review: **5/4 time**, felt as 3 + 2.
+
+[DESIGN.md](DESIGN.md) has the plan for the lessons to come (marks and terms, sixteenth notes and triplets, more clefs, choir, tonic sol-fa, drum kit), the standards the game uses (ABC notation, MIDI note numbers), and how the computer keyboard plays like a
 piano.
 
 ## Playing the piano on a computer keyboard

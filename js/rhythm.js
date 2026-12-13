@@ -12,6 +12,39 @@
   var BEATS = { w: 4, h: 2, dh: 3, q: 1, dq: 1.5, e: 0.5, rw: 4, rh: 2, rq: 1 };
   var ABC = { w: "B8", h: "B4", dh: "B6", q: "B2", dq: "B3", e: "B", rw: "z8", rh: "z4", rq: "z2" };
 
+  /** Time signatures, as ABC's M: field writes them ("C" is common time, 4/4; "C|" cut time, 2/2). Lengths are in
+      quarter notes, as BEATS are: bar, how long a bar is; beat, what gets the beat (the metronome clicks on it);
+      count, what the counting counts ("1 2 3 4 5 6" in 6/8 counts eighth notes); groups, beats grouped by accent
+      (5/4 as 3 + 2: a long note never crosses from one group into the next). */
+  var METERS = {
+    "4/4": { bar: 4, beat: 1, count: 1 }, "C": { bar: 4, beat: 1, count: 1 },
+    "3/4": { bar: 3, beat: 1, count: 1 }, "2/4": { bar: 2, beat: 1, count: 1 },
+    "2/2": { bar: 4, beat: 2, count: 2 }, "C|": { bar: 4, beat: 2, count: 2 },
+    "6/8": { bar: 3, beat: 1.5, count: 0.5 },
+    "5/4": { bar: 5, beat: 1, count: 1, groups: [3, 2] }
+  };
+  function meter(m) {
+    if (!METERS[m]) throw new Error("not a time signature here: " + m);
+    return METERS[m];
+  }
+  /** Where the clicks of a bar fall (quarter notes from its start), and which are accented: the first of the bar
+      (strong), and the first of each other group (5/4's beat 4). [{at, strong, accent}] */
+  function clicks(m, every) {
+    var info = meter(m), step = every || info.beat, out = [], starts = [0], g = 0;
+    (info.groups || []).forEach(function (n) { g += n; starts.push(g * info.beat); });
+    for (var at = 0; at < info.bar - 1e-9; at += step) {
+      out.push({ at: at, strong: at === 0, accent: at !== 0 && starts.indexOf(at) >= 0 });
+    }
+    return out;
+  }
+  /** What the counting says at a point in a bar (quarter notes from its start): the count's number, or "+"
+      halfway through a count when `halves` (1 + 2 +). */
+  function countAt(m, inBar, halves) {
+    var info = meter(m), n = Math.floor(inBar / info.count + 1e-9);
+    if (halves && inBar - n * info.count >= info.count / 2 - 1e-9) return "+";
+    return String(n + 1);
+  }
+
   /** A code as {value, beats, rest, tie}. */
   function symbol(code) {
     var tie = code.charAt(code.length - 1) === "-", v = tie ? code.slice(0, -1) : code;
@@ -23,22 +56,22 @@
     return bar.reduce(function (sum, code) { return sum + symbol(code).beats; }, 0);
   }
 
-  /** The rhythm in ABC notation, on a one-line percussion staff. An eighth note that starts halfway through a
-      beat is beamed to the note before it, as music is written. With {mark: i}, the i-th note or rest (counted
+  /** The rhythm in ABC notation, on a one-line percussion staff. An eighth note that starts after a beat's
+      start is beamed to the note before it, as music is written (in 6/8, the three eighths of a beat together). With {mark: i}, the i-th note or rest (counted
       over every bar) gets an arrow above it, an ABC annotation ("^▼"). */
   function toAbc(bars, meter, opts) {
-    var k = 0, markAt = opts && opts.mark !== undefined ? opts.mark : -1;
+    var k = 0, markAt = opts && opts.mark !== undefined ? opts.mark : -1, beat = METERS[meter] ? METERS[meter].beat : 1;
     var body = bars.map(function (bar) {
       var at = 0, out = "";
       bar.forEach(function (code, i) {
-        var s = symbol(code), off = at % 1 !== 0;
+        var s = symbol(code), off = Math.abs(at / beat - Math.round(at / beat)) > 1e-9;
         out += (i === 0 || (s.value === "e" && off) ? "" : " ") + (k === markAt ? '"^▼"' : "") + ABC[s.value] + (s.tie ? "-" : "");
         k += 1;
         at += s.beats;
       });
       return out;
     }).join(" | ");
-    return "X:1\nM:" + meter + "\nL:1/8\n%%stretchlast 1\nK:C clef=perc stafflines=1\n" + body + " |]\n";
+    return "X:1\nM:" + (opts && opts.hideMeter ? "none" : meter) + "\nL:1/8\n%%stretchlast 1\nK:C clef=perc stafflines=1\n" + body + " |]\n";
   }
 
   /** Every written note and rest in order, with its start and length in beats from the first bar's start:
@@ -121,19 +154,32 @@
   /** Groups of notes that go together, by beats: a lesson picks from the ones it has taught. */
   var GROUPS = {
     q: ["q"], h: ["h"], w: ["w"], dh: ["dh"], ee: ["e", "e"], dqe: ["dq", "e"],
+    dq: ["dq"], eee: ["e", "e", "e"], qe: ["q", "e"],
     rq: ["rq"], rh: ["rh"], rw: ["rw"]
   };
   function groupBeats(g) { return barBeats(GROUPS[g]); }
 
   /** One bar of `beats` beats from the groups allowed. Halves and longer start on a strong beat (1 or 3 in 4/4,
-      1 in 3/4), as beginners' music is written; dotted quarter and eighth start on a beat. */
-  function makeBar(groups, beats, random) {
+      1 in 3/4), as beginners' music is written; dotted quarter and eighth start on a beat. With a time signature
+      that groups its beats (5/4: 3 + 2), a long note starts on a group's beat 1 or 3 and stays in its group. */
+  function makeBar(groups, beats, random, m) {
+    var info = m && METERS[m], starts = null;
+    if (info && info.groups) {
+      starts = [0];
+      info.groups.forEach(function (n) { starts.push(starts[starts.length - 1] + n * info.beat); });
+    }
     for (var tries = 0; tries < 200; tries++) {
       var bar = [], at = 0, ok = true;
       while (at < beats && ok) {
         var fits = groups.filter(function (g) {
           var b = groupBeats(g);
           if (at + b > beats) return false;
+          if (starts) {
+            var gi = 0;
+            while (starts[gi + 1] <= at) gi++;
+            if (b >= 2 && ((at - starts[gi]) % 2 !== 0 || at + b > starts[gi + 1])) return false;
+            return true;
+          }
           if (b >= 2 && at % 2 !== 0 && !(beats === 3 && b === 2 && at === 1)) return false;
           return true;
         });
@@ -153,7 +199,7 @@
   function makeRhythm(spec, count, random, silent) {
     for (var tries = 0; tries < 500; tries++) {
       var bars = [];
-      for (var i = 0; i < count; i++) bars.push(makeBar(spec.groups, spec.beats, random));
+      for (var i = 0; i < count; i++) bars.push(makeBar(spec.groups, spec.beats, random, spec.meter));
       if (spec.tie && count > 1) {
         var end = bars[0][bars[0].length - 1], start = bars[1][0];
         if (symbol(end).rest || symbol(start).rest || end === "e" || start === "e") continue;
@@ -196,7 +242,7 @@
     };
   }
 
-  var Rhythm = { BEATS: BEATS, GROUPS: GROUPS, symbol: symbol, barBeats: barBeats, toAbc: toAbc, symbols: symbols,
+  var Rhythm = { METERS: METERS, meter: meter, clicks: clicks, countAt: countAt, BEATS: BEATS, GROUPS: GROUPS, symbol: symbol, barBeats: barBeats, toAbc: toAbc, symbols: symbols,
     notes: notes, window: window, judge: judge, holdUntil: holdUntil, makeBar: makeBar, makeRhythm: makeRhythm,
     barWith: barWith, seeded: seeded };
   if (typeof module !== "undefined" && module.exports) module.exports = Rhythm;

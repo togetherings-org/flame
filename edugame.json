@@ -102,7 +102,12 @@
         "flats-r": "lesson.flats-r",
         "flats-5": "lesson.flats-5",
         "flats-6": "lesson.flats-6",
-        "flats-7": "lesson.flats-7"
+        "flats-7": "lesson.flats-7",
+        "time-1": "lesson.time-1",
+        "time-2": "lesson.time-2",
+        "time-3": "lesson.time-3",
+        "time-r": "lesson.time-r",
+        "time-4": "lesson.time-4"
       },
       "total": {
         "label": "all_lessons_board",
@@ -865,6 +870,63 @@
           "optional": true
         }
       }
+    },
+    {
+      "id": "time-1",
+      "title": "lesson.time-1",
+      "description": "lesson.time-1.about",
+      "config": {
+        "lesson": "time-1",
+        "menu": {
+          "group": "time"
+        }
+      }
+    },
+    {
+      "id": "time-2",
+      "title": "lesson.time-2",
+      "description": "lesson.time-2.about",
+      "config": {
+        "lesson": "time-2",
+        "menu": {
+          "group": "time"
+        }
+      }
+    },
+    {
+      "id": "time-3",
+      "title": "lesson.time-3",
+      "description": "lesson.time-3.about",
+      "config": {
+        "lesson": "time-3",
+        "menu": {
+          "group": "time"
+        }
+      }
+    },
+    {
+      "id": "time-r",
+      "title": "lesson.time-r",
+      "description": "lesson.time-r.about",
+      "config": {
+        "lesson": "time-r",
+        "menu": {
+          "group": "time",
+          "review": true
+        }
+      }
+    },
+    {
+      "id": "time-4",
+      "title": "lesson.time-4",
+      "description": "lesson.time-4.about",
+      "config": {
+        "lesson": "time-4",
+        "menu": {
+          "group": "time",
+          "optional": true
+        }
+      }
     }
   ],
   "exclude": [
@@ -902,6 +964,9 @@
         },
         {
           "id": "keys"
+        },
+        {
+          "id": "time"
         }
       ],
       "headings": [

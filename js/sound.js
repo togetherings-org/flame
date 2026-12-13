@@ -67,11 +67,13 @@
   }
 
   /** A metronome click at `when` on the sound clock; a higher one on the first beat of a bar. */
-  function click(when, first) {
+  /** A metronome click: higher on a bar's first beat (first), and a little higher on the first beat of a group
+      within the bar (accent: 5/4's beat 4). */
+  function click(when, first, accent) {
     if (!start()) return;
     var osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = "square";
-    osc.frequency.value = first ? 1760 : 1320;
+    osc.frequency.value = first ? 1760 : accent ? 1540 : 1320;
     gain.gain.setValueAtTime(0.0001, when);
     gain.gain.exponentialRampToValueAtTime(0.5, when + 0.002);
     gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);

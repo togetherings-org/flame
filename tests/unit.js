@@ -194,15 +194,15 @@ test("every lesson's Learn examples add up to whole bars", function () {
   L.LESSONS.forEach(function (lesson) {
     lesson.learn.forEach(function (page) {
       if (!page.example || !page.example.bars) return;
-      var beats = page.example.meter === "3/4" ? 3 : 4;
+      var beats = R.meter(page.example.meter).bar;
       page.example.bars.forEach(function (bar) { assert.strictEqual(R.barBeats(bar), beats, lesson.id + " " + bar.join(" ")); });
     });
   });
 });
 
-test("every lesson's next lesson exists, or is a lesson still to build", function () {
+test("every lesson's next lesson exists (or none, at the end of what's built)", function () {
   L.LESSONS.forEach(function (lesson) {
-    assert.ok(L.find(lesson.next), lesson.id + " -> " + lesson.next);
+    assert.ok(L.find(lesson.next) || (lesson.next === null && /^time-/.test(lesson.id)), lesson.id + " -> " + lesson.next);
   });
 });
 
@@ -407,6 +407,8 @@ test("Your turn: every Learn page's questions are about the lesson, made right, 
         assert.ok(lesson.questions.indexOf(q[0]) >= 0, id + " asks " + q[0] + ", a kind the lesson has");
         if (q[0] === "value") { assert.ok(R.BEATS[q[1]] > 0, id + " " + q[1]); return; }
         if (q[0] === "bar") { assert.ok([-1, 0, 1].indexOf(q[1]) >= 0, id); return; }
+        if (q[0] === "meter") { assert.ok(lesson.meters.length >= 2, id); return; }
+        if (q[0] === "symbol") { assert.ok(["C", "C|"].indexOf(q[1]) >= 0, id); return; }
         var ctx = lesson.clef ? { clef: lesson.clef, pool: lesson.notes, staff: L.STAFF[lesson.clef], asks: lesson.asks,
           keys: lesson.keys, ladder: lesson.ladder } : null;
         if (lesson.kind === "key") assert.ok(lesson.keys.indexOf(String(q[1]).split(":")[0]) >= 0, id + ": " + q[1] + " is the lesson's key");
@@ -613,6 +615,57 @@ test("the menu: every lesson a package in its card and section, a review the who
     assert.ok(game.scoring.boards.names[l.id], l.id + "'s scoreboard");
     if (["clefs", "playing", "keys"].indexOf(menu.group) >= 0) assert.ok(menu.heading, l.id + ": a section");
   });
+});
+
+// ---- Time signatures
+
+test("time signatures: where the metronome clicks, and what the count says", function () {
+  function at(m, every) { return R.clicks(m, every).map(function (c) { return c.at + (c.strong ? "!" : c.accent ? ">" : ""); }).join(" "); }
+  assert.strictEqual(at("4/4"), "0! 1 2 3");
+  assert.strictEqual(at("C"), "0! 1 2 3", "common time is 4/4");
+  assert.strictEqual(at("2/4"), "0! 1");
+  assert.strictEqual(at("C|"), "0! 2", "cut time clicks on the half notes");
+  assert.strictEqual(at("2/2"), "0! 2");
+  assert.strictEqual(at("6/8"), "0! 1.5", "6/8 felt in two: on the dotted quarter notes");
+  assert.strictEqual(at("6/8", 0.5), "0! 0.5 1 1.5 2 2.5", "or on every eighth note, to start with");
+  assert.strictEqual(at("5/4"), "0! 1 2 3> 4", "5/4 as 3 + 2: beat 4 accented");
+  assert.deepStrictEqual([0, 0.5, 1, 1.5, 2].map(function (q) { return R.countAt("4/4", q, true); }), ["1", "+", "2", "+", "3"]);
+  assert.deepStrictEqual([0, 1, 2, 3].map(function (q) { return R.countAt("C|", q, true); }), ["1", "+", "2", "+"], "cut time: 1 + 2 +");
+  assert.deepStrictEqual([0, 0.5, 1, 1.5, 2, 2.5].map(function (q) { return R.countAt("6/8", q, false); }), ["1", "2", "3", "4", "5", "6"]);
+  assert.throws(function () { R.meter("7/8"); });
+});
+
+test("6/8 beams its eighth notes in threes; 4/4 in twos; ABC writes C and C| as signs", function () {
+  assert.ok(R.toAbc([["e", "e", "e", "e", "e", "e"]], "6/8").indexOf("BBB BBB |]") >= 0);
+  assert.ok(R.toAbc([["q", "e", "dq"]], "6/8").indexOf("B2B B3 |]") >= 0);
+  assert.ok(R.toAbc([["e", "e", "e", "e", "h"]], "4/4").indexOf("BB BB B4 |]") >= 0);
+  assert.ok(R.toAbc([["h", "h"]], "C|").indexOf("M:C|") >= 0);
+  assert.ok(R.toAbc([["h", "h"]], "4/4", { hideMeter: true }).indexOf("M:none") >= 0);
+});
+
+test("time signature lessons: bars that fit, 5/4's long notes inside their group, and what each lesson teaches", function () {
+  var random = R.seeded(11);
+  for (var k = 0; k < 200; k++) {
+    var bar = R.makeBar(["q", "h", "dh", "ee", "rq"], 5, random, "5/4"), at = 0;
+    bar.forEach(function (code) {
+      var b = R.symbol(code).beats;
+      if (b >= 2) assert.ok((at + b <= 3) || at >= 3, "inside 3 + 2: " + bar.join(" "));
+      at += b;
+    });
+  }
+  var time = L.LESSONS.filter(function (l) { return /^time-/.test(l.id); });
+  assert.deepStrictEqual(time.map(function (l) { return l.id; }), ["time-1", "time-2", "time-3", "time-r", "time-4"]);
+  assert.ok(L.find("time-4").optional && L.find("time-r").review);
+  var meters = [];
+  time.forEach(function (l) {
+    (Array.isArray(l.rhythm) ? l.rhythm : [l.rhythm]).forEach(function (sp) {
+      if (meters.indexOf(sp.meter) < 0) meters.push(sp.meter);
+      assert.strictEqual(sp.beats, R.meter(sp.meter).bar, l.id + ": " + sp.meter);
+    });
+    (l.meters || []).forEach(function (m) { R.meter(m); });
+  });
+  ["2/4", "C|", "2/2", "6/8", "5/4"].forEach(function (m) { assert.ok(meters.indexOf(m) >= 0, m + " is taught"); });
+  assert.ok(L.find("time-2").learn.some(function (p) { return p.example && p.example.meter === "C"; }), "C, common time");
 });
 
 console.log(passed + " tests passed.");

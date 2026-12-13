@@ -127,8 +127,9 @@ other.
 ```
 Rhythm ─▶ Pitch ─▶ Clefs ─┬─ Treble clef ─┐ ─▶ Playing (your clef) ─▶ Key signatures ─┬─ Sharps ─┐ either order,
 (everyone;                └─ Bass clef ───┘                         (in your clef)       └─ Flats ──┘ then the other
- percussion may
- stop here)          Later: More clefs (grand staff, alto clef, tenor clef), Choir, Tonic sol-fa, Drum kit
+ percussion: Rhythm ─▶ Time signatures ─▶ Marks and terms)
+                                                                     ─▶ Time signatures ─▶ Marks and terms
+                     Later: More clefs (grand staff, alto clef, tenor clef), Choir, Tonic sol-fa, Drum kit
 ```
 
 - **Rhythm comes first.** It's simpler than pitch, needs nothing else, and is all many percussion players need.
@@ -227,6 +228,55 @@ while it's held.
 | `rhythm-7` | 3/4 and dotted half notes | Three beats to a bar; a dot adds half again |
 | `rhythm-8` | Dotted quarter notes and ties | A tie joins two notes into one longer one |
 | `rhythm-r` | Review: rhythm | |
+
+### Time signatures (everyone; percussion can come straight from Rhythm) — built in 0.6.0
+
+On the rhythm lessons' one-line staff, so no clef or pitch is needed. A time signature is data in `js/rhythm.js`
+(`METERS`): how long a bar is, what **gets the beat** (the metronome clicks on it, and bpm counts it), what the
+**count** counts, and any grouping. Note lengths stay in quarter notes inside the code; questions turn them into the
+time signature's own counts. ABC writes common time as `M:C` and cut time as `M:C|`, and abcjs draws the signs.
+
+| Time signature | Bar (quarter notes) | Beat (clicks) | Counted | Long notes held |
+|---|---|---|---|---|
+| 4/4, C | 4 | quarter | 1 + 2 + 3 + 4 + | half notes and longer |
+| 2/4 | 2 | quarter | 1 + 2 + | half notes |
+| 2/2, ¢ | 4 | half | 1 + 2 + (the + on the quarter notes) | whole notes |
+| 6/8 | 3 | dotted quarter (an example can click every eighth) | 1 2 3 4 5 6 | dotted half notes |
+| 5/4 | 5 | quarter, beat 4 a higher click (3 + 2) | 1 2 3 4 5 | half notes and longer |
+
+- Counting shows **+** for "and" (said "and", "et" in French). 6/8's eighth notes are beamed in threes; in 5/4 a
+  long note never crosses from the 3 into the 2.
+- **Questions:** how long a note or rest lasts, in the time signature's counts (in cut time a half note is 1 beat;
+  in 6/8 a dotted quarter note is 3 counts); how many beats a bar adds up to (in cut time, the question says so);
+  which time signature fits a bar shown with none (from the lesson's own, each a different length); and which
+  time signature means the same as C or ¢.
+
+| Id | Lesson | Learn |
+|---|---|---|
+| `time-1` | 2/4 time | Two quarter-note beats to a bar: marches and polkas. Every note lasts as in 4/4; a whole note doesn't fit in a bar |
+| `time-2` | Common time and cut time | C is common time, 4/4. ¢ is cut time, 2/2: the half note gets the beat, counted 1 + 2 +, and the metronome clicks on half notes. Music that moves fast |
+| `time-3` | 6/8 time | Six eighth-note counts, beamed in threes, 1 and 4 strongest (the metronome on every eighth); a quarter note is 2, a dotted quarter 3, a dotted half 6; then felt in two, the dotted quarter note getting the beat (Practise and the check click in two, and count six) |
+| `time-r` | Review: time signatures | 2/4, cut time, 2/2, 6/8, and 3/4 |
+| `time-4` | 5/4 time (optional) | Five beats, felt as 3 + 2: beats 1 and 4 stronger, a long note inside its group |
+
+### Marks and terms (planned; percussion can take it after Time signatures)
+
+On the one-line rhythm staff too. Four sections, each with its own review, in this order:
+
+| Section | Teaches | Practised by |
+|---|---|---|
+| Dynamics | pp to ff, crescendo and decrescendo (words and hairpins), sfz | Questions only (a tap or key carries no loudness); Listen plays them louder and softer |
+| Articulation | Staccato, tenuto, legato and slurs (a slur isn't a tie), accents | Tapping: staccato let go early, tenuto held its full length (the game already times how long a key is held); accents are questions |
+| Tempo | Largo to presto, ritardando, accelerando, a tempo, fermata, metronome marks | Tapping with a metronome that slows down or speeds up, and a fermata held until the next count-in; the words are questions (slowest to fastest) |
+| Repeats and roadmaps | Repeat signs, first and second endings, D.C., D.S., Coda, Fine | Tapping a rhythm that repeats, in the right order; "which bar comes next?" |
+
+Listening only ever shows what a mark means: it's never the question, since Flame Music isn't ear training.
+
+### Rhythm: more to come
+
+- **Eighth rests** with the eighth notes (`rhythm-6`), so a note can come on the + alone.
+- Optional, after the review: **sixteenth notes and rests** (counted 1 e + a: "one ee and uh"), slower; and
+  **triplets** (counted "one puh let, two puh let", three to a beat), which lead into 6/8.
 
 ### Pitch: the staff and the keyboard (everyone) — built in 0.3.0, named Pitch in 0.6.0
 
