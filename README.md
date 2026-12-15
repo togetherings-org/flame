@@ -2,14 +2,14 @@
 
 Flame stands for Fundamentals of Learning and Applying Musical Elements (it was called FLAME until version 0.6.0).
 
-**[Play it](https://togetherings.github.io/flame/)** · [Download Flame Music](https://github.com/togetherings/flame/releases/latest)
+**[Play it](https://faya.togetherings.org/flame/)** · [Download Flame Music](https://github.com/togetherings-org/flame/releases/latest)
 
 A game for learning to read music: rhythms, the staff and clefs, note names, and key signatures, and playing what you read
 on a piano, on the screen or on your computer keyboard. It's for anyone learning an instrument, on their own or
 with a teacher.
 
 Flame Music works in Kolibri (through Kolibri Studio), Moodle and other learning systems, RACHEL, Sugarizer, and Kiwix,
-and on its own web page. It's made with [Edugame Kit](https://github.com/togetherings/edugame-kit). English and
+and on its own web page. It's made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). English and
 French.
 
 ## Lessons so far
@@ -90,7 +90,7 @@ A S D F G H J K L ; '
 
 ## Working on it
 
-Install the kit (`pip install git+https://github.com/togetherings/edugame-kit.git`), then:
+Install the kit (`pip install git+https://github.com/togetherings-org/edugame-kit.git`), then:
 
 ```bash
 edugame preview .               # play it as you change it
