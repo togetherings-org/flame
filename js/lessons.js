@@ -19,6 +19,10 @@
   "use strict";
 
   var FOUR = { beats: 4, meter: "4/4" }, THREE = { beats: 3, meter: "3/4" };
+  // A rhythm's beats are quarter notes, however the time signature counts (js/rhythm.js's METERS): a bar of cut
+  // time is 4, of 6/8 is 3. bpm counts the time signature's beat: a half note in cut time, a dotted quarter in 6/8.
+  var TWO = { beats: 2, meter: "2/4" }, CUT = { beats: 4, meter: "C|" }, TWO_TWO = { beats: 4, meter: "2/2" },
+    SIX_EIGHT = { beats: 3, meter: "6/8", counting: "beats" }, FIVE = { beats: 5, meter: "5/4" };
   function Mus() { return root.FlameMusic || (typeof require === "function" ? require("./music.js") : null); }
   function spec(base, more) {
     var out = {};
@@ -371,6 +375,53 @@
     list.forEach(function (l) { LESSONS.push(l); });
   });
 
+  LESSONS.push(
+
+    // ---- Time signatures: after Key signatures, though they need no pitch (percussion can come straight from
+    // Rhythm). meters: the time signatures a "meter" question chooses from (each a different length of bar).
+    { id: "time-1", name: "lesson.time-1", next: "time-2", counting: "halves", hold: true, questions: ["value", "bar", "meter"],
+      meters: ["2/4", "3/4", "4/4"], check: { questions: 3, taps: 3 },
+      rhythm: spec(TWO, { groups: ["q", "h", "ee", "rq", "dqe"], bpm: 80 }),
+      learn: [
+        { text: "learn.time-1.1", example: { bars: [["q", "q"], ["h"], ["q", "e", "e"], ["h"]], meter: "2/4", bpm: 80 } },
+        { text: "learn.time-1.2", example: { bars: [["e", "e", "q"], ["dq", "e"], ["q", "rq"], ["h"]], meter: "2/4", bpm: 80 } }
+      ] },
+    { id: "time-2", name: "lesson.time-2", next: "time-3", counting: "halves", hold: true, questions: ["value", "bar", "symbol"],
+      check: { questions: 3, taps: 3 },
+      rhythm: [spec(CUT, { groups: ["h", "w", "q", "rh"], must: ["h"], bpm: 60 }),
+        spec(TWO_TWO, { groups: ["h", "w", "q", "rh"], must: ["h"], bpm: 60 })],
+      learn: [
+        { text: "learn.time-2.1", example: { bars: [["q", "q", "h"], ["w"]], meter: "C", bpm: 80 } },
+        { text: "learn.time-2.2", example: { bars: [["h", "h"], ["q", "q", "h"], ["w"]], meter: "C|", bpm: 60 } },
+        { text: "learn.time-2.3", example: { bars: [["h", "q", "q"], ["rh", "h"], ["w"]], meter: "2/2", bpm: 60 } }
+      ] },
+    { id: "time-3", name: "lesson.time-3", next: "time-r", counting: "beats", hold: true, questions: ["value"],
+      check: { questions: 2, taps: 3 },
+      rhythm: spec(SIX_EIGHT, { groups: ["eee", "dq", "qe", "dh"], must: ["eee", "qe"], bpm: 50 }),
+      learn: [
+        { text: "learn.time-3.1", example: { bars: [["e", "e", "e", "e", "e", "e"], ["e", "e", "e", "e", "e", "e"]], meter: "6/8", bpm: 50, click: 0.5 } },
+        { text: "learn.time-3.2", example: { bars: [["q", "e", "q", "e"], ["dq", "dq"], ["dh"]], meter: "6/8", bpm: 50, click: 0.5 } },
+        { text: "learn.time-3.3", example: { bars: [["e", "e", "e", "q", "e"], ["dq", "dq"]], meter: "6/8", bpm: 50 } }
+      ] },
+    { id: "time-r", name: "lesson.time-r", next: null, counting: "halves", hold: true, review: true,
+      questions: ["value", "bar", "meter", "symbol"], meters: ["2/4", "3/4", "4/4"], check: { questions: 4, taps: 5 },
+      rhythm: [
+        spec(TWO, { groups: ["q", "h", "ee", "rq", "dqe"], bpm: 80 }),
+        spec(CUT, { groups: ["h", "w", "q", "rh"], must: ["h"], bpm: 60 }),
+        spec(SIX_EIGHT, { groups: ["eee", "dq", "qe", "dh"], must: ["eee", "qe"], bpm: 50 }),
+        spec(THREE, { groups: ["q", "h", "dh", "ee", "rq"], bpm: 80 }),
+        spec(TWO_TWO, { groups: ["h", "w", "q", "rh"], must: ["h"], bpm: 60 })
+      ],
+      learn: [] },
+    { id: "time-4", name: "lesson.time-4", next: null, counting: "halves", hold: true, optional: true,
+      questions: ["value", "bar", "meter"], meters: ["3/4", "4/4", "5/4"], check: { questions: 3, taps: 3 },
+      rhythm: spec(FIVE, { groups: ["q", "h", "dh", "ee", "rq"], must: ["dh", "h"], bpm: 80 }),
+      learn: [
+        { text: "learn.time-4.1", example: { bars: [["q", "q", "q", "q", "q"], ["dh", "h"]], meter: "5/4", bpm: 80 } },
+        { text: "learn.time-4.2", example: { bars: [["q", "e", "e", "q", "h"], ["h", "q", "q", "q"]], meter: "5/4", bpm: 80 } }
+      ] }
+  );
+
   /** A key lesson in the learner's clef: clef, range, every note it may show (so the staff keeps its height), and
       its Learn examples drawn as notes. A copy: the lesson itself stays as it is. */
   function forClef(lesson, clefName) {
@@ -407,6 +458,10 @@
     "rhythm-4": [[["value", "w"]], [["bar", 1]]],
     "rhythm-5": [[["value", "rq"]], [["value", "rw"], ["bar", 0]]],
     "rhythm-6": [[["bar", 0]], [["bar", 1]]],
+    "time-1": [[["bar", 0]], [["meter"]]],
+    "time-2": [[["symbol", "C"]], [["value", "w"]], [["symbol", "C|"], ["bar", 0]]],
+    "time-3": [[["value", "dq"]], [["value", "q"]], null],
+    "time-4": [[["bar", 0]], [["meter"]]],
     "rhythm-7": [[["bar", 0]], [["value", "dh"]]],
     "rhythm-8": [[["value", "dq"]], [["bar", 0]]],
     "pitch-1": [[["linespace", "line"]], [["linespace", "space"]], [["whichline", 4], ["whichline", 3]], null],

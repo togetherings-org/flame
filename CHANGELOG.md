@@ -34,6 +34,19 @@
 - The Playing reviews now name G major as next. CLAUDE.md has the kit's rule for version numbers: only in the
   first pull request after a release.
 
+### Time signatures
+
+- **A Time signatures unit** (`time-1` to `time-3`, a review, and `time-4`, optional), after Key signatures; it needs
+  no pitch, so percussion can take it straight after Rhythm: **2/4 time**; **common time and cut time** (C is 4/4;
+  ¢ and 2/2 give the half note the beat, and the metronome clicks on half notes); **6/8 time** (six eighth-note
+  counts beamed in threes, then felt in two); and **5/4 time** (optional), felt as 3 + 2 with a higher click on
+  beat 4. New questions: which time signature fits a bar, and which means the same as C or ¢. A note's length and
+  a bar's beats are asked in the time signature's own counts.
+- **Time signatures are data** (`METERS` in `js/rhythm.js`): a bar's length, what gets the beat, what the count
+  counts, and any grouping. The metronome, the count, beams, the questions, and which long notes must be held all
+  follow it.
+- **Counting shows + for "and"**: 1 + 2 + (said "one and two and"), in the Learn pages' words too.
+
 ### Practice on the Learn pages
 
 - **Practice moves onto the Learn pages.** A page that teaches something ends with **Your turn**: one or two

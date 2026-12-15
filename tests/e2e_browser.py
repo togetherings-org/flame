@@ -11,6 +11,7 @@ work, and plays lessons through Learn, Try, and Check. It fails on any error or 
 """
 import argparse
 import json
+import time
 import os
 import sys
 
@@ -459,6 +460,25 @@ def name_keys(page, server_for, shots):
     shot(page, shots, "name-keys")
 
 
+def time_lesson(page, server_for, shots):
+    """Common time's C and cut time's ¢ (ABC's M:C and M:C|) on the Learn pages, and 6/8 counted in six as it
+    plays, its eighth notes beamed in threes."""
+    game = open_lesson(page, server_for, "time-2")
+    game.wait_for("!document.getElementById('learn').hidden")
+    assert "M:C\n" in game.js("document.getElementById('learn-music').getAttribute('data-abc')")
+    next_page(game)
+    assert "M:C|\n" in game.js("document.getElementById('learn-music').getAttribute('data-abc')")
+    game = open_lesson(page, server_for, "time-3")
+    game.wait_for("!document.getElementById('learn').hidden")
+    assert "BBB BBB" in game.js("document.getElementById('learn-music').getAttribute('data-abc')")
+    game.click("#listen")
+    seen = game.js("""new Promise(r => { var o = []; var i = setInterval(() => {
+        var c = document.getElementById('learn-count').textContent; if (c && o[o.length - 1] !== c) o.push(c); }, 40);
+        setTimeout(() => { clearInterval(i); r(o.join(' ')); }, 6000); })""")
+    assert "1 2 3 4 5 6 1 2 3 4 5 6" in seen, seen
+    shot(page, shots, "six-eight")
+
+
 def key_lesson(page, server_for, shots):
     """A key lesson in the learner's clef: the first page says which, and Options changes it (the staff redraws
     with the same key signature on the other clef). Its turns, then Practise: the key's scale, then a tune in the
@@ -519,11 +539,14 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards == ["Rhythm", "Pitch", "Clefs", "Playing", "Key signatures"], cards
+        assert cards == ["Rhythm", "Pitch", "Clefs", "Playing", "Key signatures", "Time signatures"], cards
         numbers = page.eval_on_selector_all(".eg-menu-card:nth-child(2) .eg-menu-mark", "ms => ms.map(m => m.textContent)")
         assert numbers[0] == "1" and numbers[-1] == "★", numbers
         wide = page.eval_on_selector_all("li[data-review]", "ls => ls.map(l => l.className === 'wide')")
-        assert wide == [True] * 8, "every review takes the whole row: %s" % wide
+        assert wide == [True] * 9, "every review takes the whole row: %s" % wide
+        time = page.locator(".eg-menu-card").nth(5)
+        assert time.locator(".eg-menu-mark").evaluate_all("ms => ms.map(m => m.textContent)") == ["1", "2", "3", "★", "4"]
+        assert time.locator(".eg-menu-optional").count() == 1, "5/4: optional"
         # Clefs, Playing, and Key signatures: a section for each heading, numbered from 1, each with its own
         # "x of y done", and no total for the card
         heads = page.eval_on_selector_all(".eg-menu-heading", "hs => hs.map(h => h.textContent)")
@@ -656,6 +679,8 @@ def main():
                 ("key-checks", lambda: check_lessons(page, server_for, shots,
                                                      ["sharps-%s" % i for i in "1234r567"] + ["flats-%s" % i for i in "1234r567"])),
                 ("keys", lambda: key_lesson(page, server_for, shots)),
+                ("time-checks", lambda: check_lessons(page, server_for, shots, ["time-1", "time-2", "time-3", "time-r", "time-4"])),
+                ("time", lambda: time_lesson(page, server_for, shots)),
                 ("play-checks", lambda: check_lessons(page, server_for, shots,
                                                       ["play-t%s" % i for i in "1234r"] + ["play-b%s" % i for i in "1234r"])),
                 ("playing", lambda: playing(page, server_for, shots)),
@@ -674,8 +699,9 @@ def main():
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):
+                    began = time.time()
                     run()
-                    print("ok   " + name)
+                    print("ok   %s (%d s)" % (name, time.time() - began), flush=True)
             browser.close()
     finally:
         for server, _ in servers.values():
