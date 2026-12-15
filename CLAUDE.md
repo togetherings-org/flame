@@ -43,4 +43,7 @@
 - Every update: run `edugame check .`, `node tests/unit.js` and `python -m tests.e2e_browser` (about 10 minutes: it plays rhythms in
   real time; `--only lessons` and so on runs a part). GitHub also plays it in a real Kolibri
   and on the Edugame Hub games page.
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

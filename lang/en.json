@@ -46,6 +46,7 @@
   "piano.hint": "On a computer, its letter keys play this piano too: press one to see which.",
   "title": "Flame Music",
   "description": "Learn to read music, from rhythms to notes on the staff and key signatures, and play what you read.",
+  "subtitle": "Reading music",
   "score_label": "Score",
   "time_label": "Time",
   "plays_label": "Times played",

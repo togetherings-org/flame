@@ -57,6 +57,7 @@
   Listen, Try this again, Another one, and Start the check whenever they're ready. After two good ones, it says
   they're ready.
 - Edugame Kit 0.6.5 (was 0.6.4): the kit's addresses after the move to the togetherings-org organization.
+- Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Flame Music does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
 
 ## 0.5.0
 

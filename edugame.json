@@ -930,7 +930,7 @@
     }
   ],
   "exclude": [
-    "README.md",
+    "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",
     "CLAUDE.md",
     "tests/*",
@@ -977,5 +977,6 @@
       ],
       "numbers": "heading"
     }
-  }
+  },
+  "catalogue": {"category": "lesson", "kolibri": {"categories": ["music"], "activities": ["practice", "listen"]}, "players": "solo"}
 }
