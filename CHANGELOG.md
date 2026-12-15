@@ -56,6 +56,7 @@
 - **Try is open-ended in lessons that play** (rhythms and tunes): one at a time, as many as the learner likes, with
   Listen, Try this again, Another one, and Start the check whenever they're ready. After two good ones, it says
   they're ready.
+- Edugame Kit 0.6.5 (was 0.6.4): the kit's addresses after the move to the togetherings-org organization.
 
 ## 0.5.0
 
