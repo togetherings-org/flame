@@ -78,6 +78,11 @@ lesson shows the key's scale, its place on the circle of fifths, and a short tun
 [DESIGN.md](DESIGN.md) has the plan for the lessons to come (marks and terms, sixteenth notes and triplets, more clefs, choir, tonic sol-fa, drum kit), the standards the game uses (ABC notation, MIDI note numbers), and how the computer keyboard plays like a
 piano.
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Playing the piano on a computer keyboard
 
 The middle row of letters plays the white keys, starting from middle C, and the row above plays the black keys;
