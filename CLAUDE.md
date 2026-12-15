@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- Flame Music (FLAME until 0.6.0; Flame stands for Fundamentals of Learning and Applying Musical Elements) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit). **Each lesson is a package**
+- Flame Music (FLAME until 0.6.0; Flame stands for Fundamentals of Learning and Applying Musical Elements) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). **Each lesson is a package**
   (its own zip, Kolibri resource and scoreboard; `edugame.json` "packages", config `{"lesson": id}`): ids like
   `rhythm-3` are the scoreboards' names, so never change one after a release. A score in %, 80% passes. A lesson
   can't open another in Kolibri: the result names the next one; on the website, `EduGame.site().next` is a button.

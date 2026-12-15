@@ -5,7 +5,7 @@
 notation: anyone learning an instrument, singing from written music, or playing percussion. It also teaches them to
 play what they read on a piano. It isn't ear training: it never asks learners to name a pitch they hear.
 
-It's a **Scored Game** made with [Edugame Kit](https://github.com/togetherings/edugame-kit). **Each lesson is a
+It's a **Scored Game** made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). **Each lesson is a
 package of its own**, like LIT's: its own zip and its own Kolibri resource, with its own scoreboard. A round's score is
 a percentage (questions right, or beats on time). The learner's best round counts (most %, then the fastest), and 80%
 passes a lesson.
