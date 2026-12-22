@@ -1,4 +1,4 @@
-/* Tests of FLAME's music basics (js/music.js) in Node: node tests/unit.js
+/* Tests of Flame Music's music basics (js/music.js) in Node: node tests/unit.js
    The Build workflow runs it (build.yml's "tests" input). */
 "use strict";
 var assert = require("assert");

@@ -7,6 +7,8 @@
 - **The new name:** Flame Music ("Musique Flame" in French), in the header, the title, the About panel, the README,
   and the docs. The About panel says that Flame stands for Fundamentals of Learning and Applying Musical Elements.
   The game's id, its saves, and its website's address don't change.
+- The page's own title (before the game starts) and the code's comments say Flame Music too, and the design notes
+  say Lit Typing (togetherings-org/plans#19).
 
 ### Key signatures, sharps and flats on the staff, and units with sections
 
