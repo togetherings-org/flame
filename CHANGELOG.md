@@ -2,6 +2,9 @@
 
 ## 0.6.0
 
+- **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
+  the icon beside the name and How to play (?) in place of the list of keys.
+
 ### FLAME is now Flame Music
 
 - **The new name:** Flame Music ("Musique Flame" in French), in the header, the title, the About panel, the README,
