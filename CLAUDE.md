@@ -40,9 +40,11 @@
   release (check the latest release first): a significant update bumps the minor number (0.6.0 to 0.7.0), a smaller
   one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a plain
   `## X.Y.Z` heading).
-- Every update: run `edugame check .`, `node tests/unit.js` and `python -m tests.e2e_browser` (about 10 minutes: it plays rhythms in
-  real time; `--only lessons` and so on runs a part). GitHub also plays it in a real Kolibri
-  and on the Edugame Hub games page.
+- Every update: run `edugame check .`, `node tests/unit.js` and `python -m tests.e2e_browser` (over 20 minutes: it plays
+  every lesson's check in real time; `--only lessons` and so on runs a part, and each part prints its time). GitHub
+  runs it in 4 jobs at once (`browser-jobs`; `EDUGAME_PART=2/4` runs one job's share): a new part needs the seconds
+  it takes in its entry, so the jobs stay even. GitHub also plays it in a real Kolibri and on the Edugame Hub games
+  page.
 - **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
   touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
   pull request.

@@ -435,7 +435,7 @@ minor) are for later.
   written as the staff writes them (key signatures, signs to the end of the bar, naturals, bar lines); the key
   lessons' sections, reviews, and optional keys; every key lesson in both clefs (questions right, notes on the
   piano, tunes in the hand ending on the key note); the menu's packages, sections, reviews, and optional lessons.
-- `python -m tests.e2e_browser` (`--only` runs some parts): each lesson served as its own package, as learners get
+- `python -m tests.e2e_browser` (`--only` runs some parts; GitHub runs it in 4 jobs at once, `EDUGAME_PART=2/4` one job's share): each lesson served as its own package, as learners get
   it. Both languages open and fit a phone; every word reads 4.5:1 in both themes. Rhythm 1 the whole way (Learn
   with Listen, a missed exercise and Try this again, Another one, ready after two good ones, Check at 100%); turns
   (the page's words shown, a wrong answer crossed off and tried again, back to the page, ready for the check after

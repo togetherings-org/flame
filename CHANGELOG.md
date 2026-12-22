@@ -49,6 +49,13 @@
   follow it.
 - **Counting shows + for "and"**: 1 + 2 + (said "one and two and"), in the Learn pages' words too.
 
+### Faster checks
+
+- **The browser test runs in 4 jobs at once** (Edugame Kit 0.6.8's `browser-jobs`), so a pull request's checks take
+  about 6 minutes instead of 22. Each part of `tests/e2e_browser.py` has the seconds it usually takes, and
+  `edugame.testing.part` gives each job a share of about the same length; on your own computer the test still runs
+  every part (`EDUGAME_PART=2/4` runs one job's). Each part prints how long it took.
+
 ### Practice on the Learn pages
 
 - **Practice moves onto the Learn pages.** A page that teaches something ends with **Your turn**: one or two
