@@ -666,39 +666,42 @@ def main():
             base, shots = server_for("rhythm-3"), args.screenshots
             global server_for_theme
             server_for_theme = server_for
+            # (name, the seconds it usually takes, the check). game.yml's browser-jobs runs the test in several jobs
+            # at once: testing.part gives this job's share (EDUGAME_PART, like "2/3"), the jobs about the same length.
             parts = [
-                ("languages", lambda: check_languages(page, base, shots)),
-                ("themes", lambda: check_themes(page, base, shots)),
-                ("staff", lambda: staff_lesson(page, server_for, shots)),
-                ("wrong-key", lambda: wrong_key(page, server_for, shots)),
-                ("show-me", lambda: show_me(page, server_for, shots)),
-                ("staff-checks", lambda: check_lessons(page, server_for, shots,
+                ("languages", 1, lambda: check_languages(page, base, shots)),
+                ("themes", 1, lambda: check_themes(page, base, shots)),
+                ("staff", 10, lambda: staff_lesson(page, server_for, shots)),
+                ("wrong-key", 1, lambda: wrong_key(page, server_for, shots)),
+                ("show-me", 3, lambda: show_me(page, server_for, shots)),
+                ("staff-checks", 54, lambda: check_lessons(page, server_for, shots,
                                                        ["pitch-2", "pitch-3", "pitch-4", "pitch-5", "pitch-6", "pitch-7", "pitch-8", "pitch-r"])),
-                ("clef-checks", lambda: check_lessons(page, server_for, shots,
+                ("clef-checks", 124, lambda: check_lessons(page, server_for, shots,
                                                       ["treble-%s" % i for i in "12345678r"] + ["bass-%s" % i for i in "12345678r"])),
-                ("key-checks", lambda: check_lessons(page, server_for, shots,
+                ("key-checks", 186, lambda: check_lessons(page, server_for, shots,
                                                      ["sharps-%s" % i for i in "1234r567"] + ["flats-%s" % i for i in "1234r567"])),
-                ("keys", lambda: key_lesson(page, server_for, shots)),
-                ("time-checks", lambda: check_lessons(page, server_for, shots, ["time-1", "time-2", "time-3", "time-r", "time-4"])),
-                ("time", lambda: time_lesson(page, server_for, shots)),
-                ("play-checks", lambda: check_lessons(page, server_for, shots,
+                ("keys", 17, lambda: key_lesson(page, server_for, shots)),
+                ("time-checks", 150, lambda: check_lessons(page, server_for, shots, ["time-1", "time-2", "time-3", "time-r", "time-4"])),
+                ("time", 7, lambda: time_lesson(page, server_for, shots)),
+                ("play-checks", 361, lambda: check_lessons(page, server_for, shots,
                                                       ["play-t%s" % i for i in "1234r"] + ["play-b%s" % i for i in "1234r"])),
-                ("playing", lambda: playing(page, server_for, shots)),
-                ("clef-letters", lambda: clef_letters(page, server_for, shots)),
-                ("steady", lambda: steady(page, server_for)),
-                ("name-keys", lambda: name_keys(page, server_for, shots)),
-                ("menu", lambda: check_menu(page, shots)),
-                ("play-steps", lambda: testing.play_steps(page, server_for("rhythm-2"), ROOT, shots=shots)),
-                ("learn-and-try", lambda: learn_and_try(page, server_for, shots)),
-                ("turns", lambda: turns(page, server_for, shots)),
-                ("lessons", lambda: check_lessons(page, server_for, shots,
+                ("playing", 12, lambda: playing(page, server_for, shots)),
+                ("clef-letters", 4, lambda: clef_letters(page, server_for, shots)),
+                ("steady", 12, lambda: steady(page, server_for)),
+                ("name-keys", 5, lambda: name_keys(page, server_for, shots)),
+                ("menu", 3, lambda: check_menu(page, shots)),
+                ("play-steps", 32, lambda: testing.play_steps(page, server_for("rhythm-2"), ROOT, shots=shots)),
+                ("learn-and-try", 75, lambda: learn_and_try(page, server_for, shots)),
+                ("turns", 6, lambda: turns(page, server_for, shots)),
+                ("lessons", 235, lambda: check_lessons(page, server_for, shots,
                                                   ["rhythm-3", "rhythm-5", "rhythm-6", "rhythm-7", "rhythm-8", "rhythm-r"])),
-                ("mouse-on-button", lambda: check_mouse_on_button(page, server_for)),
-                ("wrong", lambda: check_wrong(page, server_for)),
-                ("french", lambda: check_french(page, server_for, shots)),
+                ("mouse-on-button", 11, lambda: check_mouse_on_button(page, server_for)),
+                ("wrong", 34, lambda: check_wrong(page, server_for)),
+                ("french", 2, lambda: check_french(page, server_for, shots)),
             ]
-            for name, run in parts:
-                if not args.only or name in args.only.split(","):
+            mine = testing.part([(name, seconds) for name, seconds, _ in parts])
+            for name, _, run in parts:
+                if name in mine and (not args.only or name in args.only.split(",")):
                     began = time.time()
                     run()
                     print("ok   %s (%d s)" % (name, time.time() - began), flush=True)

@@ -31,9 +31,10 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.7
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.8
     with:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # the game's browser test (Playwright)
+      browser-jobs: 4                      # ... in 4 jobs at once (about 6 minutes each, not 22 as one: tests/e2e_browser.py)
       games-page: true                     # also play it on the Edugame Hub games page
       tests: node tests/unit.js            # the music basics and rhythms (js/music.js, js/rhythm.js, js/lessons.js)
       kolibri-packages: 1                  # each lesson is a package: a real Kolibri plays the first (the browser test plays most)
