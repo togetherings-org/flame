@@ -1,8 +1,8 @@
-/* FLAME: Fundamentals of Learning and Applying Musical Elements. Each lesson is a package of its own (its own zip,
+/* Flame Music (Flame: Fundamentals of Learning and Applying Musical Elements). Each lesson is a package of its own (its own zip,
    Kolibri resource and scoreboard): EduGame.config.package.config.lesson names it. On the website and in the
    offline copy, the kit's menu (menu.html) lists the lessons.
 
-   A lesson, like LIT's: Learn (short pages, each with an example to listen to), then Try (practice with help,
+   A lesson, like Lit Typing's: Learn (short pages, each with an example to listen to), then Try (practice with help,
    not scored), then Check (scored: questions right, and how much of each rhythm was tapped right; 80% passes).
    Two kinds of lesson: rhythm (Learn examples to listen to, rhythms to tap, questions about beats) and notes
    (the staff and the keyboard: a staff above a piano, questions answered with buttons or on the piano).

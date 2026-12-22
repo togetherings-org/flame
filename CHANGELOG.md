@@ -7,6 +7,8 @@
 - **The new name:** Flame Music ("Musique Flame" in French), in the header, the title, the About panel, the README,
   and the docs. The About panel says that Flame stands for Fundamentals of Learning and Applying Musical Elements.
   The game's id, its saves, and its website's address don't change.
+- The page's own title (before the game starts) and the code's comments say Flame Music too, and the design notes
+  say Lit Typing (togetherings-org/plans#19).
 
 ### Key signatures, sharps and flats on the staff, and units with sections
 
@@ -58,6 +60,10 @@
   they're ready.
 - Edugame Kit 0.6.5 (was 0.6.4): the kit's addresses after the move to the togetherings-org organization.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Flame Music does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.5.0
 

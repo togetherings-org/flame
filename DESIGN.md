@@ -6,7 +6,7 @@ notation: anyone learning an instrument, singing from written music, or playing 
 play what they read on a piano. It isn't ear training: it never asks learners to name a pitch they hear.
 
 It's a **Scored Game** made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). **Each lesson is a
-package of its own**, like LIT's: its own zip and its own Kolibri resource, with its own scoreboard. A round's score is
+package of its own**, like Lit Typing's: its own zip and its own Kolibri resource, with its own scoreboard. A round's score is
 a percentage (questions right, or beats on time). The learner's best round counts (most %, then the fastest), and 80%
 passes a lesson.
 
@@ -85,7 +85,7 @@ from the web.
 
 ## How a lesson works
 
-Like LIT: first teach one small thing, then practise it, then check it. Each lesson only uses what earlier lessons
+Like Lit Typing: first teach one small thing, then practise it, then check it. Each lesson only uses what earlier lessons
 taught.
 
 1. **Learn:** one to five short pages, each teaching one idea. Pages about notes show **a staff above a piano**:
@@ -112,7 +112,7 @@ and finding its key become one skill. Name buttons appear only where the lesson 
 **Help that steps back:** hints show in Check until the learner knows the lesson (a best of 90%), or as they choose
 in Options (**Help: Until I know it / Always / Never**, the kit's `EduGame.addHelpOption`).
 
-**Reviews** close each unit, like LIT's checkpoints: recommended, not required, with no Learn pages.
+**Reviews** close each unit, like Lit Typing's checkpoints: recommended, not required, with no Learn pages.
 
 **Note names** follow the language: letters (C D E F G A B) in English, do ré mi fa sol la si in French. The lessons
 teach landmarks and stepping, which work in every language. English mnemonics ("Every Good Boy Does Fine", "FACE")
@@ -185,7 +185,7 @@ later an option could play the note the instrument actually sounds.
   below its section's lessons. **Optional** lessons (`"optional": true`: keys with 5 to 7 sharps or flats) come
   after the review, say "Optional", aren't counted, and are never "Next". These are the kit's menu settings (0.6.4),
   and `menu/` is the kit's own.
-- **On the website and in the offline all-lessons copy** (the kit's menu, as LIT has), the menu starts with **"What do
+- **On the website and in the offline all-lessons copy** (the kit's menu, as Lit Typing has), the menu starts with **"What do
   you play or sing?"**: instruments, voices, "Piano", "Drums and percussion", and "Not sure yet" (treble). The answer
   highlights a path and suggests which key ladder to take first (sharps for strings and guitar, flats for band
   instruments, either for piano and voices). It's only a suggestion: every lesson stays open, and the answer can be

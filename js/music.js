@@ -1,4 +1,4 @@
-/* FLAME's music basics, with no page in sight, so tests can run them in Node (tests/unit.js).
+/* Flame Music's music basics, with no page in sight, so tests can run them in Node (tests/unit.js).
 
    Standards, not formats of our own (DESIGN.md):
    - Music shown to learners is ABC notation (abcnotation.com), drawn by abcjs.

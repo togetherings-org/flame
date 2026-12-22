@@ -1,4 +1,4 @@
-/* FLAME's lessons. Each is a package of its own (edugame.json "packages"), so its own zip, Kolibri resource and
+/* Flame Music's lessons. Each is a package of its own (edugame.json "packages"), so its own zip, Kolibri resource and
    scoreboard; the package's config names the lesson ({"lesson": "rhythm-3"}). DESIGN.md has the whole plan.
 
    A lesson:
