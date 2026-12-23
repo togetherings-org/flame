@@ -1,8 +1,10 @@
-# Flame Music
+# <img src="icon.svg" alt="" width="32" height="32"> Flame Music
+
+Learn to read music, from rhythms to notes on the staff and key signatures, and play what you read.
+
+**[Play it](https://faya.games/flame/)** · [Download Flame Music](https://github.com/togetherings-org/flame/releases/latest) · [What's next](https://faya.games/plans/#flame)
 
 Flame stands for Fundamentals of Learning and Applying Musical Elements (it was called FLAME until version 0.6.0).
-
-**[Play it](https://faya.games/flame/)** · [Download Flame Music](https://github.com/togetherings-org/flame/releases/latest)
 
 A game for learning to read music: rhythms, the staff and clefs, note names, and key signatures, and playing what you read
 on a piano, on the screen or on your computer keyboard. It's for anyone learning an instrument, on their own or
@@ -118,3 +120,7 @@ page. [CLAUDE.md](CLAUDE.md) has the rules the code follows.
 
 Flame Music's code and content are under the MIT licence ([LICENSE](LICENSE)). It includes
 [abcjs](https://github.com/paulrosen/abcjs) (MIT) to draw music.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

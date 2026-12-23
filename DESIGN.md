@@ -40,7 +40,7 @@ Z X                         an octave lower, higher
 
 - The keys are matched by `event.code`, so a French (AZERTY) keyboard plays the same notes from the same places:
   its keys read Q S D F G H J K L M Ù, Z E T Y U O P, and W X. Each language's `lang/*.json` writes the letters
-  its usual keyboard shows (`piano.white`, `piano.black`, `piano.octave`).
+  its usual keyboard shows (`piano.white`, `piano.black`).
 - **The letters show on the piano's keys only once the learner has pressed a key on the computer keyboard** (any
   key: Tab, an arrow, a letter; kept on the device, `flame.keyboard_used`), or always or never as Options say
   ("Letters on the piano"). A beginner tapping the screen never sees them, so the A on the key that plays C is never
