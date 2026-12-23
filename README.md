@@ -2,7 +2,7 @@
 
 Flame stands for Fundamentals of Learning and Applying Musical Elements (it was called FLAME until version 0.6.0).
 
-**[Play it](https://faya.togetherings.org/flame/)** · [Download Flame Music](https://github.com/togetherings-org/flame/releases/latest)
+**[Play it](https://faya.games/flame/)** · [Download Flame Music](https://github.com/togetherings-org/flame/releases/latest)
 
 A game for learning to read music: rhythms, the staff and clefs, note names, and key signatures, and playing what you read
 on a piano, on the screen or on your computer keyboard. It's for anyone learning an instrument, on their own or

@@ -4,6 +4,7 @@
 
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
+- The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 
 ### FLAME is now Flame Music
 
