@@ -5,7 +5,7 @@
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 - The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
-- **Edugame Kit 0.8.0** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
+- **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
 - A word that nothing used (`piano.octave`) is gone.
 - The README starts with the icon beside the name, and links to what's next.
 
