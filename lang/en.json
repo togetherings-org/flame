@@ -13,7 +13,6 @@
   "_notes": {
     "piano.white": "The letters printed on the keys that play the piano's white keys, left to right: the middle row of letters on this language's usual keyboard, from the key where QWERTY has A to the key where QWERTY has '. Exactly 11, separated by spaces.",
     "piano.black": "The letters on the keys that play the black keys, left to right: on QWERTY W E T Y U O P. Exactly 7, separated by spaces.",
-    "piano.octave": "The two keys that move the piano an octave down and up: on QWERTY Z X.",
     "note.C": "Note names: letters in English, do ré mi in French.",
     "learn.rhythm-1.1": "Learn pages: paragraphs are separated by a blank line (\\n\\n), and **bold** marks the words a page teaches.",
     "count_and": "Shown between beats when counting eighth notes (1 + 2 +), and said \"and\". Keep the + sign.",
@@ -37,7 +36,6 @@
   "note.B": "B",
   "piano.white": "A S D F G H J K L ; '",
   "piano.black": "W E T Y U O P",
-  "piano.octave": "Z X",
   "piano.lower": "◀ Lower",
   "piano.higher": "Higher ▶",
   "piano.key": "{note} (key {key})",

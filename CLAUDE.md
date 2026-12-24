@@ -36,6 +36,13 @@
 - Every word players see is in `lang/*.json`, in every language (English and French; no other language without the
   owner's permission). Sentence case for everything (titles, buttons, labels too), plain words, active voice, and the
   Oxford comma in English lists. Note names: letters in English, do ré mi in French.
+- **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
+  Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
+  progress").
+- **New issues** get the labels in togetherings-org/plans' README: `planned` or `idea`, `from-owner` or `from-claude`,
+  and a kind when one fits (`bug`, `accessibility`, `translation`, `documentation`, `help wanted`).
+- **Test pictures never go in the repository or the game's zip** (`screenshots/`, `kolibri-screenshots/`,
+  `games-page-screenshots/`).
 - **The version changes only in the first pull request after a release is published**, never again before the next
   release (check the latest release first): a significant update bumps the minor number (0.6.0 to 0.7.0), a smaller
   one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a plain

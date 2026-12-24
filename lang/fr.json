@@ -12,7 +12,6 @@
   "note.B": "si",
   "piano.white": "Q S D F G H J K L M Ù",
   "piano.black": "Z E T Y U O P",
-  "piano.octave": "W X",
   "piano.lower": "◀ Plus grave",
   "piano.higher": "Plus aigu ▶",
   "piano.key": "{note} (touche {key})",
