@@ -8,6 +8,7 @@
     "fr"
   ],
   "icon": "icon.svg",
+  "icon_wide": "art/wide.svg",
   "color": "#c2410c",
   "scoring": {
     "fields": [
@@ -124,6 +125,7 @@
     {
       "id": "rhythm-1",
       "title": "lesson.rhythm-1",
+      "icon_wide": "art/wide/rhythm-1.svg",
       "description": "lesson.rhythm-1.about",
       "config": {
         "lesson": "rhythm-1",
@@ -135,6 +137,7 @@
     {
       "id": "rhythm-2",
       "title": "lesson.rhythm-2",
+      "icon_wide": "art/wide/rhythm-2.svg",
       "description": "lesson.rhythm-2.about",
       "config": {
         "lesson": "rhythm-2",
@@ -146,6 +149,7 @@
     {
       "id": "rhythm-3",
       "title": "lesson.rhythm-3",
+      "icon_wide": "art/wide/rhythm-3.svg",
       "description": "lesson.rhythm-3.about",
       "config": {
         "lesson": "rhythm-3",
@@ -157,6 +161,7 @@
     {
       "id": "rhythm-4",
       "title": "lesson.rhythm-4",
+      "icon_wide": "art/wide/rhythm-4.svg",
       "description": "lesson.rhythm-4.about",
       "config": {
         "lesson": "rhythm-4",
@@ -168,6 +173,7 @@
     {
       "id": "rhythm-5",
       "title": "lesson.rhythm-5",
+      "icon_wide": "art/wide/rhythm-5.svg",
       "description": "lesson.rhythm-5.about",
       "config": {
         "lesson": "rhythm-5",
@@ -179,6 +185,7 @@
     {
       "id": "rhythm-6",
       "title": "lesson.rhythm-6",
+      "icon_wide": "art/wide/rhythm-6.svg",
       "description": "lesson.rhythm-6.about",
       "config": {
         "lesson": "rhythm-6",
@@ -190,6 +197,7 @@
     {
       "id": "rhythm-7",
       "title": "lesson.rhythm-7",
+      "icon_wide": "art/wide/rhythm-7.svg",
       "description": "lesson.rhythm-7.about",
       "config": {
         "lesson": "rhythm-7",
@@ -201,6 +209,7 @@
     {
       "id": "rhythm-8",
       "title": "lesson.rhythm-8",
+      "icon_wide": "art/wide/rhythm-8.svg",
       "description": "lesson.rhythm-8.about",
       "config": {
         "lesson": "rhythm-8",
@@ -212,6 +221,7 @@
     {
       "id": "rhythm-r",
       "title": "lesson.rhythm-r",
+      "icon_wide": "art/wide/rhythm-r.svg",
       "description": "lesson.rhythm-r.about",
       "config": {
         "lesson": "rhythm-r",
@@ -224,6 +234,7 @@
     {
       "id": "pitch-1",
       "title": "lesson.pitch-1",
+      "icon_wide": "art/wide/pitch-1.svg",
       "description": "lesson.pitch-1.about",
       "config": {
         "lesson": "pitch-1",
@@ -235,6 +246,7 @@
     {
       "id": "pitch-2",
       "title": "lesson.pitch-2",
+      "icon_wide": "art/wide/pitch-2.svg",
       "description": "lesson.pitch-2.about",
       "config": {
         "lesson": "pitch-2",
@@ -246,6 +258,7 @@
     {
       "id": "pitch-3",
       "title": "lesson.pitch-3",
+      "icon_wide": "art/wide/pitch-3.svg",
       "description": "lesson.pitch-3.about",
       "config": {
         "lesson": "pitch-3",
@@ -257,6 +270,7 @@
     {
       "id": "pitch-4",
       "title": "lesson.pitch-4",
+      "icon_wide": "art/wide/pitch-4.svg",
       "description": "lesson.pitch-4.about",
       "config": {
         "lesson": "pitch-4",
@@ -268,6 +282,7 @@
     {
       "id": "pitch-5",
       "title": "lesson.pitch-5",
+      "icon_wide": "art/wide/pitch-5.svg",
       "description": "lesson.pitch-5.about",
       "config": {
         "lesson": "pitch-5",
@@ -279,6 +294,7 @@
     {
       "id": "pitch-6",
       "title": "lesson.pitch-6",
+      "icon_wide": "art/wide/pitch-6.svg",
       "description": "lesson.pitch-6.about",
       "config": {
         "lesson": "pitch-6",
@@ -290,6 +306,7 @@
     {
       "id": "pitch-7",
       "title": "lesson.pitch-7",
+      "icon_wide": "art/wide/pitch-7.svg",
       "description": "lesson.pitch-7.about",
       "config": {
         "lesson": "pitch-7",
@@ -301,6 +318,7 @@
     {
       "id": "pitch-8",
       "title": "lesson.pitch-8",
+      "icon_wide": "art/wide/pitch-8.svg",
       "description": "lesson.pitch-8.about",
       "config": {
         "lesson": "pitch-8",
@@ -312,6 +330,7 @@
     {
       "id": "pitch-r",
       "title": "lesson.pitch-r",
+      "icon_wide": "art/wide/pitch-r.svg",
       "description": "lesson.pitch-r.about",
       "config": {
         "lesson": "pitch-r",
@@ -324,6 +343,7 @@
     {
       "id": "treble-1",
       "title": "lesson.treble-1",
+      "icon_wide": "art/wide/treble-1.svg",
       "description": "lesson.treble-1.about",
       "config": {
         "lesson": "treble-1",
@@ -336,6 +356,7 @@
     {
       "id": "treble-2",
       "title": "lesson.treble-2",
+      "icon_wide": "art/wide/treble-2.svg",
       "description": "lesson.treble-2.about",
       "config": {
         "lesson": "treble-2",
@@ -348,6 +369,7 @@
     {
       "id": "treble-3",
       "title": "lesson.treble-3",
+      "icon_wide": "art/wide/treble-3.svg",
       "description": "lesson.treble-3.about",
       "config": {
         "lesson": "treble-3",
@@ -360,6 +382,7 @@
     {
       "id": "treble-4",
       "title": "lesson.treble-4",
+      "icon_wide": "art/wide/treble-4.svg",
       "description": "lesson.treble-4.about",
       "config": {
         "lesson": "treble-4",
@@ -372,6 +395,7 @@
     {
       "id": "treble-5",
       "title": "lesson.treble-5",
+      "icon_wide": "art/wide/treble-5.svg",
       "description": "lesson.treble-5.about",
       "config": {
         "lesson": "treble-5",
@@ -384,6 +408,7 @@
     {
       "id": "treble-6",
       "title": "lesson.treble-6",
+      "icon_wide": "art/wide/treble-6.svg",
       "description": "lesson.treble-6.about",
       "config": {
         "lesson": "treble-6",
@@ -396,6 +421,7 @@
     {
       "id": "treble-7",
       "title": "lesson.treble-7",
+      "icon_wide": "art/wide/treble-7.svg",
       "description": "lesson.treble-7.about",
       "config": {
         "lesson": "treble-7",
@@ -408,6 +434,7 @@
     {
       "id": "treble-8",
       "title": "lesson.treble-8",
+      "icon_wide": "art/wide/treble-8.svg",
       "description": "lesson.treble-8.about",
       "config": {
         "lesson": "treble-8",
@@ -420,6 +447,7 @@
     {
       "id": "treble-r",
       "title": "lesson.treble-r",
+      "icon_wide": "art/wide/treble-r.svg",
       "description": "lesson.treble-r.about",
       "config": {
         "lesson": "treble-r",
@@ -433,6 +461,7 @@
     {
       "id": "bass-1",
       "title": "lesson.bass-1",
+      "icon_wide": "art/wide/bass-1.svg",
       "description": "lesson.bass-1.about",
       "config": {
         "lesson": "bass-1",
@@ -445,6 +474,7 @@
     {
       "id": "bass-2",
       "title": "lesson.bass-2",
+      "icon_wide": "art/wide/bass-2.svg",
       "description": "lesson.bass-2.about",
       "config": {
         "lesson": "bass-2",
@@ -457,6 +487,7 @@
     {
       "id": "bass-3",
       "title": "lesson.bass-3",
+      "icon_wide": "art/wide/bass-3.svg",
       "description": "lesson.bass-3.about",
       "config": {
         "lesson": "bass-3",
@@ -469,6 +500,7 @@
     {
       "id": "bass-4",
       "title": "lesson.bass-4",
+      "icon_wide": "art/wide/bass-4.svg",
       "description": "lesson.bass-4.about",
       "config": {
         "lesson": "bass-4",
@@ -481,6 +513,7 @@
     {
       "id": "bass-5",
       "title": "lesson.bass-5",
+      "icon_wide": "art/wide/bass-5.svg",
       "description": "lesson.bass-5.about",
       "config": {
         "lesson": "bass-5",
@@ -493,6 +526,7 @@
     {
       "id": "bass-6",
       "title": "lesson.bass-6",
+      "icon_wide": "art/wide/bass-6.svg",
       "description": "lesson.bass-6.about",
       "config": {
         "lesson": "bass-6",
@@ -505,6 +539,7 @@
     {
       "id": "bass-7",
       "title": "lesson.bass-7",
+      "icon_wide": "art/wide/bass-7.svg",
       "description": "lesson.bass-7.about",
       "config": {
         "lesson": "bass-7",
@@ -517,6 +552,7 @@
     {
       "id": "bass-8",
       "title": "lesson.bass-8",
+      "icon_wide": "art/wide/bass-8.svg",
       "description": "lesson.bass-8.about",
       "config": {
         "lesson": "bass-8",
@@ -529,6 +565,7 @@
     {
       "id": "bass-r",
       "title": "lesson.bass-r",
+      "icon_wide": "art/wide/bass-r.svg",
       "description": "lesson.bass-r.about",
       "config": {
         "lesson": "bass-r",
@@ -542,6 +579,7 @@
     {
       "id": "play-t1",
       "title": "lesson.play-t1",
+      "icon_wide": "art/wide/play-t1.svg",
       "description": "lesson.play-t1.about",
       "config": {
         "lesson": "play-t1",
@@ -555,6 +593,7 @@
     {
       "id": "play-t2",
       "title": "lesson.play-t2",
+      "icon_wide": "art/wide/play-t2.svg",
       "description": "lesson.play-t2.about",
       "config": {
         "lesson": "play-t2",
@@ -568,6 +607,7 @@
     {
       "id": "play-t3",
       "title": "lesson.play-t3",
+      "icon_wide": "art/wide/play-t3.svg",
       "description": "lesson.play-t3.about",
       "config": {
         "lesson": "play-t3",
@@ -581,6 +621,7 @@
     {
       "id": "play-t4",
       "title": "lesson.play-t4",
+      "icon_wide": "art/wide/play-t4.svg",
       "description": "lesson.play-t4.about",
       "config": {
         "lesson": "play-t4",
@@ -594,6 +635,7 @@
     {
       "id": "play-tr",
       "title": "lesson.play-tr",
+      "icon_wide": "art/wide/play-tr.svg",
       "description": "lesson.play-tr.about",
       "config": {
         "lesson": "play-tr",
@@ -608,6 +650,7 @@
     {
       "id": "play-b1",
       "title": "lesson.play-b1",
+      "icon_wide": "art/wide/play-b1.svg",
       "description": "lesson.play-b1.about",
       "config": {
         "lesson": "play-b1",
@@ -621,6 +664,7 @@
     {
       "id": "play-b2",
       "title": "lesson.play-b2",
+      "icon_wide": "art/wide/play-b2.svg",
       "description": "lesson.play-b2.about",
       "config": {
         "lesson": "play-b2",
@@ -634,6 +678,7 @@
     {
       "id": "play-b3",
       "title": "lesson.play-b3",
+      "icon_wide": "art/wide/play-b3.svg",
       "description": "lesson.play-b3.about",
       "config": {
         "lesson": "play-b3",
@@ -647,6 +692,7 @@
     {
       "id": "play-b4",
       "title": "lesson.play-b4",
+      "icon_wide": "art/wide/play-b4.svg",
       "description": "lesson.play-b4.about",
       "config": {
         "lesson": "play-b4",
@@ -660,6 +706,7 @@
     {
       "id": "play-br",
       "title": "lesson.play-br",
+      "icon_wide": "art/wide/play-br.svg",
       "description": "lesson.play-br.about",
       "config": {
         "lesson": "play-br",
@@ -674,6 +721,7 @@
     {
       "id": "sharps-1",
       "title": "lesson.sharps-1",
+      "icon_wide": "art/wide/sharps-1.svg",
       "description": "lesson.sharps-1.about",
       "config": {
         "lesson": "sharps-1",
@@ -686,6 +734,7 @@
     {
       "id": "sharps-2",
       "title": "lesson.sharps-2",
+      "icon_wide": "art/wide/sharps-2.svg",
       "description": "lesson.sharps-2.about",
       "config": {
         "lesson": "sharps-2",
@@ -698,6 +747,7 @@
     {
       "id": "sharps-3",
       "title": "lesson.sharps-3",
+      "icon_wide": "art/wide/sharps-3.svg",
       "description": "lesson.sharps-3.about",
       "config": {
         "lesson": "sharps-3",
@@ -710,6 +760,7 @@
     {
       "id": "sharps-4",
       "title": "lesson.sharps-4",
+      "icon_wide": "art/wide/sharps-4.svg",
       "description": "lesson.sharps-4.about",
       "config": {
         "lesson": "sharps-4",
@@ -722,6 +773,7 @@
     {
       "id": "sharps-r",
       "title": "lesson.sharps-r",
+      "icon_wide": "art/wide/sharps-r.svg",
       "description": "lesson.sharps-r.about",
       "config": {
         "lesson": "sharps-r",
@@ -735,6 +787,7 @@
     {
       "id": "sharps-5",
       "title": "lesson.sharps-5",
+      "icon_wide": "art/wide/sharps-5.svg",
       "description": "lesson.sharps-5.about",
       "config": {
         "lesson": "sharps-5",
@@ -748,6 +801,7 @@
     {
       "id": "sharps-6",
       "title": "lesson.sharps-6",
+      "icon_wide": "art/wide/sharps-6.svg",
       "description": "lesson.sharps-6.about",
       "config": {
         "lesson": "sharps-6",
@@ -761,6 +815,7 @@
     {
       "id": "sharps-7",
       "title": "lesson.sharps-7",
+      "icon_wide": "art/wide/sharps-7.svg",
       "description": "lesson.sharps-7.about",
       "config": {
         "lesson": "sharps-7",
@@ -774,6 +829,7 @@
     {
       "id": "flats-1",
       "title": "lesson.flats-1",
+      "icon_wide": "art/wide/flats-1.svg",
       "description": "lesson.flats-1.about",
       "config": {
         "lesson": "flats-1",
@@ -786,6 +842,7 @@
     {
       "id": "flats-2",
       "title": "lesson.flats-2",
+      "icon_wide": "art/wide/flats-2.svg",
       "description": "lesson.flats-2.about",
       "config": {
         "lesson": "flats-2",
@@ -798,6 +855,7 @@
     {
       "id": "flats-3",
       "title": "lesson.flats-3",
+      "icon_wide": "art/wide/flats-3.svg",
       "description": "lesson.flats-3.about",
       "config": {
         "lesson": "flats-3",
@@ -810,6 +868,7 @@
     {
       "id": "flats-4",
       "title": "lesson.flats-4",
+      "icon_wide": "art/wide/flats-4.svg",
       "description": "lesson.flats-4.about",
       "config": {
         "lesson": "flats-4",
@@ -822,6 +881,7 @@
     {
       "id": "flats-r",
       "title": "lesson.flats-r",
+      "icon_wide": "art/wide/flats-r.svg",
       "description": "lesson.flats-r.about",
       "config": {
         "lesson": "flats-r",
@@ -835,6 +895,7 @@
     {
       "id": "flats-5",
       "title": "lesson.flats-5",
+      "icon_wide": "art/wide/flats-5.svg",
       "description": "lesson.flats-5.about",
       "config": {
         "lesson": "flats-5",
@@ -848,6 +909,7 @@
     {
       "id": "flats-6",
       "title": "lesson.flats-6",
+      "icon_wide": "art/wide/flats-6.svg",
       "description": "lesson.flats-6.about",
       "config": {
         "lesson": "flats-6",
@@ -861,6 +923,7 @@
     {
       "id": "flats-7",
       "title": "lesson.flats-7",
+      "icon_wide": "art/wide/flats-7.svg",
       "description": "lesson.flats-7.about",
       "config": {
         "lesson": "flats-7",
@@ -874,6 +937,7 @@
     {
       "id": "time-1",
       "title": "lesson.time-1",
+      "icon_wide": "art/wide/time-1.svg",
       "description": "lesson.time-1.about",
       "config": {
         "lesson": "time-1",
@@ -885,6 +949,7 @@
     {
       "id": "time-2",
       "title": "lesson.time-2",
+      "icon_wide": "art/wide/time-2.svg",
       "description": "lesson.time-2.about",
       "config": {
         "lesson": "time-2",
@@ -896,6 +961,7 @@
     {
       "id": "time-3",
       "title": "lesson.time-3",
+      "icon_wide": "art/wide/time-3.svg",
       "description": "lesson.time-3.about",
       "config": {
         "lesson": "time-3",
@@ -907,6 +973,7 @@
     {
       "id": "time-r",
       "title": "lesson.time-r",
+      "icon_wide": "art/wide/time-r.svg",
       "description": "lesson.time-r.about",
       "config": {
         "lesson": "time-r",
@@ -919,6 +986,7 @@
     {
       "id": "time-4",
       "title": "lesson.time-4",
+      "icon_wide": "art/wide/time-4.svg",
       "description": "lesson.time-4.about",
       "config": {
         "lesson": "time-4",
@@ -930,6 +998,10 @@
     }
   ],
   "exclude": [
+    "art/*",
+    "tools/*",
+    "docs/*",
+    "CREDITS.md",
     "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",
     "CLAUDE.md",

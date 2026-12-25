@@ -7,7 +7,19 @@
 - The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 - **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
 - A word that nothing used (`piano.octave`) is gone.
+- **Edugame Kit 0.10.0** (was 0.8.1), which can use a game's own wide pictures.
 - The README starts with the icon beside the name, and links to what's next.
+
+### New pictures
+
+- **A new icon:** an F that is also a bass clef, on a scorched page of music.
+- **A wide picture for each lesson,** for its card in Kolibri: what it teaches, in standard notation, with the F and the
+  phoenix, Flame Music's new mascot. On a staff, the F is the bass clef. A review has a gold star and an excited phoenix.
+- **The name as a wide logo,** in two versions (`art/wide.svg` and `art/wide-page.svg`), and a picture for each unit
+  (`art/units/`). Pictures for some planned lessons are ready too (`art/planned/`).
+- **Templates for new lessons' pictures** (docs/PICTURES.md): a line in `tools/pictures.py`, with the music in ABC
+  notation. GitHub's checks say when a lesson has no picture.
+- **The phoenix has five faces** (`art/phoenix/`): smiling, surprised, excited, confused, and winking.
 
 ### FLAME is now Flame Music
 

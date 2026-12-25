@@ -110,6 +110,7 @@ Install the kit (`pip install git+https://github.com/togetherings-org/edugame-ki
 edugame preview .               # play it as you change it
 edugame check .                 # problems, and missing words
 node tests/unit.js              # the music basics
+python tools/pictures.py        # draws the lessons' pictures (docs/PICTURES.md)
 python -m tests.e2e_browser     # plays every lesson in Chromium (pip install playwright)
 ```
 
@@ -119,7 +120,7 @@ page. [CLAUDE.md](CLAUDE.md) has the rules the code follows.
 ## Licences
 
 Flame Music's code and content are under the MIT licence ([LICENSE](LICENSE)). It includes
-[abcjs](https://github.com/paulrosen/abcjs) (MIT) to draw music.
+[abcjs](https://github.com/paulrosen/abcjs) (MIT) to draw music. [CREDITS.md](CREDITS.md) says where the pictures come from.
 
 ---
 
