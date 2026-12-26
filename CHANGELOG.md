@@ -9,7 +9,7 @@
 - A word that nothing used (`piano.octave`) is gone.
 - **Edugame Kit 0.10.0** (was 0.8.1), which can use a game's own wide pictures.
 - The README starts with the icon beside the name, and links to what's next.
-- **Edugame Kit 0.12.0** (was 0.10.0): its bold look, its fonts for reading, a tidier About panel, and its standard for
+- **Edugame Kit 0.11.1** (was 0.10.0): its bold look, its fonts for reading, a tidier About panel, and its standard for
   translations.
 - **A spreadsheet for translators** (`docs/translations/fr.csv`): every French word beside the English, with notes on where the short
   ones are shown. The French is marked as a draft there and in its file, never in the game.
