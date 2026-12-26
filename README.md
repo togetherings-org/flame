@@ -17,7 +17,7 @@ French.
 ## Lessons so far
 
 Each lesson is its own zip: in Kolibri, its own resource. Each teaches one thing, with a question or two after each page to try it (and, for rhythms and tunes, as many to play as you like), then checks
-it; 80% in the check passes. On the website, a menu lists them, a card for each unit; a unit with paths (Clefs, Playing, Key signatures) has a
+it; 80% in the check passes. On the website, a menu lists them, one unit at a time; a unit with paths (Clefs, Playing, Key signatures) has a
 section for each, numbered from 1 with its own count of lessons done.
 
 **Rhythm**

@@ -4,80 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flame Music</title>
+  <!-- edugame-config.js and edugame.js are made by "edugame build". They're first, so the page has its colours from the start. -->
+  <script src="edugame-config.js"></script>
+  <script src="edugame.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <!-- Learn: one short page at a time, each maybe with an example to listen to. -->
-    <section id="learn" hidden>
-      <p class="phase-name"><span data-t="phase.learn">Learn</span> · <span id="learn-progress"></span></p>
-      <h1 class="lesson-title" id="learn-title"></h1>
-      <p class="muted small-text" id="learn-best"></p>
-      <p class="clef-line" id="clef-line" hidden><span id="clef-now"></span>
-        <button type="button" class="link" id="clef-change" data-t="clef.change">Choose your clef</button></p>
-      <div class="learn-text" id="learn-text" tabindex="-1"></div>
-      <div class="example" id="learn-example" hidden>
-        <div class="music" id="learn-music"></div>
-        <p class="count" id="learn-count" aria-live="off"></p>
-        <div id="learn-piano-slot"></div>
-        <button type="button" class="quiet" id="listen" data-t="listen">Listen</button>
-        <button type="button" class="quiet" id="show-me" data-t="show_me">Show me</button>
-      </div>
-      <div class="buttons">
-        <button type="button" class="quiet" id="learn-back" data-t="back">Back</button>
-        <button type="button" id="learn-next" data-t="next_page">Next</button>
-      </div>
-      <p class="skip"><button type="button" class="link" id="learn-skip" data-t="skip_to_check">Skip to the check</button></p>
-    </section>
-
-    <!-- Try (practice, not scored) and Check (scored). -->
-    <section id="work" hidden>
-      <div class="bar">
-        <span class="phase-name"><span id="phase"></span> · <span id="progress"></span></span>
-        <button type="button" class="quiet small" id="quit" data-t="back_to_learn">Back to the lesson</button>
-      </div>
-      <p class="muted small-text" id="phase-about"></p>
-      <h1 class="lesson-title" id="lesson-title"></h1>
-      <div class="learn-text turn-text" id="turn-text" hidden></div>
-      <p class="question" id="question" tabindex="-1"></p>
-      <div class="music" id="music"></div>
-      <div id="work-piano-slot"><div id="piano" hidden></div></div>
-      <div class="answers" id="answers"></div>
-      <div class="tap-box" id="tap-box" hidden>
-        <p class="count" id="count" aria-live="off"></p>
-        <button type="button" class="tap" id="tap" data-t="tap">Tap</button>
-        <div class="buttons">
-          <button type="button" class="quiet" id="tap-listen" data-t="listen">Listen</button>
-          <button type="button" id="tap-start" data-t="start">Start</button>
+  <!-- One page of scorched paper with a burnt part (style.css). data-view says where it's burnt: "side" (Learn, questions with
+       answer buttons, and the result) or "bottom" (anything played, so the staff has the page's whole width). -->
+  <div id="stage" data-view="side">
+    <div class="burnt" aria-hidden="true"></div>
+    <div class="burnt-end" aria-hidden="true"></div>
+    <main id="paper">
+      <!-- Learn: one short page at a time, each maybe with an example to listen to. -->
+      <section id="learn" hidden>
+        <h1 class="lesson-title" id="learn-title"></h1>
+        <p class="quiet-text" id="learn-best"></p>
+        <div class="learn-top">
+          <div class="learn-words">
+            <p class="clef-line" id="clef-line" hidden><span id="clef-now"></span>
+              <button type="button" class="link" id="clef-change" data-t="clef.change">Choose your clef</button></p>
+            <div class="learn-text" id="learn-text" tabindex="-1"></div>
+          </div>
+          <div class="example" id="learn-example" hidden>
+            <div class="music" id="learn-music"></div>
+            <p class="count" id="learn-count" aria-live="off"></p>
+            <button type="button" class="tan" id="listen" data-t="listen">Listen</button>
+            <button type="button" class="tan" id="show-me" data-t="show_me">Show me</button>
+          </div>
         </div>
-      </div>
-      <p class="hint" id="hint"></p>
-      <p class="feedback" id="feedback"></p>
-      <p class="marks" id="marks"></p>
-      <div class="buttons" id="after" hidden>
-        <button type="button" class="quiet" id="again-tap" data-t="try_this_again">Try this again</button>
-        <button type="button" id="go-on" data-t="next">Next</button>
-        <button type="button" class="quiet" id="to-check" data-t="start_check" hidden>Start the check</button>
-      </div>
-    </section>
+        <div id="learn-piano-slot"></div>
+      </section>
 
-    <!-- The result of a Check. -->
-    <section id="done" hidden>
-      <p class="result" id="result" role="status"></p>
-      <p id="pass-text"></p>
-      <p id="new-best" data-t="new_best" hidden></p>
-      <p id="next-name"></p>
-      <div class="buttons">
-        <button type="button" id="next-lesson" data-t="next_lesson" hidden>Next lesson</button>
-        <button type="button" id="again" data-t="check_again">Do the check again</button>
-        <button type="button" class="quiet" id="relearn" data-t="learn_again">Learn it again</button>
+      <!-- Your turn and Try (practice, not scored), and Check (scored). -->
+      <section id="work" hidden>
+        <h1 class="lesson-title" id="lesson-title"></h1>
+        <div class="learn-text turn-text" id="turn-text" hidden></div>
+        <p class="question" id="question" tabindex="-1"></p>
+        <div class="music" id="music"></div>
+        <p class="count" id="count" aria-live="off"></p>
+        <p class="marks" id="marks"></p>
+        <div id="report"></div>
+        <div id="work-piano-slot"></div>
+        <div class="answers" id="answers"></div>
+        <p class="hint" id="hint"></p>
+        <div id="after-slot"></div>
+      </section>
+
+      <!-- The result of a Check. -->
+      <section id="done" hidden>
+        <h1 class="lesson-title" id="done-title"></h1>
+        <div class="done-top">
+          <div>
+            <h2 id="pass-text"></h2>
+            <p id="new-best" data-t="new_best" hidden></p>
+          </div>
+          <div id="badge" aria-hidden="true" hidden></div>
+        </div>
+        <div class="figures">
+          <div class="figure"><span data-t="score_label">Score</span><b id="result" role="status"></b></div>
+          <div class="figure"><span data-t="to_pass">To pass</span><b id="to-pass"></b></div>
+          <div class="right-ones"><span id="right-notes" aria-hidden="true"></span><span id="right-words"></span></div>
+        </div>
+        <p id="next-name"></p>
+        <div class="buttons">
+          <button type="button" class="gold" id="next-lesson" data-t="next_lesson" hidden>Next lesson</button>
+          <button type="button" class="tan" id="again" data-t="check_again">Do the check again</button>
+          <button type="button" class="tan" id="relearn" data-t="learn_again">Learn it again</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- The burnt part: the lesson's picture, the phoenix (who says only how an answer was), where you are, what's played, and
+         the buttons. -->
+    <div id="dark">
+      <div id="picture" aria-hidden="true"></div>
+      <div id="bird">
+        <div class="speech" id="speech" hidden><p class="feedback" id="feedback"></p></div>
+        <img id="mascot" alt="" hidden>
       </div>
-    </section>
-  </main>
-  <!-- edugame-config.js and edugame.js are made by "edugame build"; keep these two lines. -->
-  <script src="edugame-config.js"></script>
-  <script src="edugame.js"></script>
+      <p id="where"><span id="learn-progress" class="where-words"></span><span class="where-words" id="work-where"><span id="phase"></span> · <span id="progress"></span></span><span id="where-notes" aria-hidden="true"></span></p>
+      <div id="play">
+        <div id="piano" hidden></div>
+        <button type="button" class="tap" id="tap" data-t="tap">Tap</button>
+      </div>
+      <div class="dark-buttons" id="learn-buttons">
+        <button type="button" class="gold" id="learn-next" data-t="next_page">Next</button>
+        <button type="button" class="brown" id="learn-back" data-t="back">Back</button>
+        <button type="button" class="link" id="learn-skip" data-t="skip_to_check">Skip to the check</button>
+      </div>
+      <div class="dark-buttons" id="work-buttons">
+        <div id="tap-box" hidden>
+          <button type="button" class="tan" id="tap-start" data-t="start">Start</button>
+          <button type="button" class="tan" id="tap-listen" data-t="listen">Listen</button>
+        </div>
+        <div id="after" hidden>
+          <button type="button" class="gold" id="go-on" data-t="next">Next</button>
+          <button type="button" class="tan" id="again-tap" data-t="try_this_again">Try this again</button>
+          <button type="button" class="tan" id="to-check" data-t="start_check" hidden>Start the check</button>
+        </div>
+        <button type="button" class="brown" id="quit" data-t="back_to_learn">Back to the lesson</button>
+        <p id="phase-about"></p>
+      </div>
+    </div>
+  </div>
   <script src="vendor/abcjs/abcjs-basic-min.js"></script>
+  <script src="js/signs.js"></script>
+  <script src="js/counter.js"></script>
   <script src="js/music.js"></script>
   <script src="js/rhythm.js"></script>
   <script src="js/tune.js"></script>

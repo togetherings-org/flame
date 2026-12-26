@@ -177,14 +177,14 @@ later an option could play the note the instrument actually sounds.
   no button. The channel's description says which path suits which instrument or voice.
 - The shared lesson **"Which path is yours?"** (a Learn page at the end of Pitch) lists instruments and voices
   and the folder each should take next.
-- **The website's menu** has a card for each unit (`group` in each package's `config.menu`, in edugame.json): Rhythm,
+- **The website's menu** shows one unit at a time, with the units down the side (`menu/units.js`, over the kit's menu). It has a card for each unit (`group` in each package's `config.menu`, in edugame.json): Rhythm,
   Pitch, Clefs, Playing, and Key signatures. A unit with paths has a **section** for each (`heading`: Treble clef
   and Bass clef; Sharps and Flats), and with `"numbers": "heading"` in `pages.menu` each section (or a card with
   none) is numbered from 1, with its own "x of y done" by its heading, and no total for the card: a treble-only
   learner never sees "8 of 16". A review (`"review": true`) has a ★, isn't counted, and takes a whole row of its own
   below its section's lessons. **Optional** lessons (`"optional": true`: keys with 5 to 7 sharps or flats) come
   after the review, say "Optional", aren't counted, and are never "Next". These are the kit's menu settings (0.6.4),
-  and `menu/` is the kit's own.
+  and `menu/menu.js` and `menu/menu.css` are the kit's own (`menu/units.js` and `menu/look.css` are ours).
 - **On the website and in the offline all-lessons copy** (the kit's menu, as Lit Typing has), the menu starts with **"What do
   you play or sing?"**: instruments, voices, "Piano", "Drums and percussion", and "Not sure yet" (treble). The answer
   highlights a path and suggests which key ladder to take first (sharps for strings and guitar, flats for band
@@ -449,13 +449,34 @@ minor) are for later.
   and optional lessons.
 - `tests/kolibri_play.py`: the steps the kit's real-Kolibri and games page tests play (the first lesson's check).
 
+## The look
+
+Approved by the owner in December 2026, from the logos (docs/PICTURES.md): parchment with burnt edges. It's the kit's bold look
+(`look` in edugame.json) with `style.css` over it.
+
+- **Two layouts** (`#stage`'s `data-view`, set by `view()` in `game.js`). `side`: burnt down the left, for Learn pages, questions
+  answered with buttons, and results. `bottom`: the staff right across, and the piano or Tap on the burnt part, for anything played.
+  On phones, `side` is a band at the top and one at the bottom.
+- **The burnt side shows the lesson's own picture** (`look/lessons/`), then the phoenix in the middle of the space.
+- **The phoenix's bubble has only right and wrong,** in a few words ("Not that key."). Hints and how a whole tune went are on the page.
+  While learning and practising he's surprised (singing) at a right note and confused at a wrong one; in a check his face changes only
+  after an answer, so he isn't a distraction.
+- **Buttons:** gold for the main one, tan for Listen and Show me, and brown for the header's and for going back. In the dark
+  theme, tan and brown swap on the parchment, but not on the burnt part.
+- **How far you are** (`js/counter.js`): a quarter note for each one done and a quarter rest for each to come, in bars of 4 (of 3
+  when there are 3, 6, 9 ...), with a double bar at the end. It's a picture of "Page 2 of 4" beside it.
+- **The note to play next** is gold with an arrow: over the note, or over the end of its stem when the stem goes up.
+- **Fonts:** Atkinson Hyperlegible Next (the kit's) for everything read, Besley for lesson titles and the units' buttons, Norican for the
+  unit's name at the top of the menu only, and Bravura for the staff and for ♯, ♭, and ♮ in words. ✓ and ✗ are always the kit's symbol font.
+- **Finished cards** on the menu have the logos' gold seal, and their own yellower green, not the green for a right answer.
+
 ## Accessibility
 
 Lessons can be played with the keyboard alone (1-7 or a note name's letter choose an answer, the arrows move
 between buttons, Space taps), and the ⌨ button lists the keys. Screen readers: each question is read out
 (`EduGame.prompt`, or the keyboard moving to it) and is the description of the answer buttons and the piano, so
 their "where am I" key (NVDA+Tab) reads it again; feedback is said once with `EduGame.say`. The piano is
-`role="application"` while it plays, so screen readers in browse mode let its letters through. The kit's Okabe-Ito colours mark right and wrong, always with a word or a mark too.
+`role="application"` while it plays, so screen readers in browse mode let its letters through. Green marks right and red-orange wrong, always with a word or a mark too, and gold (with an arrow) the note to play.
 Reading notation is a visual skill: the staff is drawn as a picture whose description never gives the answer away,
 so this game can't teach it to someone who can't see the staff.
 

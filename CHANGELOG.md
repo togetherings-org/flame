@@ -10,6 +10,26 @@
 - **Edugame Kit 0.10.0** (was 0.8.1), which can use a game's own wide pictures.
 - The README starts with the icon beside the name, and links to what's next.
 
+- **Edugame Kit 0.11.0** (was 0.10.0): its bold look, its fonts for reading, and a tidier About panel.
+
+### A new look
+
+- **Flame Music looks like its logos:** parchment with burnt edges, brown and gold buttons, and the phoenix, in light and
+  dark themes. Learn pages and questions with answer buttons are burnt down the left, with the lesson's own picture; for
+  anything played, the staff goes right across the page and the piano or Tap is on the burnt part below.
+- **The phoenix says how an answer was,** in a speech bubble: "Right!", "Not that key.", or "Not quite. The answer is A."
+  While learning and practising, he sings the right notes and looks confused at wrong ones. In a check, his face changes
+  only after an answer.
+- **The note to play next is gold, with an arrow over it** (it was orange, which looked like a mistake). Right is green and
+  wrong is red-orange, always with ✓ or ✗ too, in colours chosen to differ for colour-blind players.
+- **How far you are is shown in music:** a quarter note for each page or question done, and a quarter rest for each to come.
+- **The website's menu shows one unit at a time,** each lesson with its own picture, and a gold seal on finished ones.
+- **Easier to read:** the words are in Atkinson Hyperlegible Next, made for readers with low vision, and the note names on
+  the piano are bigger. ♯, ♭, and ♮ are the same signs in the words as on the staff (Bravura).
+- The results page shows the score, the score to pass, and how many were right.
+- On phones, a tune is on two lines, so its notes are bigger.
+- How to play has what the scores mean, which was in About.
+
 ### New pictures
 
 - **A new icon:** an F that is also a bass clef, on a scorched page of music.

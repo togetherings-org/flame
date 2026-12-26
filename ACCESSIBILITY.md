@@ -18,9 +18,11 @@ we'd like to fix it.
 
 - **Keyboard:** the computer keyboard plays the piano, the answer buttons work with the arrow keys and Enter, and the keys are in How to play.
 - **Screen readers:** each question is read out (`EduGame.prompt`) and describes the answer buttons and the piano; right and wrong answers are read out too (`EduGame.say`). The piano is a labelled application area, so its keys reach it.
-- **Colour isn't alone:** a lit piano key gets a mark as well as a colour.
+- **Colour isn't alone:** a lit piano key gets a mark as well as a colour, the note to play next has an arrow over it, and right and wrong have ✓ and ✗. The green, the red-orange, and the gold were compared as people with each kind of colour-blindness see them.
+- **Reading:** the words are in Atkinson Hyperlegible Next, made for readers with low vision (letters such as I, l, and 1 are easy to tell apart).
+- **The phoenix and the row of notes and rests** (how far you are) are pictures of what the words beside them say, so screen readers skip them.
 - **Text size:** text is sized in `rem`.
-- **Motion:** nothing moves by itself, apart from the music.
+- **Motion:** nothing moves by itself, apart from the music and the phoenix's face, which changes without moving.
 - **Touch:** the on-screen piano can be played with a finger.
 
 ## Known gaps

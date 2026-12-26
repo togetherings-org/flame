@@ -93,9 +93,13 @@
   "hint.bar": "Add up the beats: a quarter note is 1, a half note 2, a whole note 4, an eighth note ½, and a dot adds half again. Rests count too.",
   "hint.value": "Look at the note head (filled or hollow), the stem, any flag or beam, and any dot.",
   "hint.tap": "Count the beats with the game, and press on the first beat of each note.",
-  "try_again": "Not quite. {hint}",
+  "not_quite": "Not quite.",
+  "right_key": "The right key is marked ✓.",
+  "percent": "{n}%",
+  "to_pass": "To pass",
+  "right_of": "{n} of {total} right",
   "right": "Right!",
-  "wrong": "Not quite: it's {answer}.",
+  "wrong": "Not quite. The answer is {answer}.",
   "tap": "Tap",
   "start": "Start",
   "try_this_again": "Try this again",
@@ -111,7 +115,6 @@
   },
   "try_done": "That's everything this lesson teaches. Ready for the check?",
   "start_check": "Start the check",
-  "score": "Score: {score}%.",
   "passed": "You passed this lesson!",
   "not_passed": "Score {pass}% to pass this lesson. Practise, then try again!",
   "new_best": "That's your best yet!",
@@ -153,8 +156,13 @@
   "kit.menu_heading": "Lessons",
   "about": [
     "Flame Music teaches you to read music, one small step at a time: first rhythm, then pitch (the staff and the notes on a piano), a clef, playing, and key signatures.",
-    "Flame stands for Fundamentals of Learning and Applying Musical Elements.",
-    "Each lesson starts with Learn, which shows and plays the new idea and asks you a question or two about each page. Lessons where you play rhythms or tunes have Practise too, as often as you like. Then Check counts: get 80% to pass. Tap rhythms with the Tap button, the Space bar, or a letter key, and play notes on the piano or with the computer's letter keys."
+    "Flame stands for Fundamentals of Learning and Applying Musical Elements."
+  ],
+  "how_to_play": [
+    "Each lesson starts with Learn, which shows and plays the new idea and asks you a question or two about each page.",
+    "Lessons where you play rhythms or tunes have Practise too, as often as you like.",
+    "Then Check counts: get 80% to pass.",
+    "Tap rhythms with the Tap button, the Space bar, or a letter key, and play notes on the piano or with the computer's letter keys."
   ],
   "credits": [
     "Music is drawn with abcjs, by Paul Rosen and Gregory Dyke (MIT licence)."
@@ -231,8 +239,7 @@
   "a.whole": "A whole step",
   "a.two": "Two",
   "a.three": "Three",
-  "wrong_answer": "Not quite. The answer: {answer}.",
-  "wrong_key": "Not quite. The right key is marked ✓.",
+  "wrong_answer": "Not quite. The answer is {answer}.",
   "hint.linespace": "On a line, the line goes through the middle of the note. In a space, the note sits between two lines.",
   "hint.whichline": "Count from the bottom: the bottom line is line 1, and the bottom space is space 1.",
   "hint.higher": "The note higher up on the staff sounds higher.",
@@ -251,6 +258,7 @@
   "keys.t_white": "Play the white keys",
   "keys.k_black": "W E T Y U O P",
   "keys.t_black": "Play the black keys",
+  "menu.units": "Units",
   "menu.rhythm_heading": "Rhythm",
   "menu.pitch_heading": "Pitch",
   "menu.treble_heading": "Treble clef",
@@ -371,7 +379,7 @@
   "hint.tune_read": "Keep your hand on C to G, one finger for each note: a step is the next finger, a skip jumps one.",
   "hint.tune_time": "Count the clicks, play each note on its click, and look ahead to the next note.",
   "hint.tune_hold": "Hold each long note down for all its beats, then move on.",
-  "tune.wrong_key": "Not that key. Read the lit note again.",
+  "tune.wrong_key": "Not that key.",
   "tune.first": "{hits} of {total} notes right the first time.",
   "tune.result": "{hits} of {total} notes right and on time.",
   "tune.wrong": {

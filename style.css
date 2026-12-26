@@ -1,107 +1,314 @@
-/* Colours: the page's own, light and dark (the kit's Options panel switches data-theme). For right, wrong and
-   anything else coloured, use the kit's colour-blind-safe Okabe-Ito colours, which it sets on every page:
-   var(--eg-good) #009E73 (bluish green), var(--eg-bad) #D55E00 (vermilion), var(--eg-retry) #F0E442 (yellow);
-   more of them: #0072B2 blue, #56B4E9 sky blue, #E69F00 orange, #CC79A7 reddish purple. Never let colour carry
-   the meaning alone: add a word, a mark (✓ ✗) or a shape too. See the kit's docs/ACCESSIBILITY.md. */
-:root { --on-accent: #fff; --bg: #fbf6f1; --text: #22201e; --muted: #645c55; --accent: #b23c0b; --line: #dfcdbd; --card: #fff;
-  --key-white: #fff; --key-black: #22201e; --now: #E69F00;
-  /* High contrast where it matters: words 4.5:1, notes and marks on the staff 3:1 (edugame check notes the rest) */
-  --good-text: var(--eg-good-text, #007a58); --bad-text: var(--eg-bad-text, #b34e00); --now-note: #B87A00; --ask-note: #0072B2; }
-:root[data-theme=dark] { --on-accent: #1a1513; --bg: #1a1513; --text: #efe9e4; --muted: #b3a79e; --accent: #f08a4b; --line: #4d3d33; --card: #251e1a;
-  --key-white: #e8e2dc; --key-black: #0d0b0a;
-  --good-text: var(--eg-good-text, #3ccf9f); --bad-text: var(--eg-bad-text, #ff8a4c); --now-note: #E69F00; --ask-note: #56B4E9; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; font: 1.125rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
-main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem; text-align: center; }
-[hidden] { display: none !important; }
-.muted { color: var(--muted); }
-button { font: inherit; padding: .6rem 1.2rem; min-width: 4rem; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; }
-button.quiet { background: transparent; color: var(--accent); }
-button.small { padding: .2rem .7rem; font-size: .9rem; min-width: 0; }
-button:disabled { opacity: .45; cursor: default; }
-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-.buttons { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1rem; }
+/* Flame Music's page: scorched paper with a burnt part, in the colours of its pictures (tools/pictures.py draws the edges, in
+   look/). The kit's bold look gives the header, the panels, and the --eg-* colours (edugame.json's "look").
 
-/* Learn, Try and Check */
-.phase-name { color: var(--muted); font-size: .9rem; font-weight: 600; margin: 0; }
-.lesson-title { font-size: 1.4rem; margin: .3rem 0 .6rem; }
-.small-text { font-size: .9rem; margin: .2rem 0; }
-.learn-text { text-align: start; font-size: 1.05rem; }
-.learn-text:focus { outline: none; }
-.learn-text p { margin: .6rem 0; }
-.example { margin: .8rem 0; }
-.skip { margin-top: 1.2rem; }
-button.link { background: none; border: none; padding: 0; min-width: 0; color: var(--accent); text-decoration: underline; font-size: .95rem; }
-.bar { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; gap: .5rem; }
-.question { font-size: 1.2rem; font-weight: 600; min-height: 2rem; margin: .6rem 0; }
-.question:focus { outline: none; }
-.music { color: var(--text); max-width: 26rem; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .4rem .8rem; }
-.music:empty { display: none; }
-.music svg { display: block; width: 100%; height: auto; }
-.music svg path, .music svg text, .music svg rect:not(.abcjs-selection) { fill: currentColor; }
-.music .now path { fill: var(--now-note); }
-.music .ask path { fill: var(--ask-note); }
-:root[data-theme=dark] .music .ask path { fill: #56B4E9; }
-.music .good path { fill: var(--eg-good); }
-.music .bad path { fill: var(--eg-bad); }
-.answers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1rem 0 .5rem; }
-.answers .answer { min-width: 3.4rem; }
-.hint { color: var(--muted); font-size: .95rem; min-height: 1.4rem; }
-.feedback { min-height: 1.5rem; font-weight: 600; }
-.feedback.good { color: var(--good-text); }
-.feedback.bad { color: var(--bad-text); }
-.marks { font-size: 1.2rem; letter-spacing: .15rem; min-height: 1.2rem; }
+   The burnt part is at the side for Learn, for questions with answer buttons, and for the result; and at the bottom for
+   anything played, so the staff goes right across (#stage's data-view, set by view() in game.js). On a phone, "side" is a
+   band at the top and another at the bottom.
 
-/* Tapping */
-.tap-box { margin: .6rem 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
-.count { font-size: 2rem; font-weight: 700; min-height: 3rem; margin: 0; color: var(--accent); }
-button.tap { width: 8rem; height: 8rem; border-radius: 50%; font-size: 1.3rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-button.tap.down { transform: scale(.94); filter: brightness(1.15); }
-
-/* The piano: 11 white keys on a 22-column grid; each black key spans the edge between two white keys. */
-.piano { margin: .8rem auto 0; max-width: 32rem; }
-.piano-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .3rem; }
-.piano-range { color: var(--muted); font-size: .9rem; }
-.piano-keys { display: grid; grid-template-columns: repeat(22, 1fr); grid-template-rows: 9rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.piano .key { grid-row: 1; min-width: 0; padding: 0 0 .35rem; border-radius: 0 0 6px 6px; font-size: .8rem; display: flex; align-items: flex-end; justify-content: center; }
-.piano .key.white { background: var(--key-white); color: #444; border: 1px solid #8a8079; height: 100%; }
-.piano .key.black { background: var(--key-black); color: #eee; border: 1px solid #000; height: 60%; width: 64%; justify-self: center; z-index: 1; }
-.piano .key.down.white { background: var(--now); color: #000; }
-.piano .key.down.black { background: #b07a00; }
-/* Lit keys: a question's keys (blue, ●) and the right key after a wrong answer (green, ✓): a mark as well as a colour. */
-.piano .key { flex-direction: column; align-items: center; justify-content: flex-end; gap: .2rem; }
-.piano .key.lit, .piano .key.good { font-weight: 700; }
-/* On Learn pages a key can show its note's name (bold), and once the learner plays with the computer keyboard, the
-   letter that plays it (smaller, below). */
-.piano .key-name { font-weight: 700; font-size: .95rem; }
-.piano .key-letter { font-size: .75rem; }
-.piano-hint { color: var(--muted); font-size: .9rem; text-align: center; margin: .4rem 0 0; }
-/* Phones and tablets: no computer keyboard to speak of */
-@media (hover: none) and (pointer: coarse) { .piano-hint { display: none; } }
-.piano .key.lit::before, .piano .key.good::before { font-size: 1rem; line-height: 1; }
-.piano .key.lit::before { content: "●"; }
-.piano .key.good::before { content: "✓"; }
-.piano .key.white.lit { background: #cfe4f5; color: #00456b; border-color: var(--ask-note); }
-.piano .key.black.lit { background: #0072B2; color: #fff; }
-.piano .key.white.good { background: #c9eedf; color: #00513a; border-color: #007a58; }
-.piano .key.black.good { background: #007a58; color: #fff; }
-#learn-piano-slot .piano, #work-piano-slot .piano { margin-top: .6rem; }
-#show-me { margin-top: .4rem; }
-
-/* The result */
-.result { font-size: 1.3rem; font-weight: 600; }
-
-@media (max-width: 420px) {
-  main { padding: 1rem .6rem; }
-  .question { font-size: 1.1rem; margin: .3rem 0; }
-  .music { padding: .3rem .5rem; }
-  button.tap { width: 7rem; height: 7rem; }
-  .answers { gap: .35rem; margin: .7rem 0 .3rem; }
-  .answers .answer { min-width: 0; padding: .45rem .65rem; }
-  .piano-keys { grid-template-rows: 7rem; }
-  .piano .key { font-size: .7rem; }
+   For right, wrong, and the note to play, the colours can be told apart with colour blindness (the kit's
+   docs/ACCESSIBILITY.md: a CIELAB difference of about 20 in each simulation), and each has a mark as well: ✓, ✗, ● or an arrow. */
+@font-face { font-family: "Flame music signs"; src: url("fonts/signs.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+266D-266F; }
+:root {
+  --ink: #3a1016; --paper: #fdf3df; --quiet: #6b4a3a; --cream: #fdf3df; --char: #24120b; --line: #c99a6a;
+  --scorch: rgba(217, 154, 85, .62); --scorch-in: rgba(138, 74, 32, .5);
+  --gold: linear-gradient(#fde08f, #fbbf24 55%, #f59e2c); --tan: linear-gradient(#fffdf6, #fdf1d6 45%, #efd6a6); --brown: linear-gradient(#5e3826, #472717);
+  --tan-ink: #3a1016; --tan-edge: #3a1016; --gold-edge: #3a1016;
+  --good: #1d8970; --bad: #aa3c00; --now: #d99200;                       /* notes on the staff */
+  --key-good: #20997d; --key-bad: #cc4700; --key-lit: #fbbf24; --key-white: #fffaf0; --key-black: #3a1016; --key-ink: #3a1016;
+  --good-fill: #a9ddca; --good-edge: #1d8970; --good-ink: #063d30; --bad-fill: #f7bd9c; --bad-edge: #aa3c00; --bad-ink: #6b2500;
+  --box: #fffaf0; --side: clamp(270px, 26.7vw, 360px);
+  --text-font: "Flame music signs", var(--eg-text-font, system-ui, sans-serif); --title-font: "Flame music signs", var(--eg-title-font, serif);
+  --burnt-side: url("look/side.svg"); --burnt-bottom: url("look/bottom.svg"); --burnt-top-small: url("look/top-small.svg"); --burnt-bottom-small: url("look/bottom-small.svg");
 }
-/* A key lesson's first page: which clef its key signatures are on, and a link to choose the other */
-.clef-line { margin: 0 0 .6rem; color: var(--muted); }
-.clef-line .link { margin-left: .3rem; }
-.music svg.circle-of-fifths { max-width: 20rem; margin: 0 auto; }
+:root[data-theme=dark] {
+  --ink: #fdebcf; --paper: #4b3323; --quiet: #e6cdaa; --char: #0a0503;
+  --scorch: rgba(36, 19, 10, .74); --scorch-in: rgba(22, 10, 5, .6);
+  --tan: linear-gradient(#5e3826, #472717); --tan-ink: #fdf3df; --tan-edge: #c99a6a;
+  --good: #23a77b; --bad: #ff8a4c; --now: #ffb000; --key-white: #f1e2c6; --key-black: #1a0b08;
+  --box: #5a3d2b;
+  --burnt-side: url("look/side-dark.svg"); --burnt-bottom: url("look/bottom-dark.svg"); --burnt-top-small: url("look/top-small-dark.svg"); --burnt-bottom-small: url("look/bottom-small-dark.svg");
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html[data-look] body { margin: 0; background: var(--char); color: var(--ink); font: 1.125rem/1.45 var(--text-font); }
+h1, h2, p { margin: 0; }
+
+/* ---------- The page: paper, its scorched edges, and the burnt part ---------- */
+#stage { position: relative; min-height: 100vh; display: grid; background: var(--paper); overflow: hidden; isolation: isolate; }
+#stage::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  box-shadow: inset 0 0 64px 14px var(--scorch), inset 0 0 26px 5px var(--scorch-in); }
+.burnt, .burnt-end { position: absolute; z-index: -1; pointer-events: none; }
+.burnt-end { display: none; }
+#paper { min-width: 0; padding: 18px 40px 28px; }
+#dark { color: var(--cream); min-width: 0; }
+
+/* The kit's header goes over the page: its buttons at the top right, and Lessons at the top left (on the website). The game's name
+   is in the browser's tab, and is still read out. */
+html[data-look] .eg-header { position: absolute; top: 0; left: 0; right: 0; z-index: 3; background: none; padding: 16px 24px; margin: 0; border: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
+.eg-header > * { pointer-events: auto; }
+.eg-header .eg-icon { display: none; }
+html[data-look] .eg-header .eg-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.eg-header .eg-buttons { margin-inline-start: auto; display: flex; gap: 8px; }
+html[data-look] .eg-header .eg-buttons button { width: 46px; min-width: 0; height: 46px; padding: 0; font-size: 1.2rem; }
+html[data-look] .eg-header .eg-menu-link { min-height: 46px; padding: 8px 18px; font-weight: 700; }
+html[data-look] .eg-header .eg-menu-link::before { content: "‹\00a0"; }
+/* On the dark theme's paper they're tan, and brown where it's burnt */
+html[data-look][data-theme=dark] .eg-header .eg-buttons button:not(:hover):not(:focus-visible),
+html[data-look][data-theme=dark] body[data-view=bottom] .eg-header .eg-menu-link:not(:hover):not(:focus-visible) {
+  background: linear-gradient(#fffdf6, #fdf1d6 45%, #efd6a6); color: #3a1016; border-color: #3a1016; }
+
+/* ---------- Buttons: gold for the next thing to do, tan to hear or see something, brown to go back ---------- */
+button { font: inherit; cursor: pointer; }
+.gold, .tan, .brown, .answer { min-height: 46px; padding: 7px 20px; border-radius: 12px; font-weight: 700; line-height: 1.2; border: 2px solid var(--tan-edge); }
+.gold { background: var(--gold); color: #3a1016; border-color: var(--gold-edge); font-size: 1.2rem; min-height: 50px; }
+.tan, .answer { background: var(--tan); color: var(--tan-ink); }
+.brown { background: var(--brown); color: var(--cream); border-color: var(--line); }
+#learn-back::before { content: "‹\00a0"; }
+button.link { background: none; border: 0; padding: 4px; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: 1rem; }
+button:disabled { opacity: .5; cursor: default; }
+.gold:hover:enabled, .tan:hover:enabled, .brown:hover:enabled, .answer:hover:enabled:not(.good):not(.bad) { background: #ffeec0; color: #3a1016; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#dark button:focus-visible { outline-color: #fff; }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Learn, the questions, and the result: burnt at the side ---------- */
+#stage[data-view=side] { grid-template-columns: var(--side) minmax(0, 1fr); }
+[data-view=side] #dark { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; padding: 82px 24px 24px; min-height: 100vh; }
+[data-view=side] #paper { grid-column: 2; padding-left: 68px; }
+[data-view=side] .burnt { left: 0; top: 0; bottom: 0; width: calc(var(--side) * 1.333); background: var(--burnt-side) 0 0 / 100% 100% no-repeat; }
+.lesson-title { font: 400 1.75rem/1.15 var(--title-font); min-height: 50px; padding: 6px 190px 0 0; display: flex; align-items: center; }
+.quiet-text { color: var(--quiet); font-size: 1rem; }
+#picture { flex: none; height: 150px; margin: 0 -24px; background-position: 50% 50%; background-size: auto 100%; background-repeat: no-repeat; }
+#bird { position: relative; flex: 1 1 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 0; }
+#mascot { width: min(100%, 256px, 30vh); min-width: 130px; height: auto; }
+#where { display: flex; align-items: center; gap: 14px; font-weight: 700; min-height: 54px; }
+.where-words { flex: 1; }
+#where-notes { flex: none; }
+.counter { height: 46px; width: auto; display: block; }
+.dark-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.dark-buttons .link { align-self: center; }
+#tap-box, #after { display: flex; flex-direction: column; gap: 12px; }
+#phase-about { font-size: 1rem; line-height: 1.35; }
+#play { display: none; }
+
+.learn-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 20px 32px; align-items: start; margin-top: 18px; }
+.learn-top.alone { grid-template-columns: minmax(0, 40rem); }
+.learn-text p + p { margin-top: .7rem; }
+.learn-text:focus, .question:focus { outline: none; }
+.clef-line { margin-bottom: .7rem; color: var(--quiet); }
+.example { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.example .music { width: 100%; }
+.question { font-size: 1.4rem; font-weight: 700; line-height: 1.25; margin: 46px 0 28px; min-height: 1.8rem; }
+[data-view=side] #work { max-width: 50rem; }
+[data-view=side] #work .question, [data-view=side] #work .hint { text-align: center; }
+.turn-text { margin-top: 12px; font-size: 1.05rem; }
+[data-view=side] #work .music { max-width: 27rem; margin: 0 auto; }
+.answers { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 40px 0 20px; }
+.answers:empty { display: none; }
+.answer { min-width: 5.4rem; min-height: 4.6rem; font-size: 1.35rem; }
+.answer.long { font-size: 1.12rem; min-height: 3.4rem; }
+.answer.good, .answer.bad { opacity: 1; }
+.answer.good { background: var(--good-fill); border-color: var(--good-edge); color: var(--good-ink); }
+.answer.bad { background: var(--bad-fill); border-color: var(--bad-edge); color: var(--bad-ink); }
+.answer.good::after, .answer.bad::after { font-family: "EduGame Symbols", sans-serif; margin-inline-start: .35em; }
+.answer.good::after { content: "✓"; }
+.answer.bad::after { content: "✗"; }
+.hint { color: var(--quiet); font-size: 1.05rem; min-height: 1.5rem; }
+.marks { font-size: 1.3rem; letter-spacing: .3rem; min-height: 0; text-align: center; }
+.count { font-size: 2.2rem; font-weight: 700; line-height: 1.2; min-height: 2.7rem; text-align: center; }
+#after-slot #after { flex-direction: row; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+
+/* ---------- What's played: burnt at the bottom, and the staff right across ---------- */
+#stage[data-view=bottom] { grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+[data-view=bottom] #paper { grid-row: 1; padding: 76px 0 34px; }
+[data-view=bottom] #dark { grid-row: 2; display: grid; grid-template-columns: 230px minmax(0, 1fr) 210px; gap: 0 24px; padding: 40px 28px 18px; align-items: start; }
+[data-view=bottom] .burnt { position: static; grid-row: 2; grid-column: 1; align-self: stretch; margin-top: -84px;
+  background: var(--burnt-bottom) 0 0 / 100% 420px no-repeat, linear-gradient(transparent 390px, var(--char) 390px); }
+[data-view=bottom] #dark, [data-view=bottom] .burnt { grid-column: 1; }
+[data-view=bottom] .lesson-title, [data-view=bottom] #picture { display: none; }
+[data-view=bottom] #work { display: flex; flex-direction: column; height: 100%; }
+[data-view=bottom] #work > p { padding: 0 60px; }
+[data-view=bottom] .question { margin: 0 0 6px; }
+[data-view=bottom] .turn-text { padding: 0 60px; margin: 0 0 12px; max-width: 60rem; }
+[data-view=bottom] #work .music { overflow: hidden; margin: auto 0; padding: 4px 0; }
+[data-view=bottom] #work .music > div { max-width: min(calc(100% - 110px), max(20rem, calc((100vh - 430px) * 4))); margin: 0 auto !important; }
+[data-view=bottom] #work .music.whole > div { max-width: min(calc(100% - 110px), max(20rem, calc((100vh - 400px) * 2.1))); }
+[data-view=bottom] #bird { flex: none; padding: 0; align-self: center; }
+[data-view=bottom] #mascot { width: 210px; }
+[data-view=bottom] #play { display: block; }
+[data-view=bottom] #where { position: absolute; top: 16px; right: 210px; min-height: 46px; color: var(--ink); }
+[data-view=bottom] .dark-buttons { margin: 0; }
+[data-view=bottom] #work-buttons { align-self: center; }
+#play .tap { display: block; margin: 0 auto; }
+button.tap { width: 220px; height: 220px; border-radius: 50%; font-size: 2.5rem; font-weight: 700; background: var(--gold); color: #3a1016; border: 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button.tap:disabled { opacity: .6; }
+button.tap.down { transform: scale(.94); filter: brightness(1.12); }
+
+/* ---------- The phoenix says only how an answer was ---------- */
+.speech { position: relative; z-index: 1; margin-bottom: 26px; max-width: 100%; padding: 12px 18px; border-radius: 18px; background: var(--good-fill); border: 3px solid var(--good-edge); color: var(--good-ink); font-weight: 700; line-height: 1.25; text-align: center; }
+.speech::before, .speech::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 15px solid transparent; border-top: 24px solid var(--good-edge); border-bottom: 0; }
+.speech::after { border-width: 10px; border-top: 17px solid var(--good-fill); }
+.speech.bad { background: var(--bad-fill); border-color: var(--bad-edge); color: var(--bad-ink); }
+.speech.bad::before { border-top-color: var(--bad-edge); }
+.speech.bad::after { border-top-color: var(--bad-fill); }
+.speech .feedback::before { font-family: "EduGame Symbols", sans-serif; margin-inline-end: .5em; }
+.speech.good .feedback::before { content: "✓"; }
+.speech.bad .feedback::before { content: "✗"; }
+[data-view=bottom] .speech { position: absolute; bottom: 100%; margin: 0 0 14px; width: max-content; max-width: 230px; }
+/* How a whole tune or rhythm went is on the page, with its marks */
+#report .feedback { font-weight: 700; text-align: center; min-height: 1.6rem; padding: 0 20px; }
+
+/* ---------- The staff ---------- */
+.music { color: var(--ink); }
+.music:empty { display: none; }
+/* (abcjs gives its box a height as a part of the page's width, and cuts off what's outside it) */
+.music > div { display: block !important; height: auto !important; padding: 0 !important; overflow: visible !important; }
+.music svg { display: block !important; position: static !important; width: 100% !important; height: auto !important; overflow: visible; }
+.music svg path, .music svg text, .music svg rect:not(.abcjs-selection) { fill: currentColor; }
+.music svg text, .music svg tspan { font-family: "Flame music signs", var(--eg-text-font, sans-serif) !important; }     /* note names over the staff */
+.music .staff-on { fill: none; stroke: currentColor; stroke-width: .75; }
+.music svg .staff-on { fill: none; }
+[data-view=side] .staff-on { display: none; }
+.music .abcjs-staff, .music .staff-on { opacity: .62; }
+.music .ask path, .music .now path { fill: var(--now); }
+.music .good path { fill: var(--good); }
+.music .bad path { fill: var(--bad); }
+.music svg .marker { fill: var(--now); stroke: none; }
+.music svg.circle-of-fifths { max-width: 22rem; margin: 0 auto; }
+
+/* ---------- The piano: white keys two columns wide, and each black key over the edge between two ---------- */
+.piano-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+.piano-range { font-size: .95rem; }
+.piano-top .quiet { min-height: 36px; padding: 2px 12px; border-radius: 10px; font-weight: 700; font-size: .95rem; background: var(--brown); color: var(--cream); border: 2px solid var(--line); }
+.piano-keys { display: grid; grid-template-rows: clamp(9rem, 26vh, 14.5rem); touch-action: manipulation; user-select: none; -webkit-user-select: none; outline: none; }
+.piano .key { grid-row: 1; min-width: 0; padding: 0 0 .5rem; border-radius: 0 0 9px 9px; border: 2.5px solid var(--key-black); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3rem; line-height: 1; }
+.piano .key.white { background: var(--key-white); color: var(--key-ink); height: 100%; margin: 0 -1.25px; }
+.piano .key.black { background: var(--key-black); color: #fdf3df; height: 62%; width: 62%; justify-self: center; z-index: 1; }
+.piano .key-name { font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.8rem); }
+.piano .key-letter { font-size: .9rem; }
+.piano .key.black .key-letter { font-size: .85rem; }
+.piano .key.down.white { background: #ffe6a8; }
+.piano .key.down.black { background: #8a5a1c; }
+/* Lit keys have a mark as well as a colour: ● one to look at, ✓ right, ✗ wrong */
+.piano .key.lit::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: currentColor; }
+.piano .key.good::before, .piano .key.bad::before { font: 700 1.6rem/1 "EduGame Symbols", sans-serif; }
+.piano .key.good::before { content: "✓"; }
+.piano .key.bad::before { content: "✗"; }
+.piano .key.lit { background: var(--key-lit); color: #3a1016; }
+.piano .key.good { background: var(--key-good); color: #fff; }
+.piano .key.bad { background: var(--key-bad); color: #fff; }
+.piano .key.good.white .key-name, .piano .key.good.white .key-letter { color: #0c1a16; }
+.piano-hint { font-size: .95rem; text-align: center; margin: .5rem 0 0; }
+#learn-piano-slot .piano, #work-piano-slot .piano { margin-top: 20px; max-width: 48rem; }
+@media (hover: none) and (pointer: coarse) { .piano-hint { display: none; } }    /* phones and tablets: no computer keyboard to speak of */
+
+/* ---------- The result ---------- */
+.done-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-top: 40px; min-height: 170px; }
+#pass-text { font: 400 2.3rem/1.15 var(--title-font); }
+#new-best { font-weight: 700; margin-top: 10px; }
+#badge img { width: 170px; display: block; }
+.figures { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 20px 0 34px; }
+.figure { background: var(--box); border: 2px solid var(--tan-edge); border-radius: 14px; padding: 12px 26px 10px; min-width: 190px; font-weight: 700; }
+.figure b { display: block; font-size: 2.4rem; line-height: 1.15; }
+.right-ones { margin-inline-start: 30px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.right-ones .counter { height: 84px; max-width: 100%; }
+#next-name { font-weight: 700; margin-bottom: 14px; }
+
+/* ---------- Under the page, on the website: Download and the footer ---------- */
+html[data-look] .eg-get:not(.eg-menu-get), html[data-look] .eg-footer { color: var(--cream); background: var(--char); }
+
+/* ---------- Small windows and phones ---------- */
+@media (max-width: 1000px) and (min-width: 761px) {
+  [data-view=side] #paper { padding-left: 52px; padding-right: 24px; }
+  [data-view=bottom] #dark { grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 0 16px; padding: 44px 18px 22px; }
+  [data-view=bottom] #mascot { width: 165px; }
+  .answers { gap: 9px; }
+  .answer { min-width: 4.4rem; }
+  .answer.long { min-width: 5.4rem; }
+  [data-view=bottom] #work > p { padding: 0 30px; }
+}
+@media (max-width: 1000px) and (min-width: 761px) and (min-height: 701px) {     /* a shorter window keeps two columns, so the piano shows */
+  .learn-top { grid-template-columns: minmax(0, 1fr); }
+  .learn-top .example .music { max-width: 27rem; }
+}
+@media (max-width: 760px) {
+  html[data-look] .eg-header { padding: 8px 12px; }
+  html[data-look] .eg-header .eg-buttons { gap: 6px; }
+  html[data-look] .eg-header .eg-buttons button { width: 44px; height: 44px; }
+  html[data-look] .eg-header .eg-menu-link { min-height: 44px; padding: 6px 12px; font-size: .95rem; }
+  .gold, .tan, .brown { min-height: 44px; padding: 6px 14px; font-size: 1rem; }
+  .lesson-title { font-size: 1.25rem; min-height: 0; padding: 0; }
+  #paper, [data-view=side] #paper { padding: 14px 16px 10px; }
+  /* the side: a band at the top (the picture and the phoenix), and one at the bottom (where you are, and the buttons) */
+  #stage[data-view=side] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 158px minmax(0, 1fr) auto; }
+  [data-view=side] #dark { display: contents; }
+  [data-view=side] #paper { grid-column: 1; grid-row: 2; }
+  [data-view=side] .burnt { position: static; grid-row: 1; grid-column: 1; width: auto; height: 227px; background: var(--burnt-top-small) 0 0 / 100% 100% no-repeat; }
+  [data-view=side] .burnt-end { display: block; position: static; grid-row: 3; grid-column: 1; align-self: stretch; margin-top: -52px;
+    background: var(--burnt-bottom-small) 0 0 / 100% 130px no-repeat, linear-gradient(transparent 122px, var(--char) 122px); }
+  [data-view=side] #picture { grid-row: 1; grid-column: 1; margin: 56px 0 0; height: 96px; background-position-x: 56.3%; }
+  [data-view=side] #bird { grid-row: 1; grid-column: 1; margin: 54px 18px 0 0; padding: 0; flex-direction: row; justify-content: flex-end; align-self: start; height: 100px; }
+  [data-view=side] #mascot { width: 100px; min-width: 0; }
+  [data-view=side] .speech { margin: 0 22px 0 12px; padding: 8px 14px; }
+  [data-view=side] .speech::before, [data-view=side] .speech::after { left: 100%; top: 50%; transform: translateY(-50%); border: 11px solid transparent; border-left: 18px solid var(--good-edge); border-right: 0; }
+  [data-view=side] .speech::after { border-width: 7px; border-left: 12px solid var(--good-fill); }
+  [data-view=side] .speech.bad::before { border-color: transparent; border-left-color: var(--bad-edge); }
+  [data-view=side] .speech.bad::after { border-color: transparent; border-left-color: var(--bad-fill); }
+  [data-view=side] #picture.quiet { visibility: hidden; }
+  [data-view=side] #where { grid-row: 3; grid-column: 1; align-self: start; justify-self: center; margin: 26px 0 0; min-height: 44px; font-size: .95rem; gap: 8px; }
+  .counter { height: 34px; }
+  [data-view=side] .dark-buttons { grid-row: 3; grid-column: 1; margin: 26px 12px 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 6px; }
+  [data-view=side] #learn-back { grid-column: 1; grid-row: 1; }
+  [data-view=side] #quit { grid-column: 3; grid-row: 1; }
+  body.working [data-view=side] #where { justify-self: start; margin-left: 18px; }
+  [data-view=side] #learn-next { grid-column: 3; grid-row: 1; }
+  [data-view=side] #learn-skip, [data-view=side] #phase-about { grid-column: 1 / -1; grid-row: 2; justify-self: center; text-align: center; }
+  [data-view=side] #phase-about { font-size: .9rem; }
+  .learn-top { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; }
+  .learn-text { font-size: 1rem; line-height: 1.4; }
+  .example .music { max-width: 19rem; }
+  .question { font-size: 1.2rem; margin: 10px 0 6px; }
+  [data-view=bottom] #work .music > div, [data-view=bottom] #work .music.whole > div { max-width: calc(100% - 24px); }
+  .answers { gap: 9px; margin: 14px 0 8px; }
+  .answer { min-width: 4.4rem; min-height: 3.9rem; padding: 6px 12px; }
+  .piano-keys { grid-template-rows: 9rem; }
+  .piano .key { border-width: 2px; padding-bottom: .35rem; border-radius: 0 0 6px 6px; }
+  #learn-piano-slot .piano, #work-piano-slot .piano { margin: 10px -8px 0; }
+  /* what's played: the phoenix, the buttons that play, the piano or Tap, and the way back under them */
+  [data-view=bottom] #paper { padding: 96px 0 46px; }
+  [data-view=bottom] #work > p, [data-view=bottom] .turn-text { padding: 0 18px; }
+  [data-view=bottom] #where { top: 60px; right: 18px; min-height: 0; font-size: .95rem; }
+  [data-view=bottom] #dark { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 8px 14px; }
+  [data-view=bottom] #mascot { width: 92px; min-width: 0; }
+  [data-view=bottom] #play { width: 100%; }
+  [data-view=bottom] #work-buttons { display: contents; }
+  [data-view=bottom] #bird { order: -2; }
+  [data-view=bottom] #tap-box, [data-view=bottom] #after { order: -1; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  [data-view=bottom] #phase-about { padding: 0 8px; text-align: center; font-size: .9rem; }
+  [data-view=bottom] .speech { margin-bottom: 12px; padding: 7px 14px; max-width: 80vw; }
+  button.tap { width: 180px; height: 180px; }
+  .done-top { margin-top: 12px; min-height: 0; }
+  #pass-text { font-size: 1.6rem; }
+  #badge img { width: 100px; }
+  .figures { margin: 14px 0 18px; gap: 12px; }
+  .figure { min-width: 0; flex: 1 1 40%; padding: 8px 16px; }
+  .figure b { font-size: 2rem; }
+  .right-ones { margin: 0 auto; }
+  .right-ones .counter { height: 62px; }
+  #done .buttons { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 380px) { [data-view=side] #where-notes { display: none; } }
+/* Short, wide windows (a phone on its side, a small laptop inside Kolibri): what's played fits without scrolling */
+@media (min-width: 761px) and (max-height: 660px) {
+  [data-view=bottom] #paper { padding: 68px 0 10px; }
+  [data-view=bottom] .question { font-size: 1.2rem; }
+  [data-view=bottom] #work .music > div { max-width: min(calc(100% - 110px), max(20rem, calc((100vh - 460px) * 4))); }
+  [data-view=bottom] #dark { padding-top: 34px; padding-bottom: 8px; }
+  [data-view=bottom] #mascot { width: 140px; }
+  .piano-keys { grid-template-rows: 9rem; }
+  [data-view=bottom] #bird { align-self: start; margin-top: 20px; }
+  [data-view=bottom] #work .hint { padding-left: 200px; }     /* beside the phoenix's bubble, not under it */
+  button.tap { width: 170px; height: 170px; font-size: 2.1rem; }
+  [data-view=bottom] #work-buttons, [data-view=bottom] #after, [data-view=bottom] #tap-box { gap: 8px; }
+}
