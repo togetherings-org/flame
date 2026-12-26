@@ -16,14 +16,18 @@
   (`tests/unit.js`). `js/sound.js` is sound and timing, `js/piano.js` the piano (keys
   carry data-midi; lit keys get a mark as well as a colour; the computer's letters show on them only once the
   learner has pressed a key on the computer keyboard, or as Options say; note names only on Learn pages), `game.js` Learn (with each page's turn: `TURNS` in js/lessons.js), Try (lessons that play) and Check for both kinds of
-  lesson ("notes" lessons, with or without a clef, and rhythm ones). `menu.html` and `menu/` are the website's menu
-  (the kit's starter, never in a zip, unchanged: update it by copying the kit's). Each unit is a card
+  lesson ("notes" lessons, with or without a clef, and rhythm ones). `menu.html` and `menu/` are the website's menu,
+  never in a zip: `menu/menu.js` and `menu/menu.css` are the kit's, unchanged (update them by copying the kit's), and
+  `menu.html`, `menu/units.js` (one unit at a time), and `menu/look.css` are ours. Each unit is a card
   (`config.menu.group`); a unit with paths has a section for each (`config.menu.heading`), and each section (or card
   with none) is numbered from 1 with its own "x of y done" (`"numbers": "heading"` in `pages.menu`); a review has
   `"review": true` (the whole row, a ★, not counted), and a lesson to take or leave after it `"optional": true`.
 - A new lesson needs: its data in `js/lessons.js`, its package in `edugame.json` (with `config.menu.group`, its
   unit's card, and `heading`, its section), its board name in `scoring.boards.names`, its picture (docs/PICTURES.md),
   and its words in every `lang/*.json`.
+- **The look** (DESIGN.md, "The look") was approved by the owner: ask before changing it. The phoenix's bubble (`bubble()` in
+  game.js) has only right and wrong, in a few words; everything else is on the page. Two layouts, `side` and `bottom`: look at both,
+  in both themes, on a phone and in a short window (1000 × 600, as in Kolibri).
 - **Pictures** (the icon, the wide logos, and a wide one for each lesson and unit): `docs/PICTURES.md`.
   `python tools/pictures.py` draws them all; never edit them by hand. **A new lesson needs a line in `lessons()` there**
   (its picture may be waiting in `planned()`), and GitHub's checks fail without it. The owner approved how they look: ask
@@ -41,6 +45,9 @@
 - Every word players see is in `lang/*.json`, in every language (English and French; no other language without the
   owner's permission). Sentence case for everything (titles, buttons, labels too), plain words, active voice, and the
   Oxford comma in English lists. Note names: letters in English, do ré mi in French.
+- **Run `edugame review .` whenever words change**, and save `docs/translations/fr.csv`: GitHub's checks fail when it's out of date. French is
+  a draft (`"_draft"` in `lang/fr.json`) until a fluent speaker has checked it. Players never see that. Give short words a note in
+  `lang/en.json`'s `_notes` (the kit's docs/LANGUAGES.md, "The standard for every game").
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
   Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
   progress").

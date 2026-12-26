@@ -17,7 +17,7 @@ French.
 ## Lessons so far
 
 Each lesson is its own zip: in Kolibri, its own resource. Each teaches one thing, with a question or two after each page to try it (and, for rhythms and tunes, as many to play as you like), then checks
-it; 80% in the check passes. On the website, a menu lists them, a card for each unit; a unit with paths (Clefs, Playing, Key signatures) has a
+it; 80% in the check passes. On the website, a menu lists them, one unit at a time; a unit with paths (Clefs, Playing, Key signatures) has a
 section for each, numbered from 1 with its own count of lessons done.
 
 **Rhythm**
@@ -94,6 +94,12 @@ Z and X move an octave (on a French keyboard, the same keys: Q to Ù, Z to P, W 
  W E   T Y U   O P
 A S D F G H J K L ; '
 ```
+
+## Languages
+
+English and French. **Do you speak French well?** The French hasn't been checked by a fluent speaker yet. Every word is in a spreadsheet,
+[docs/translations/fr.csv](docs/translations/fr.csv), beside the English. Open it in Excel, Google Sheets, or LibreOffice, write anything
+you'd change under **Suggestion**, and send it back in an [issue](https://github.com/togetherings-org/flame/issues).
 
 ## Download Flame Music
 

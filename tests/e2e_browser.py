@@ -62,13 +62,24 @@ CONTRAST = """() => {
   function rgb(c) { var m = c.match(/[\\d.]+/g).map(Number); return m.length > 3 && m[3] === 0 ? null : m.slice(0, 3); }
   function lum(c) { return c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
     .reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
-  function back(el) { for (; el; el = el.parentElement) { var b = rgb(getComputedStyle(el).backgroundColor); if (b) return b; } return [255, 255, 255]; }
+  // What's behind the words: every colour of a gradient (the worst counts), or the burnt part's darkest and lightest browns
+  function back(el) {
+    for (; el; el = el.parentElement) {
+      // (where you are, "Check · 1 of 6", is in #dark, but up on the parchment when something's played)
+      if (el.id === "where" && el.closest("[data-view=bottom]")) { el = document.getElementById("paper"); }
+      if (el.id === "dark") return [[59, 32, 21], [36, 18, 11]];
+      var s = getComputedStyle(el), g = s.backgroundImage.indexOf("gradient") >= 0 && s.backgroundImage.match(/rgba?\\([^)]*\\)/g);
+      if (g) return g.map(rgb);
+      if (rgb(s.backgroundColor)) return [rgb(s.backgroundColor)];
+    }
+    return [[255, 255, 255]];
+  }
   var bad = [];
   document.querySelectorAll("button, span, p, li, h1, h2, strong").forEach(function (el) {
     var own = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
     if (!own || !el.offsetParent) return;
-    var a = lum(rgb(getComputedStyle(el).color)), b = lum(back(el));
-    var ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    var a = lum(rgb(getComputedStyle(el).color));
+    var ratio = Math.min.apply(null, back(el).map(function (c) { var b = lum(c); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }));
     if (ratio < 4.5) bad.push(el.textContent.trim().slice(0, 30) + " (" + ratio.toFixed(1) + ")");
   });
   return bad;
@@ -102,6 +113,14 @@ def check_themes(page, base, shots):
         frame.wait_for_function(ITEM_READY)
         bad += frame.evaluate(CONTRAST)
         shot(page, shots, "check-%s" % theme)
+        # Questions come in any order: go on until both layouts (answer buttons, and something played) were looked at
+        game, seen = Play(page, frame, "theme"), set()
+        while len(seen) < 2 and frame.evaluate("!document.getElementById('work').hidden"):
+            seen.add(frame.evaluate("document.getElementById('stage').getAttribute('data-view')"))
+            bad += frame.evaluate(CONTRAST)
+            kolibri_play.do_item(game)
+            frame.wait_for_function(ITEM_READY + " || !document.getElementById('done').hidden")
+        assert len(seen) == 2, seen
         frame = testing.open_game(page, server_for_theme("pitch-7"))
         frame.evaluate("document.documentElement.setAttribute('data-theme', %r)" % theme)
         frame.wait_for_selector("#learn:not([hidden])")
@@ -283,7 +302,9 @@ def wrong_key(page, server_for, shots):
     right = json.loads(game.js("document.getElementById('music').getAttribute('data-play')"))[0]
     game.click("#piano .key[data-midi='%d']" % (right + 2 if right < 75 else right - 2))
     game.wait_for("document.getElementById('feedback').textContent !== ''")
-    assert game.text("#feedback") == "Not quite. The right key is marked ✓.", game.text("#feedback")
+    assert game.text("#speech") == "Not quite.", game.text("#speech")
+    assert game.text("#hint") == "The right key is marked ✓.", game.text("#hint")
+    assert game.js("document.getElementById('mascot').getAttribute('data-face')") == "wrong"
     assert game.js("document.querySelectorAll('#piano .key.good').length") >= 1
     shot(page, shots, "staff-wrong-key")
 
@@ -332,12 +353,17 @@ def playing(page, server_for, shots):
     assert len(keys) == 8 and game.js("document.querySelectorAll('#music .abcjs-note.now').length") == 1
     wrong = 62 if keys[0] != 62 else 64
     game.click("#piano .key[data-midi='%d']" % wrong)
-    assert game.text("#hint") == "Not that key. Read the lit note again."
+    assert game.text("#speech") == "Not that key.", game.text("#speech")
+    assert game.js("document.getElementById('stage').getAttribute('data-view')") == "bottom", "what's played goes right across"
+    assert game.js("document.querySelectorAll('#music .marker').length") == 1, "an arrow over the note to play"
+    assert game.js("document.getElementById('mascot').getAttribute('data-face')") == "wrong"
     assert game.js("document.querySelector('#piano .key.lit[data-midi=\"%d\"]') !== null" % keys[0]), "the right key lit"
     shot(page, shots, "play-wrong-key")
-    for midi in keys:
+    game.click("#piano .key[data-midi='%d']" % keys[0])
+    assert game.text("#speech") == "Right!" and game.js("document.getElementById('mascot').getAttribute('data-face')") == "almost", "he sings it"
+    for midi in keys[1:]:
         game.click("#piano .key[data-midi='%d']" % midi)
-    game.wait_for("document.getElementById('feedback').textContent !== ''")
+    assert game.js("document.getElementById('speech').hidden"), "how a whole tune went is on the page, not in the bubble"
     assert game.text("#feedback") == "7 of 8 notes right the first time.", game.text("#feedback")
     assert game.text("#marks").startswith("✗ ✓"), game.text("#marks")
 
@@ -373,20 +399,23 @@ def playing(page, server_for, shots):
 
 
 def steady(page, server_for):
-    """In a lesson with ledger lines, every question's staff has room for the lesson's highest and lowest notes, and
-    the answers go below the piano: the piano stays put from question to question, buttons or not."""
+    """In a lesson with ledger lines, every question's staff has room for the lesson's highest and lowest notes: what's
+    played has its piano in the same place each time, and a question with buttons has them in the same place."""
     for lesson in ("treble-7", "bass-7"):
         game = open_lesson(page, server_for, lesson)
         game.wait_for("!document.getElementById('learn').hidden")
         game.click("#learn-skip")
-        tops, notes = set(), set()
+        tops, notes = {"side": set(), "bottom": set()}, set()
         for _ in range(6):
             game.wait_for(ITEM_READY)
-            tops.add(round(game.js("document.getElementById('piano').getBoundingClientRect().top"
-                                   " - document.getElementById('work').getBoundingClientRect().top")))   # (not scrolling)
+            view = game.js("document.getElementById('stage').getAttribute('data-view')")
+            assert game.js("document.querySelector('#answers button') !== null") == (view == "side"), view
+            what = "piano" if view == "bottom" else "answers"
+            tops[view].add(round(game.js("document.getElementById('%s').getBoundingClientRect().top"
+                                         " - document.getElementById('stage').getBoundingClientRect().top" % what)))   # (not scrolling)
             notes.add(game.js("document.getElementById('music').getAttribute('data-abc')"))
             kolibri_play.do_item(game)
-        assert len(notes) > 2 and len(tops) == 1, (lesson, tops)
+        assert len(notes) > 2 and all(len(t) <= 1 for t in tops.values()), (lesson, tops)
 
 
 def clef_letters(page, server_for, shots):
@@ -521,7 +550,7 @@ def key_lesson(page, server_for, shots):
 
 
 def check_menu(page, shots):
-    """The website's menu: a card for each unit, numbered from 1, and a review alone in its row takes the row."""
+    """The website's menu: a unit at a time, its lessons with their pictures, numbered from 1, and a review on a row of its own."""
     import functools
     import http.server
     import subprocess
@@ -537,34 +566,49 @@ def check_menu(page, shots):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
-        page.wait_for_selector(".eg-menu-card h2")
-        cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards == ["Rhythm", "Pitch", "Clefs", "Playing", "Key signatures", "Time signatures"], cards
-        numbers = page.eval_on_selector_all(".eg-menu-card:nth-child(2) .eg-menu-mark", "ms => ms.map(m => m.textContent)")
-        assert numbers[0] == "1" and numbers[-1] == "★", numbers
-        wide = page.eval_on_selector_all("li[data-review]", "ls => ls.map(l => l.className === 'wide')")
-        assert wide == [True] * 9, "every review takes the whole row: %s" % wide
-        time = page.locator(".eg-menu-card").nth(5)
-        assert time.locator(".eg-menu-mark").evaluate_all("ms => ms.map(m => m.textContent)") == ["1", "2", "3", "★", "4"]
-        assert time.locator(".eg-menu-optional").count() == 1, "5/4: optional"
-        # Clefs, Playing, and Key signatures: a section for each heading, numbered from 1, each with its own
-        # "x of y done", and no total for the card
-        heads = page.eval_on_selector_all(".eg-menu-heading", "hs => hs.map(h => h.textContent)")
-        assert heads == ["Treble clef 0 of 8 done", "Bass clef 0 of 8 done", "Treble clef 0 of 4 done",
-                         "Bass clef 0 of 4 done", "Sharps 0 of 4 done", "Flats 0 of 4 done"], heads
-        keys = page.locator(".eg-menu-card").nth(4)
-        marks = keys.locator(".eg-menu-mark").evaluate_all("ms => ms.map(m => m.textContent)")
-        assert marks == ["1", "2", "3", "4", "★", "5", "6", "7"] * 2, marks
-        assert keys.locator(".eg-menu-optional").count() == 6, "keys 5 to 7: optional"
-        assert keys.locator("li[data-optional] .eg-menu-name").first.inner_text().startswith("B major (5 sharps)")
-        # A Playing lesson's short name on the menu: its section already says which clef
-        names = page.eval_on_selector_all(".eg-menu-card:nth-child(4) .eg-menu-item .eg-menu-name",
-                                          "ts => ts.map(t => t.firstChild.textContent)")     # (without "Next")
-        assert names[:2] == ["Play what you see", "Play in time"], names
+        page.wait_for_selector(".unit[aria-current]")
+        units = page.eval_on_selector_all(".unit-name", "us => us.map(u => u.textContent)")
+        assert units == ["Rhythm", "Pitch", "Clefs", "Playing", "Key signatures", "Time signatures"], units
+        counts = page.eval_on_selector_all(".unit-done", "us => us.map(u => u.textContent)")
+        assert counts == ["0 of 8", "0 of 8", "0 of 16", "0 of 8", "0 of 8", "0 of 3"], counts
+
+        def unit(k):
+            """Opens a unit: its title and its lessons' names (as they're numbered), and every lesson has its picture."""
+            page.locator(".unit").nth(k).click()
+            assert page.locator(".eg-menu-card").count() == 1, "one unit at a time"
+            page.wait_for_function("Array.from(document.querySelectorAll('.tile img')).every(i => i.complete && i.naturalWidth > 0)")
+            return (page.locator(".eg-menu-card h2").inner_text(),
+                    page.eval_on_selector_all(".eg-menu-name", "ns => ns.map(n => Array.from(n.childNodes).filter(c => c.nodeType === 3).map(c => c.data).join(''))"))
+        title, names = unit(1)
+        assert title == "Pitch" and names[0] == "1. Lines and spaces" and names[-1] == "Review: pitch", names
+        assert page.locator(".tile").count() == 8 and page.locator(".eg-menu-item.review").count() == 1
         # The review goes on a row of its own, after the last lesson.
-        staff = page.locator(".eg-menu-card").nth(1)
-        last, review = staff.locator("li:not([data-review])").last.bounding_box(), staff.locator("li[data-review]").bounding_box()
+        last, review = page.locator("li:not([data-review])").last.bounding_box(), page.locator("li[data-review]").bounding_box()
         assert review["y"] > last["y"] + last["height"] - 1 and review["width"] > last["width"] * 1.8, (last, review)
+        # Clefs, Playing, and Key signatures: a section for each heading, numbered from 1, each with its own "x of y done"
+        heads = "hs => hs.map(h => h.querySelector('.eg-menu-heading-name').textContent + ' ' + h.querySelector('.eg-menu-done').textContent)"
+        unit(2)
+        assert page.eval_on_selector_all(".eg-menu-heading", heads) == ["Treble clef 0 of 8 done", "Bass clef 0 of 8 done"]
+        assert page.locator(".eg-menu-heading .counter").count() == 2, "a note or a rest for each lesson"
+        names = unit(3)[1]
+        assert names[:2] == ["1. Play what you see", "2. Play in time"], names    # short: its section says which clef
+        names = unit(4)[1]
+        assert page.eval_on_selector_all(".eg-menu-heading", heads) == ["Sharps 0 of 4 done", "Flats 0 of 4 done"]
+        assert [n.split(".")[0] for n in names if n[0].isdigit()] == list("1234567") * 2, names
+        assert page.locator(".eg-menu-optional").count() == 6, "keys 5 to 7: optional"
+        srcs = page.eval_on_selector_all(".tile img:first-child", "is => is.map(i => i.getAttribute('src').split('/').pop())")
+        assert srcs[0] == "sharps-1.svg" and srcs[7] == "flats-1.svg", srcs
+        names = unit(5)[1]
+        assert names[3].startswith("Review") and names[4].startswith("4. 5/4"), names
+        # The number keys open a lesson of the unit that shows
+        page.keyboard.press("2")
+        page.wait_for_url("**/en/time-2/")
+        page.locator(".eg-menu-link").click()                          # Lessons: back to the same unit
+        page.wait_for_selector(".unit[aria-current]")
+        assert page.locator(".unit[aria-current] .unit-name").inner_text() == "Time signatures"
+        page.set_viewport_size({"width": 390, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the menu is wider than a phone"
+        page.set_viewport_size({"width": 1100, "height": 900})
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
     finally:

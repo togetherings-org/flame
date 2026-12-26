@@ -13,8 +13,17 @@ ones on its cards, and everywhere else uses the square one.
 | `art/planned/<name>.svg` | pictures ready for lessons that aren't made yet |
 | `art/phoenix/<face>.svg` | the phoenix: smiling, surprised, excited, confused, and winking |
 
+The game itself is drawn from the same parts:
+
+| File | What it is |
+|---|---|
+| `look/*.svg` | the burnt edges, for each side, for phones (`-small`), and for the dark theme (`-dark`) |
+| `look/lessons/<lesson>.svg` | the lesson's picture for the top of the burnt side (only its own is in its zip) |
+| `menu/name.svg`, `menu/pictures/<lesson>.svg` | the name and the lessons' pictures on the website's menu |
+| `js/signs.js` | Bravura's clefs, sharps, flats, naturals, and rests, for abcjs to draw the staff with |
+
 `python tools/pictures.py` draws all of them but the phoenix, which it uses. **Never edit them by hand:** change
-`tools/pictures.py` and run it again. It only needs Python. The pictures are never in the game's zips. The lessons' ones and the
+`tools/pictures.py` and run it again. It only needs Python. The logos and the wide pictures are never in the game's zips. The lessons' ones and the
 whole game's are in each release's icons zip, as PNGs to upload to Kolibri Studio.
 
 ## Adding a lesson's picture

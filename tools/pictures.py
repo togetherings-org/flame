@@ -14,6 +14,7 @@ Python's standard library only. The music signs, the F, and the burnt edges are 
 import json
 import math
 import os
+import random
 import re
 import sys
 
@@ -733,6 +734,157 @@ def units():
     }
 
 
+
+# ================================================================ the game's own pages (style.css, menu/)
+#
+# The burnt edges, each lesson's picture in cream for the dark side of the page (look/lessons/, one in each lesson's zip) and
+# for the menu (menu/pictures/), the name, and the music signs the staff is drawn with (js/signs.js).
+
+#: The dark theme's paper is charred black at its edges: nothing burnt is lighter than the page.
+NIGHT = {"#e9b878": "#2f1c11", "#c07a3c": "#1f110a", "#6b3417": "#130904", "#3b2015": "#130a06", "#24120b": "#0a0503"}
+
+
+def rough(points, amount, seed, step=7):
+    """A burnt edge through some points: each stretch is broken in the middle, a little to one side, again and again."""
+    r, out = random.Random(seed), []
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        length = math.hypot(x1 - x0, y1 - y0)
+        a, nx, ny, part = min(amount, length * .12), -(y1 - y0) / length, (x1 - x0) / length, [(x0, y0), (x1, y1)]
+        while length / (len(part) - 1) > step:
+            new = [part[0]]
+            for p, q in zip(part, part[1:]):
+                d = r.uniform(-a, a)
+                new += [((p[0] + q[0]) / 2 + nx * d, (p[1] + q[1]) / 2 + ny * d), q]
+            part, a = new, a * .56
+        out += part[:-1]
+    return out + [points[-1]]
+
+
+def burnt_edge(size, points, outside, seed, k, stretch=False):
+    """A strip of the burnt part alone, with the scorching beside it and nothing where the paper is."""
+    w, h = size
+    edge = "L".join("%.1f %.1f" % p for p in rough(points, 16 * k, seed, 7 if k > 1 else 5))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d"%s><defs>' % (w, h, ' preserveAspectRatio="none"' if stretch else "")]
+    for name, blur in (("b1", 24), ("b2", 13), ("b3", 6.5)):
+        out.append('<filter id="%s" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="%s"/></filter>'
+                   % (name, n(blur * k)))
+    out.append('<path id="burnt" d="M%s%sz"/><linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" '
+               'stop-color="#3b2015"/><stop offset="1" stop-color="#24120b"/></linearGradient></defs>' % (edge, outside))
+    for name, colour, width, seen in (("b1", "#e9b878", 46, ".75"), ("b2", "#c07a3c", 26, ".8"), ("b3", "#6b3417", 12, ".51")):
+        out.append('<use href="#burnt" fill="%s" stroke="%s" stroke-width="%s" opacity="%s" filter="url(#%s)"/>'
+                   % (colour, colour, n(width * k), seen, name))
+    return "".join(out) + '<use href="#burnt" fill="url(#dark)"/></svg>\n'
+
+
+def edges():
+    """look/: burnt at the side (menu, Learn, and questions), at the bottom (playing), and both ends of a phone's page."""
+    out = {
+        "side": burnt_edge((440, 800), [(340, -40), (316, 176), (342, 400), (322, 624), (344, 840)], "L-60 840L-60 -40", 9, 1.15, True),
+        "bottom": burnt_edge((1200, 420), [(-40, 110), (240, 130), (500, 112), (720, 138), (960, 118), (1240, 104)], "L1240 480L-40 480", 7, 1.15, True),
+        "top-small": burnt_edge((360, 220), [(400, 153), (250, 163), (120, 151), (-40, 159)], "L-40 -40L400 -40", 8, .62, True),
+        "bottom-small": burnt_edge((360, 130), [(-40, 66), (110, 74), (240, 60), (400, 69)], "L400 190L-40 190", 9, .62, True),
+    }
+    for name, svg in list(out.items()):
+        for day, night in NIGHT.items():
+            svg = svg.replace(day, night)
+        out[name + "-dark"] = svg
+    return out
+
+
+def things():
+    """{lesson: (its music or other drawing, what's beside it)}: lessons(), before a page is put round each."""
+    keep = page, side
+    globals().update(page=lambda what, review=False, beside=None: (as_thing(what), beside), side=lambda what, review=False: (as_thing(what), None))
+    try:
+        return lessons()
+    finally:
+        globals().update(page=keep[0], side=keep[1])
+
+
+def cream(thing, beside, size, margin, reach=0):
+    """A lesson's drawing in cream, with its staff running `reach` past both sides."""
+    w, h = size
+    wide = thing.width + (210 if beside else 0)
+    s = min((w - 2 * margin[0]) / float(wide), (h - 2 * margin[1]) / float(thing.bottom - thing.top), 9 if thing.fixed else .62)
+    x, y = (w - wide * s) / 2, (h - (thing.bottom - thing.top) * s) / 2 - thing.top * s
+    drawing = (the_f(0, 0, 1) if thing.ours else "") + thing.drawing
+    if not thing.fixed:
+        drawing = drawing.replace(INK, CREAM)
+    else:                                                 # (a piano keeps its colours; only its arcs are cream)
+        drawing = re.sub(r'(d="M[^"]*Q[^"]*" fill="none" stroke=")' + INK, r"\1" + CREAM, drawing)
+    if beside:
+        drawing += group(beside.drawing, thing.width + 60, 40)
+    ruled = "".join('<path d="M%s %sH%s"/>' % (n((-reach - x) / s - 9), k, n((w + reach - x) / s + 9)) for k in thing.lines)
+    if ruled:
+        ruled = '<g stroke="%s" stroke-width="5" opacity=".38">%s</g>' % (CREAM, ruled)
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%d 0 %d %d">%s</svg>\n' % (-reach, w + 2 * reach, h, group(ruled + drawing, x, y, s))
+
+
+def menu_name():
+    """The name for the menu's dark side: bigger than the logo's, its C over a little, and the staff running past both sides."""
+    end = 192 + PARTS["words"]["lame"]["width"] * 60.0 / 840
+    _, drawing = name_on_staff(0, 0, 1)
+    at = drawing.index("".join([line("M%s 0V240" % n(end + 42), 5.4)]))
+    w = sign_width("noteheadBlack") * .68
+    x = end + 138
+    last = path("M%s -60h%s" % (n(x - w / 2 - 16), n(w + 32)), "none", stroke=INK, stroke_width="5.4", opacity=".75") + \
+        sign("noteheadBlack", x - w / 2, -60, .68) + line("M%s -53V79" % n(x - w / 2 + 2.5), 5.6)
+    drawing = drawing[:at] + line("M%s 0V240" % n(end + 42), 5.4) + last + "</g>"
+    ruled = '<g stroke="%s" stroke-width="4" opacity=".38">%s</g>' % (INK, "".join('<path d="M-2000 %dH2600"/>' % k for k in (0, 60, 120, 180, 240)))
+    width = end + 138 + 36 + 74
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s -160 %s 425">%s%s</svg>\n' % (n(-36 - 1400), n(width + 2800), ruled, drawing)).replace(INK, CREAM)
+
+
+#: abcjs's name for each sign, and Bravura's
+SIGNS_ON_THE_STAFF = (
+    ("clefs.G", "gClef"), ("clefs.F", "fClef"), ("noteheads.quarter", "noteheadBlack"), ("noteheads.half", "noteheadHalf"),
+    ("noteheads.whole", "noteheadWhole"), ("rests.whole", "restWhole"), ("rests.half", "restHalf"), ("rests.quarter", "restQuarter"),
+    ("accidentals.sharp", "accidentalSharp"), ("accidentals.flat", "accidentalFlat"), ("accidentals.nat", "accidentalNatural"),
+    ("timesig.common", "timeSigCommon"), ("timesig.cut", "timeSigCutCommon")) + tuple((str(i), "timeSig%d" % i) for i in range(10))
+
+
+def staff_signs():
+    """js/signs.js: the music signs of these pictures (Bravura's), for abcjs to draw the game's staffs with."""
+    out = {}
+    for theirs, ours in SIGNS_ON_THE_STAFF:
+        part = PARTS["signs"][ours]
+        size, moves, at = 31.0 / part["units"], [], (0.0, 0.0)          # a staff space is 7.75 in abcjs, and a quarter of the em here
+        for command, numbers in re.findall(r"([MLHVCZ])([^MLHVCZ]*)", part["path"]):
+            v = [float(x) * size for x in re.findall(r"-?\d*\.?\d+", numbers)]
+            # (a font's y goes up, and a picture's down)
+            v = [-x for x in v] if command == "V" else v if command == "H" else [x if i % 2 == 0 else -x for i, x in enumerate(v)]
+            if command == "Z":
+                moves.append(["z"])
+                continue
+            if command in "HV":
+                v = sum(([x, at[1]] if command == "H" else [at[0], x] for x in v), [])
+            step = 6 if command == "C" else 2
+            for i in range(0, len(v), step):
+                xy = v[i:i + step]
+                rel = [round(c - at[j % 2], 2) + 0 for j, c in enumerate(xy)]
+                if command == "M" and i == 0:
+                    moves.append(["M" if not moves else "m"] + ([round(c, 2) + 0 for c in xy] if not moves else rel))
+                else:
+                    moves.append(["c" if command == "C" else "l"] + rel)
+                at = (at[0] + rel[-2], at[1] + rel[-1]) if moves[-1][0] != "M" else (moves[-1][1], moves[-1][2])
+        x0, y0, x1, y1 = part["box"]
+        out[theirs] = {"d": moves, "w": round(part["width"] * size, 2), "h": round((y1 - y0) * size, 2)}
+    rows = ",\n".join('  "%s": %s' % (k, json.dumps(v, separators=(",", ":"))) for k, v in out.items())
+    return ("/* The music signs on the game's staffs: Bravura's (SIL Open Font License), the same as in its pictures.\n"
+            "   Made by tools/pictures.py: don't edit. */\n"
+            "(function (signs) { Object.keys(signs).forEach(function (k) { window.ABCJS.setGlyph(k, signs[k]); }); })({\n%s\n});\n" % rows)
+
+
+def game_files():
+    files = {"look/%s.svg" % name: svg for name, svg in edges().items()}
+    for name, (thing, beside) in things().items():
+        files["look/lessons/%s.svg" % name] = cream(thing, beside, (320, 150), (34, 8), 1000)
+        files["menu/pictures/%s.svg" % name] = cream(thing, beside, (132, 84), (9, 9))
+    files["menu/name.svg"] = menu_name()
+    files["js/signs.js"] = staff_signs()
+    return files
+
+
 # ================================================================ drawing them all
 
 def everything():
@@ -740,6 +892,7 @@ def everything():
     for folder, pictures in (("art/wide", lessons()), ("art/planned", planned()), ("art/units", units())):
         for name, svg in pictures.items():
             files["%s/%s.svg" % (folder, name)] = svg
+    files.update(game_files())
     return files
 
 
@@ -781,7 +934,7 @@ def main(args):
                 with open(there, encoding="utf-8") as f:
                     if f.read() != svg:
                         wrong.append("%s is out of date: run python tools/pictures.py." % name)
-        for folder in ("art/wide", "art/planned", "art/units"):
+        for folder in ("art/wide", "art/planned", "art/units", "look/lessons", "menu/pictures"):
             for f in sorted(os.listdir(os.path.join(ROOT, folder))):
                 if "%s/%s" % (folder, f) not in files:
                     wrong.append("%s/%s isn't in tools/pictures.py: delete it, or add it there." % (folder, f))

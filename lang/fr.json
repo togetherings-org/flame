@@ -3,6 +3,7 @@
     "name": "Français",
     "dir": "ltr"
   },
+  "_draft": "No fluent speaker has checked this yet.",
   "note.C": "do",
   "note.D": "ré",
   "note.E": "mi",
@@ -69,9 +70,13 @@
   "hint.bar": "Additionne les temps : une noire vaut 1, une blanche 2, une ronde 4, une croche ½, et un point ajoute la moitié. Les silences comptent aussi.",
   "hint.value": "Regarde la tête de la note (pleine ou vide), la hampe, le crochet ou la barre, et le point.",
   "hint.tap": "Compte les temps avec le jeu, et appuie sur le premier temps de chaque note.",
-  "try_again": "Pas tout à fait. {hint}",
+  "not_quite": "Pas tout à fait.",
+  "right_key": "La bonne touche est marquée ✓.",
+  "percent": "{n} %",
+  "to_pass": "Pour réussir",
+  "right_of": "{n} sur {total} justes",
   "right": "Bravo !",
-  "wrong": "Pas tout à fait : c'est {answer}.",
+  "wrong": "Pas tout à fait. La réponse est {answer}.",
   "tap": "Taper",
   "start": "Commencer",
   "try_this_again": "Recommencer celui-ci",
@@ -87,7 +92,6 @@
   },
   "try_done": "C'est tout ce que cette leçon enseigne. Prêt pour le contrôle ?",
   "start_check": "Commencer le contrôle",
-  "score": "Score : {score} %.",
   "passed": "Tu as réussi cette leçon !",
   "not_passed": "Obtiens {pass} % pour réussir cette leçon. Entraîne-toi, puis réessaie !",
   "new_best": "C'est ton meilleur résultat !",
@@ -129,8 +133,13 @@
   "kit.menu_heading": "Leçons",
   "about": [
     "Musique Flame t'apprend à lire la musique, une petite étape à la fois : d'abord le rythme, puis la hauteur des notes (la portée et les notes sur un piano), une clé, le jeu et les armures.",
-    "Flame veut dire, en anglais, « Fundamentals of Learning and Applying Musical Elements » : les bases pour apprendre et mettre en pratique les éléments de la musique.",
-    "Chaque leçon commence par Apprendre, qui montre et fait entendre la nouvelle idée, puis te pose une question ou deux sur chaque page. Les leçons où tu joues des rythmes ou des airs ont aussi S'entraîner, autant de fois que tu veux. Ensuite, le Contrôle compte : obtiens 80 % pour réussir. Tape les rythmes avec le bouton Taper, la barre d'espace ou une touche de lettre, et joue les notes sur le piano ou avec les touches de lettres de l'ordinateur."
+    "Flame veut dire, en anglais, « Fundamentals of Learning and Applying Musical Elements » : les bases pour apprendre et mettre en pratique les éléments de la musique."
+  ],
+  "how_to_play": [
+    "Chaque leçon commence par Apprendre, qui montre et fait entendre la nouvelle idée, puis te pose une question ou deux sur chaque page.",
+    "Les leçons où tu joues des rythmes ou des airs ont aussi S'entraîner, autant de fois que tu veux.",
+    "Ensuite, le Contrôle compte : obtiens 80 % pour réussir.",
+    "Tape les rythmes avec le bouton Taper, la barre d'espace ou une touche de lettre, et joue les notes sur le piano ou avec les touches de lettres de l'ordinateur."
   ],
   "credits": [
     "La musique est dessinée avec abcjs, de Paul Rosen et Gregory Dyke (licence MIT)."
@@ -207,8 +216,7 @@
   "a.whole": "Un ton",
   "a.two": "Deux",
   "a.three": "Trois",
-  "wrong_answer": "Pas tout à fait. La réponse : {answer}.",
-  "wrong_key": "Pas tout à fait. La bonne touche est marquée ✓.",
+  "wrong_answer": "Pas tout à fait. La réponse est {answer}.",
   "hint.linespace": "Sur une ligne, la ligne passe par le milieu de la note. Dans un interligne, la note est entre deux lignes.",
   "hint.whichline": "Compte depuis le bas : la ligne du bas est la ligne 1, et l'interligne du bas l'interligne 1.",
   "hint.higher": "La note la plus haute sur la portée est la plus aiguë.",
@@ -227,6 +235,7 @@
   "keys.t_white": "Jouer les touches blanches",
   "keys.k_black": "Z E T Y U O P",
   "keys.t_black": "Jouer les touches noires",
+  "menu.units": "Unités",
   "menu.rhythm_heading": "Le rythme",
   "menu.pitch_heading": "Hauteur des notes",
   "menu.treble_heading": "La clé de sol",
@@ -347,7 +356,7 @@
   "hint.tune_read": "Garde ta main de do à sol, un doigt par note : un pas, c'est le doigt suivant ; un saut en saute un.",
   "hint.tune_time": "Compte les clics, joue chaque note sur son clic, et regarde déjà la note suivante.",
   "hint.tune_hold": "Garde chaque note longue enfoncée pendant tous ses temps, puis continue.",
-  "tune.wrong_key": "Pas cette touche. Relis la note allumée.",
+  "tune.wrong_key": "Pas cette touche.",
   "tune.first": "{hits} notes sur {total} justes du premier coup.",
   "tune.result": "{hits} notes sur {total} justes et en mesure.",
   "tune.wrong": {
