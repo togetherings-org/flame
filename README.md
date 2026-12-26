@@ -95,6 +95,12 @@ Z and X move an octave (on a French keyboard, the same keys: Q to Ù, Z to P, W 
 A S D F G H J K L ; '
 ```
 
+## Languages
+
+English and French. **Do you speak French well?** The French hasn't been checked by a fluent speaker yet. Every word is in a spreadsheet,
+[docs/translations/fr.csv](docs/translations/fr.csv), beside the English. Open it in Excel, Google Sheets, or LibreOffice, write anything
+you'd change under **Suggestion**, and send it back in an [issue](https://github.com/togetherings-org/flame/issues).
+
 ## Download Flame Music
 
 - **To try a change:** the **Actions** tab, the latest **Build** run, then **game-zips** at the bottom.

@@ -45,6 +45,9 @@
 - Every word players see is in `lang/*.json`, in every language (English and French; no other language without the
   owner's permission). Sentence case for everything (titles, buttons, labels too), plain words, active voice, and the
   Oxford comma in English lists. Note names: letters in English, do ré mi in French.
+- **Run `edugame review .` whenever words change**, and save `docs/translations/fr.csv`: GitHub's checks fail when it's out of date. French is
+  a draft (`"_draft"` in `lang/fr.json`) until a fluent speaker has checked it. Players never see that. Give short words a note in
+  `lang/en.json`'s `_notes` (the kit's docs/LANGUAGES.md, "The standard for every game").
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
   Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
   progress").

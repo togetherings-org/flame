@@ -1,0 +1,741 @@
+﻿File,Key,English,Translation,Suggestion,Note for translators
+lang/fr.json,_draft,"DRAFT: no fluent speaker has checked this language yet. Please read every row, and write a better wording under Suggestion where one is needed.",No fluent speaker has checked this yet.,,About the whole spreadsheet: nothing to translate in this row.
+lang/fr.json,note.C,C,do,,"Note names: letters in English, do ré mi in French."
+lang/fr.json,note.D,D,ré,,
+lang/fr.json,note.E,E,mi,,
+lang/fr.json,note.F,F,fa,,
+lang/fr.json,note.G,G,sol,,
+lang/fr.json,note.A,A,la,,
+lang/fr.json,note.B,B,si,,
+lang/fr.json,piano.white,A S D F G H J K L ; ',Q S D F G H J K L M Ù,,"The letters printed on the keys that play the piano's white keys, left to right: the middle row of letters on this language's usual keyboard, from the key where QWERTY has A to the key where QWERTY has '. Exactly 11, separated by spaces."
+lang/fr.json,piano.black,W E T Y U O P,Z E T Y U O P,,"The letters on the keys that play the black keys, left to right: on QWERTY W E T Y U O P. Exactly 7, separated by spaces."
+lang/fr.json,piano.lower,◀ Lower,◀ Plus grave,,
+lang/fr.json,piano.higher,Higher ▶,Plus aigu ▶,,
+lang/fr.json,piano.key,{note} (key {key}),{note} (touche {key}),,
+lang/fr.json,piano.key_letter,Key {key},Touche {key},,
+lang/fr.json,piano.label,Piano,Piano,,
+lang/fr.json,piano.hint,"On a computer, its letter keys play this piano too: press one to see which.","Sur un ordinateur, les lettres du clavier jouent aussi ce piano : appuie sur l'une d'elles pour les voir.",,Under the piano while its keys don't show the computer's letters (not on phones and tablets).
+lang/fr.json,title,Flame Music,Musique Flame,,
+lang/fr.json,description,"Learn to read music, from rhythms to notes on the staff and key signatures, and play what you read.","Apprends à lire la musique, des rythmes jusqu'aux notes sur la portée et aux armures, et joue ce que tu lis.",,
+lang/fr.json,subtitle,Reading music,Lire la musique,,
+lang/fr.json,score_label,Score,Score,,
+lang/fr.json,time_label,Time,Temps,,
+lang/fr.json,plays_label,Times played,Parties jouées,,
+lang/fr.json,lesson_label,Lesson,Leçon,,
+lang/fr.json,all_lessons_board,All lessons,Toutes les leçons,,
+lang/fr.json,lessons_passed,Lessons passed,Leçons réussies,,
+lang/fr.json,lesson.rhythm-1,Keep the beat,Garde la pulsation,,
+lang/fr.json,lesson.rhythm-1.about,Feel the beat and tap along with a metronome.,Sens la pulsation et tape avec un métronome.,,
+lang/fr.json,lesson.rhythm-2,Quarter notes and bars,Les noires et les mesures,,
+lang/fr.json,lesson.rhythm-2.about,"Quarter notes, bars, the 4/4 time signature, and counting.","La noire, les mesures, la mesure à 4/4 et le comptage.",,
+lang/fr.json,lesson.rhythm-3,Half notes,Les blanches,,
+lang/fr.json,lesson.rhythm-3.about,Half notes last two beats: press and hold.,Une blanche dure deux temps : appuie et tiens.,,
+lang/fr.json,lesson.rhythm-4,Whole notes,Les rondes,,
+lang/fr.json,lesson.rhythm-4.about,Whole notes last four beats.,Une ronde dure quatre temps.,,
+lang/fr.json,lesson.rhythm-5,Rests,Les silences,,
+lang/fr.json,lesson.rhythm-5.about,"Quarter, half, and whole rests: counted silence.","Le soupir, la demi-pause et la pause : des silences qui comptent.",,
+lang/fr.json,lesson.rhythm-6,Eighth notes,Les croches,,
+lang/fr.json,lesson.rhythm-6.about,"Two eighth notes to a beat, counted 1 + 2 +.","Deux croches par temps, comptées 1 + 2 +.",,
+lang/fr.json,lesson.rhythm-7,3/4 and dotted half notes,La mesure à 3/4 et la blanche pointée,,
+lang/fr.json,lesson.rhythm-7.about,"Three beats to a bar, and dotted half notes.","Trois temps par mesure, et la blanche pointée.",,
+lang/fr.json,lesson.rhythm-8,Dotted quarter notes and ties,La noire pointée et les liaisons,,
+lang/fr.json,lesson.rhythm-8.about,"Dotted quarter notes, and ties that join two notes.","La noire pointée, et les liaisons qui relient deux notes.",,
+lang/fr.json,lesson.rhythm-r,Review: rhythm,Révision : le rythme,,
+lang/fr.json,lesson.rhythm-r.about,"Everything in the rhythm lessons, checked together.","Tout ce que les leçons de rythme ont appris, contrôlé ensemble.",,
+lang/fr.json,phase.learn,Learn,Apprendre,,"The first part of a lesson, where the pages teach. Beside ""Page 1 of 4""."
+lang/fr.json,phase.try,Practise,S'entraîner,,The second part of a lesson: practice that doesn't count.
+lang/fr.json,phase.check,Check,Contrôle,,"The last part of a lesson, which counts: a short quiz. Not a school exam."
+lang/fr.json,phase.try_about,"Practice doesn't count: listen, try again, or try another as often as you like, and start the check when you're ready.","L'entraînement ne compte pas : écoute, recommence ou essaie-en un autre autant que tu veux, et commence le contrôle quand tu es prêt.",,
+lang/fr.json,phase.check_about,This counts: score 80% to pass the lesson.,Ceci compte : obtiens 80 % pour réussir la leçon.,,
+lang/fr.json,learn_page,Page {n} of {total},Page {n} sur {total},,
+lang/fr.json,back,Back,Retour,,
+lang/fr.json,next_page,Next,Suivant,,
+lang/fr.json,start_try,Practise,S'entraîner,,
+lang/fr.json,skip_to_check,Skip to the check,Passer directement au contrôle,,
+lang/fr.json,listen,Listen,Écouter,,A button that plays the music.
+lang/fr.json,back_to_learn,Back to the lesson,Revenir à la leçon,,
+lang/fr.json,progress,{n} of {total},{n} sur {total},,
+lang/fr.json,q.bar,How many beats does this bar add up to?,Combien de temps dure cette mesure au total ?,,
+lang/fr.json,q.value_note,How many beats does the note marked ▼ last?,Combien de temps dure la note marquée ▼ ?,,
+lang/fr.json,q.value_rest,How many beats does the rest marked ▼ last?,Combien de temps dure le silence marqué ▼ ?,,
+lang/fr.json,q.beat,"Tap once on each beat. Press Start, tap along with the 4 clicks, then keep going.","Tape une fois sur chaque temps. Appuie sur Commencer, tape avec les 4 clics, puis continue.",,
+lang/fr.json,q.tap,"Tap this rhythm. Press Start, tap along with the clicks that count you in, then tap each note.","Tape ce rythme. Appuie sur Commencer, tape avec les clics du décompte, puis tape chaque note.",,
+lang/fr.json,music.rhythm,A rhythm on a one-line staff,Un rythme sur une portée d'une ligne,,
+lang/fr.json,music.rhythm_marked,"A rhythm on a one-line staff, with one note or rest marked ▼","Un rythme sur une portée d'une ligne, avec une note ou un silence marqué ▼",,
+lang/fr.json,music.bar,One bar of rhythm,Une mesure de rythme,,
+lang/fr.json,hint.bar,"Add up the beats: a quarter note is 1, a half note 2, a whole note 4, an eighth note ½, and a dot adds half again. Rests count too.","Additionne les temps : une noire vaut 1, une blanche 2, une ronde 4, une croche ½, et un point ajoute la moitié. Les silences comptent aussi.",,
+lang/fr.json,hint.value,"Look at the note head (filled or hollow), the stem, any flag or beam, and any dot.","Regarde la tête de la note (pleine ou vide), la hampe, le crochet ou la barre, et le point.",,
+lang/fr.json,hint.tap,"Count the beats with the game, and press on the first beat of each note.","Compte les temps avec le jeu, et appuie sur le premier temps de chaque note.",,
+lang/fr.json,not_quite,Not quite.,Pas tout à fait.,,"In the phoenix's speech bubble, just after an answer: as short as it can be, and kind. The page then says which key was right."
+lang/fr.json,right_key,The right key is marked ✓.,La bonne touche est marquée ✓.,,
+lang/fr.json,percent,{n}%,{n} %,,
+lang/fr.json,to_pass,To pass,Pour réussir,,"On the results page, above a score like 80%: the score needed to pass."
+lang/fr.json,right_of,{n} of {total} right,{n} sur {total} justes,,On the results page: how many answers were right.
+lang/fr.json,right,Right!,Bravo !,,"In the phoenix's speech bubble, just after an answer: as short as it can be, and kind."
+lang/fr.json,wrong,Not quite. The answer is {answer}.,Pas tout à fait. La réponse est {answer}.,,
+lang/fr.json,tap,Tap,Taper,,"On a big round button, pressed in time with the music."
+lang/fr.json,start,Start,Commencer,,
+lang/fr.json,try_this_again,Try this again,Recommencer celui-ci,,
+lang/fr.json,next,Next,Suivant,,
+lang/fr.json,tap.result,{hits} of {total} notes right.,{hits} notes justes sur {total}.,,
+lang/fr.json,tap.short [one],1 note let go too soon.,1 note lâchée trop tôt.,,
+lang/fr.json,tap.short [other],{n} notes let go too soon.,{n} notes lâchées trop tôt.,,
+lang/fr.json,tap.extra [one],1 extra tap.,1 frappe en trop.,,
+lang/fr.json,tap.extra [other],{n} extra taps.,{n} frappes en trop.,,
+lang/fr.json,try_done,That's everything this lesson teaches. Ready for the check?,C'est tout ce que cette leçon enseigne. Prêt pour le contrôle ?,,
+lang/fr.json,start_check,Start the check,Commencer le contrôle,,"A button. ""Check"" is the short quiz at the end of a lesson."
+lang/fr.json,passed,You passed this lesson!,Tu as réussi cette leçon !,,
+lang/fr.json,not_passed,"Score {pass}% to pass this lesson. Practise, then try again!","Obtiens {pass} % pour réussir cette leçon. Entraîne-toi, puis réessaie !",,
+lang/fr.json,new_best,That's your best yet!,C'est ton meilleur résultat !,,
+lang/fr.json,next_named,Next lesson: {name},Leçon suivante : {name},,
+lang/fr.json,next_lesson,Next lesson,Leçon suivante,,
+lang/fr.json,check_again,Do the check again,Refaire le contrôle,,
+lang/fr.json,learn_again,Learn it again,Revoir la leçon,,
+lang/fr.json,count_and,+,+,,"Shown between beats when counting eighth notes (1 + 2 +), and said ""and"". Keep the + sign."
+lang/fr.json,keys.tap_title,Tapping,Taper,,
+lang/fr.json,keys.k_tap,Space or a letter key,Espace ou une lettre,,
+lang/fr.json,keys.t_tap,Tap a note,Taper une note,,
+lang/fr.json,keys.k_hold,Hold it down,Garder appuyé,,
+lang/fr.json,keys.t_hold,Hold a long note,Tenir une note longue,,
+lang/fr.json,keys.answers_title,Answers,Réponses,,
+lang/fr.json,keys.t_answers,Choose an answer,Choisir une réponse,,
+lang/fr.json,keys.t_names,Choose the note with that name,Choisir la note qui porte ce nom,,"In the list of keys: in a language whose note names are letters (C D E F G A B), pressing that letter chooses that note's name as the answer."
+lang/fr.json,kit.menu,Lessons,Leçons,,
+lang/fr.json,learn.tapping,"To play a rhythm here, **tap**: with the round Tap button, the Space bar, or any letter key.
+
+Each rhythm starts with a bar of clicks that **count you in**. Tap along with those clicks too: they let the game allow for any delay in your screen or speakers. Then tap once for each note.","Pour jouer un rythme ici, **tape** : avec le bouton rond Taper, la barre d'espace ou n'importe quelle lettre.
+
+Chaque rythme commence par une mesure de clics, le **décompte**. Tape aussi avec ces clics : ils permettent au jeu de tenir compte du retard de ton écran ou de tes haut-parleurs. Ensuite, tape une fois pour chaque note.",,
+lang/fr.json,learn.rhythm-1.1,"Music has a **beat**: a steady pulse that keeps going, like footsteps or a heartbeat. Musicians often practise with a **metronome**, which clicks on every beat.
+
+Press **Listen**: the metronome counts you in with 4 clicks, then clicks 8 beats while each note lights up.","La musique a une **pulsation** : un battement régulier qui continue, comme des pas ou un cœur qui bat. Les musiciens s'entraînent souvent avec un **métronome**, qui fait un clic sur chaque temps.
+
+Appuie sur **Écouter** : le métronome fait un décompte de 4 clics, puis 8 temps pendant que chaque note s'allume.",,"Learn pages: paragraphs are separated by a blank line (\n\n), and **bold** marks the words a page teaches."
+lang/fr.json,learn.rhythm-1.2,"In this lesson, each note is **one beat**: tap once for each.
+
+How fast the beat goes is the **tempo**, counted in beats a minute. Slow music might have 70 beats a minute, and fast music 120 or more. The rhythms here change tempo, so listen to the clicks.","Dans cette leçon, chaque note dure **un temps** : tape une fois pour chacune.
+
+La vitesse de la pulsation est le **tempo**, compté en temps par minute. Une musique lente peut avoir 70 temps par minute, une musique rapide 120 ou plus. Les rythmes ici changent de tempo : écoute bien les clics.",,
+lang/fr.json,learn.rhythm-2.1,"This is a **quarter note**: a filled-in note head with a stem. A quarter note lasts **one beat**.
+
+Rhythm is all that matters here, so the notes sit on a single line. On a full staff they would be higher or lower too.","Voici une **noire** : une tête de note pleine avec une hampe. Une noire dure **un temps**.
+
+Ici, seul le rythme compte, donc les notes sont sur une seule ligne. Sur une portée complète, elles seraient aussi plus hautes ou plus basses.",,
+lang/fr.json,learn.rhythm-2.2,"Music is split into **bars** (also called measures) by **bar lines**. The **time signature** at the start, here 4/4, says how the beats are grouped: the top number is how many beats are in each bar, and the bottom 4 means a quarter note gets one beat.
+
+The thick double bar line at the end means the music is finished.","La musique est découpée en **mesures** par des **barres de mesure**. L'**indication de mesure** au début, ici 4/4, dit comment les temps sont groupés : le chiffre du haut est le nombre de temps dans chaque mesure, et le 4 du bas veut dire qu'une noire vaut un temps.
+
+La double barre épaisse à la fin veut dire que la musique est finie.",,
+lang/fr.json,learn.rhythm-2.3,"Musicians **count** the beats of each bar, out loud or in their head: 1, 2, 3, 4, then 1, 2, 3, 4 again in the next bar. Beat 1 is the strongest, and the metronome's first click in each bar is higher.
+
+As you play, the game counts with you.","Les musiciens **comptent** les temps de chaque mesure, à voix haute ou dans leur tête : 1, 2, 3, 4, puis de nouveau 1, 2, 3, 4 dans la mesure suivante. Le temps 1 est le plus fort, et le premier clic du métronome dans chaque mesure est plus aigu.
+
+Pendant que tu joues, le jeu compte avec toi.",,
+lang/fr.json,learn.rhythm-3.1,"A **half note** has a hollow note head and a stem. It lasts **two beats**, as long as two quarter notes.
+
+Count 1, 2 for the first half note here, and 3, 4 for the second.","Une **blanche** a une tête de note vide et une hampe. Elle dure **deux temps**, autant que deux noires.
+
+Compte 1, 2 pour la première blanche ici, et 3, 4 pour la deuxième.",,
+lang/fr.json,learn.rhythm-3.2,"Quarter notes and half notes mix, as long as each bar of 4/4 adds up to four beats: 1 + 1 + 2 = 4.","Les noires et les blanches se mélangent, du moment que chaque mesure à 4/4 fait quatre temps : 1 + 1 + 2 = 4.",,
+lang/fr.json,learn.holding,"Long notes are **held**. Press on the note's first beat, and keep pressing **at least into its last beat**: past the first beat of a half note, or the third beat of a whole note. Letting go a little before the next note is fine; letting go much sooner means the note doesn't count.
+
+Quarter notes are short: just tap them.","Les notes longues se **tiennent**. Appuie sur le premier temps de la note, et garde appuyé **au moins jusque dans son dernier temps** : après le premier temps d'une blanche, ou le troisième d'une ronde. Tu peux lâcher un peu avant la note suivante ; si tu lâches bien plus tôt, la note ne compte pas.
+
+Les noires sont courtes : tape-les simplement.",,
+lang/fr.json,learn.rhythm-4.1,"A **whole note** is a hollow note head with no stem. It lasts **four beats**: a whole bar of 4/4.
+
+A whole note lasts as long as two half notes, or four quarter notes.","Une **ronde** est une tête de note vide sans hampe. Elle dure **quatre temps** : toute une mesure à 4/4.
+
+Une ronde dure autant que deux blanches, ou quatre noires.",,
+lang/fr.json,learn.rhythm-4.2,"Hold a whole note through the whole bar, while you count 1, 2, 3, 4.","Tiens une ronde pendant toute la mesure, en comptant 1, 2, 3, 4.",,
+lang/fr.json,learn.rhythm-5.1,"A **rest** is silence that still counts: keep the beat going in your head, and don't tap.
+
+A **quarter rest** (the squiggle) lasts one beat. A **half rest**, a small block sitting on a line, lasts two beats.","Un **silence** compte aussi : garde la pulsation dans ta tête, et ne tape pas.
+
+Un **soupir** (le zigzag) dure un temps. Une **demi-pause**, un petit rectangle posé sur une ligne, dure deux temps.",,
+lang/fr.json,learn.rhythm-5.2,"A **whole rest**, a block hanging below a line, is a whole bar of silence.
+
+A tap during a rest counts as an extra tap.","Une **pause**, un rectangle suspendu sous une ligne, est une mesure entière de silence.
+
+Une frappe pendant un silence compte comme une frappe en trop.",,
+lang/fr.json,learn.rhythm-6.1,"An **eighth note** has a flag, or a beam joining it to the note next to it. It lasts **half a beat**: two eighth notes fit in one beat.
+
+Count them with **and**, written **+**: 1 + 2 + 3 + 4 +, said ""one and two and"". The numbers fall on the beats, and each + halfway between.","Une **croche** a un crochet, ou une barre qui la relie à la note voisine. Elle dure **un demi-temps** : deux croches tiennent dans un temps.
+
+Compte-les avec **et**, écrit **+** : 1 + 2 + 3 + 4 +, dit « un et deux et ». Les chiffres tombent sur les temps, et chaque + à mi-chemin.",,
+lang/fr.json,learn.rhythm-6.2,Eighth notes usually come in pairs joined by a beam. They mix with quarter notes and half notes: count the + where there are eighth notes.,"Les croches vont souvent par deux, reliées par une barre. Elles se mélangent avec les noires et les blanches : compte les + là où il y a des croches.",,
+lang/fr.json,learn.rhythm-7.1,"In **3/4** time, each bar has **three beats**: count 1, 2, 3. It's the time of waltzes, and of many hymns and folk songs.
+
+Beat 1 is still the strongest.","En mesure à **3/4**, chaque mesure a **trois temps** : compte 1, 2, 3. C'est la mesure des valses, et de beaucoup de cantiques et de chants traditionnels.
+
+Le temps 1 est toujours le plus fort.",,
+lang/fr.json,learn.rhythm-7.2,A **dot** after a note makes it half as long again. A **dotted half note** lasts 2 + 1 = **three beats**: a whole bar of 3/4.,Un **point** après une note l'allonge de la moitié de sa durée. Une **blanche pointée** dure 2 + 1 = **trois temps** : toute une mesure à 3/4.,,
+lang/fr.json,learn.rhythm-8.1,"A **dotted quarter note** lasts **one and a half beats** (1½). An eighth note often follows it, and the two make two beats.
+
+Count 1 + 2 +: the dotted quarter note starts on 1, and the eighth note comes on the + of 2.","Une **noire pointée** dure **un temps et demi** (1½). Elle est souvent suivie d'une croche, et les deux font deux temps.
+
+Compte 1 + 2 + : la noire pointée commence sur 1, et la croche tombe sur le + de 2.",,
+lang/fr.json,learn.rhythm-8.2,"A **tie** is a curved line joining two notes. Play them as one long note, held for both lengths together. A tie can cross a bar line.
+
+Here, a half note is tied over the bar line to another half note: hold it for four beats, and don't tap again where the tie ends.","Une **liaison** est une ligne courbe qui relie deux notes. Joue-les comme une seule note longue, tenue pendant leurs deux durées. Une liaison peut passer une barre de mesure.
+
+Ici, une blanche est liée par-dessus la barre de mesure à une autre blanche : tiens-la quatre temps, et ne tape pas de nouveau à la fin de la liaison.",,
+lang/fr.json,best_passed,Your best: {score}%. ✓ Passed,Ton meilleur : {score} %. ✓ Réussie,,
+lang/fr.json,best_short,Your best: {score}%,Ton meilleur : {score} %,,
+lang/fr.json,kit.menu_heading,Lessons,Leçons,,
+lang/fr.json,about [0],"Flame Music teaches you to read music, one small step at a time: first rhythm, then pitch (the staff and the notes on a piano), a clef, playing, and key signatures.","Musique Flame t'apprend à lire la musique, une petite étape à la fois : d'abord le rythme, puis la hauteur des notes (la portée et les notes sur un piano), une clé, le jeu et les armures.",,"The About panel (ⓘ in the header): what Flame Music is, in a few short paragraphs. ""Flame"" is a name and stays as it is in every language; the English words its letters stand for stay in English too."
+lang/fr.json,about [1],Flame stands for Fundamentals of Learning and Applying Musical Elements.,"Flame veut dire, en anglais, « Fundamentals of Learning and Applying Musical Elements » : les bases pour apprendre et mettre en pratique les éléments de la musique.",,"The About panel (ⓘ in the header): what Flame Music is, in a few short paragraphs. ""Flame"" is a name and stays as it is in every language; the English words its letters stand for stay in English too."
+lang/fr.json,how_to_play [0],"Each lesson starts with Learn, which shows and plays the new idea and asks you a question or two about each page.","Chaque leçon commence par Apprendre, qui montre et fait entendre la nouvelle idée, puis te pose une question ou deux sur chaque page.",,
+lang/fr.json,how_to_play [1],"Lessons where you play rhythms or tunes have Practise too, as often as you like.","Les leçons où tu joues des rythmes ou des airs ont aussi S'entraîner, autant de fois que tu veux.",,
+lang/fr.json,how_to_play [2],Then Check counts: get 80% to pass.,"Ensuite, le Contrôle compte : obtiens 80 % pour réussir.",,
+lang/fr.json,how_to_play [3],"Tap rhythms with the Tap button, the Space bar, or a letter key, and play notes on the piano or with the computer's letter keys.","Tape les rythmes avec le bouton Taper, la barre d'espace ou une touche de lettre, et joue les notes sur le piano ou avec les touches de lettres de l'ordinateur.",,
+lang/fr.json,credits [0],"Music is drawn with abcjs, by Paul Rosen and Gregory Dyke (MIT licence).","La musique est dessinée avec abcjs, de Paul Rosen et Gregory Dyke (licence MIT).",,The About panel: other people's work Flame Music uses. Keep names as they are.
+lang/fr.json,show_me,Show me,Montre-moi,,A button that plays the notes and lights their piano keys.
+lang/fr.json,lesson.pitch-1,Lines and spaces,Les lignes et les interlignes,,
+lang/fr.json,lesson.pitch-1.about,"The staff: five lines and four spaces, counted from the bottom.","La portée : cinq lignes et quatre interlignes, comptés depuis le bas.",,
+lang/fr.json,lesson.pitch-2,Up and down,Monter et descendre,,
+lang/fr.json,lesson.pitch-2.about,"Higher on the staff sounds higher, and is further right on the piano.","Plus haut sur la portée, c'est plus aigu, et plus à droite sur le piano.",,
+lang/fr.json,lesson.pitch-3,Steps and skips,Les pas et les sauts,,
+lang/fr.json,lesson.pitch-3.about,A line to the next space is a step; a line to the next line is a skip.,"D'une ligne à l'interligne suivant, c'est un pas ; d'une ligne à la suivante, un saut.",,
+lang/fr.json,lesson.pitch-4,Black keys in twos and threes,Les touches noires par deux et par trois,,
+lang/fr.json,lesson.pitch-4.about,The pattern of black keys that tells you where you are on the piano.,"Le motif des touches noires, qui te dit où tu es sur le piano.",,
+lang/fr.json,lesson.pitch-5,"C, D, and E","Do, ré et mi",,
+lang/fr.json,lesson.pitch-5.about,"The first note names, around the two black keys, and middle C.","Les premiers noms de notes, autour des deux touches noires, et le do central.",,
+lang/fr.json,lesson.pitch-6,"F, G, A, and B","Fa, sol, la et si",,
+lang/fr.json,lesson.pitch-6.about,"The rest of the white keys, around the three black keys.","Les autres touches blanches, autour des trois touches noires.",,
+lang/fr.json,lesson.pitch-7,Half steps and whole steps,Les demi-tons et les tons,,
+lang/fr.json,lesson.pitch-7.about,"How far apart notes are, and why E to F is only a half step.","La distance entre les notes, et pourquoi de mi à fa il n'y a qu'un demi-ton.",,
+lang/fr.json,lesson.pitch-r,Review: pitch,Révision : hauteur des notes,,
+lang/fr.json,lesson.pitch-r.about,"Everything about the staff and the keyboard, checked together.","Tout sur la portée et le clavier, contrôlé ensemble.",,
+lang/fr.json,learn.pitch-1.1,"Music is written on a **staff**: five lines, with spaces between them. The lines are counted from the **bottom**: the bottom line is line 1, and the top line is line 5.","La musique s'écrit sur une **portée** : cinq lignes, avec des espaces entre elles. Les lignes se comptent depuis le **bas** : la ligne du bas est la ligne 1, et celle du haut la ligne 5.",,
+lang/fr.json,learn.pitch-1.2,"Between the five lines are **four spaces**, also counted from the bottom: space 1 is between lines 1 and 2, and space 4 is between lines 4 and 5.","Entre les cinq lignes, il y a **quatre interlignes**, comptés aussi depuis le bas : l'interligne 1 est entre les lignes 1 et 2, et l'interligne 4 entre les lignes 4 et 5.",,
+lang/fr.json,learn.pitch-1.3,"Every note sits either **on a line**, with the line through its middle, or **in a space**, between two lines.
+
+Notes can also go just above or below the staff, and further still, on short extra lines you'll meet later.","Chaque note est soit **sur une ligne**, la ligne passant par son milieu, soit **dans un interligne**, entre deux lignes.
+
+Les notes peuvent aussi aller juste au-dessus ou au-dessous de la portée, et même plus loin, sur de petites lignes en plus que tu verras plus tard.",,
+lang/fr.json,learn.on_line,On a line,Sur une ligne,,
+lang/fr.json,learn.in_space,In a space,Dans un interligne,,
+lang/fr.json,learn.mirror,"Try it: play keys on the piano below (tap them, or use the letter keys on your keyboard). Each white key you play shows on the staff, one step higher for each key to the right.","Essaie : joue des touches sur le piano ci-dessous (touche-les, ou utilise les lettres de ton clavier). Chaque touche blanche jouée s'affiche sur la portée, un cran plus haut pour chaque touche vers la droite.",,
+lang/fr.json,learn.pitch-2.1,"The higher a note sits on the staff, the **higher** it sounds. Press **Show me** to hear these notes climb, from the bottom line to the top line, and see their keys on the piano.","Plus une note est haute sur la portée, plus elle est **aiguë**. Appuie sur **Montre-moi** pour entendre ces notes monter, de la ligne du bas à celle du haut, et voir leurs touches sur le piano.",,
+lang/fr.json,learn.pitch-2.2,"Going down the staff, the notes sound **lower**. On the piano, lower notes are to the **left**, and higher notes to the **right**.","En descendant sur la portée, les notes sont plus **graves**. Sur le piano, les notes graves sont à **gauche**, et les aiguës à **droite**.",,
+lang/fr.json,learn.pitch-2.3,"Try it: play keys from left to right, and watch the notes climb the staff. Then play from right to left.","Essaie : joue des touches de gauche à droite, et regarde les notes monter sur la portée. Puis joue de droite à gauche.",,
+lang/fr.json,learn.pitch-3.1,"From a line to the space just above or below it is a **step**: the very next note, up or down. Show me plays a step at a time, up from the bottom line.","D'une ligne à l'interligne juste au-dessus ou au-dessous, c'est un **pas** : la note juste à côté, vers le haut ou le bas. Montre-moi joue un pas à la fois, en montant depuis la ligne du bas.",,
+lang/fr.json,learn.pitch-3.2,"From a line to the next line, or a space to the next space, is a **skip**: it skips over one note. Show me plays skips, line to line.","D'une ligne à la ligne suivante, ou d'un interligne au suivant, c'est un **saut** : on saute une note. Montre-moi joue des sauts, de ligne en ligne.",,
+lang/fr.json,learn.pitch-3.3,"On the piano, a step is the **next white key**, and a skip jumps over one white key. Show me plays a step up, a step back down, then a skip up.","Sur le piano, un pas, c'est la **touche blanche suivante**, et un saut passe par-dessus une touche blanche. Montre-moi joue un pas vers le haut, un pas pour redescendre, puis un saut vers le haut.",,
+lang/fr.json,learn.pitch-4.1,"The piano's black keys come in **groups of two and three**, and the pattern repeats all along the keyboard. Show me lights a group of two, a group of three, then the next group of two.","Les touches noires du piano vont par **groupes de deux et de trois**, et ce motif se répète tout le long du clavier. Montre-moi allume un groupe de deux, un groupe de trois, puis le groupe de deux suivant.",,
+lang/fr.json,learn.pitch-4.2,"This pattern is how pianists find their place: every white key has a name, and you'll find each one by where it sits next to these groups.
+
+Try it: find the groups of two and three on the piano below.","Ce motif permet aux pianistes de se repérer : chaque touche blanche a un nom, et tu trouveras chacune par sa place à côté de ces groupes.
+
+Essaie : trouve les groupes de deux et de trois sur le piano ci-dessous.",,
+lang/fr.json,learn.pitch-5.1,"The white keys are named with letters: **C D E F G A B**, then C again.
+
+**C** is the white key just to the left of each group of **two** black keys. Show me lights the two Cs on this piano.","Les touches blanches s'appellent **do ré mi fa sol la si**, puis do de nouveau.
+
+Le **do** est la touche blanche juste à gauche de chaque groupe de **deux** touches noires. Montre-moi allume les deux do de ce piano.",,
+lang/fr.json,learn.pitch-5.2,"**Middle C** is the C nearest the middle of a full-size piano. On this piano, it's the first key on the left. Many lessons start from middle C.","Le **do central** est le do le plus proche du milieu d'un grand piano. Sur ce piano, c'est la première touche à gauche. Beaucoup de leçons partent du do central.",,
+lang/fr.json,learn.pitch-5.3,"**D** sits between the two black keys, and **E** just to the right of them. Show me plays C, D, and E, twice.","Le **ré** est entre les deux touches noires, et le **mi** juste à leur droite. Montre-moi joue do, ré et mi, deux fois.",,
+lang/fr.json,learn.pitch-6.1,"Around each group of **three** black keys: **F** is just to the left, **G** and **A** sit between its keys, and **B** is just to the right. Show me plays F, G, A, and B.","Autour de chaque groupe de **trois** touches noires : le **fa** est juste à gauche, le **sol** et le **la** entre ses touches, et le **si** juste à droite. Montre-moi joue fa, sol, la et si.",,
+lang/fr.json,learn.pitch-6.2,"Together, the white keys go C D E F G A B, then start again at C. Show me plays them from middle C up to the next C.","Ensemble, les touches blanches font do ré mi fa sol la si, puis recommencent à do. Montre-moi les joue du do central jusqu'au do suivant.",,
+lang/fr.json,learn.pitch-7.1,"A **half step** is from one key to the very next key, up or down, black or white. Show me plays three half steps: C to the black key just above it, that black key to D, then E to F.","Un **demi-ton**, c'est d'une touche à la touche juste à côté, vers le haut ou le bas, noire ou blanche. Montre-moi joue trois demi-tons : de do à la touche noire juste au-dessus, de cette touche noire à ré, puis de mi à fa.",,
+lang/fr.json,learn.pitch-7.2,"A **whole step** is two half steps: there's one key in between. Show me plays three whole steps: C to D, D to E, and F to G. Each time, a black key sits between the two.","Un **ton**, c'est deux demi-tons : il y a une touche entre les deux. Montre-moi joue trois tons : de do à ré, de ré à mi, et de fa à sol. Chaque fois, une touche noire est entre les deux.",,
+lang/fr.json,learn.pitch-7.3,"Look at E and F, and at B and C: there's **no black key between them**. So E to F and B to C are only **half steps**, though they're two white keys side by side.","Regarde mi et fa, et si et do : il n'y a **pas de touche noire entre eux**. Donc de mi à fa et de si à do, il n'y a qu'un **demi-ton**, même si ce sont deux touches blanches côte à côte.",,
+lang/fr.json,learn.pitch-7.4,"On the staff, every step looks the same. These three notes go up two steps, line to space and space to line, but one could be a whole step and the other only a half step. Only the notes' names, which come from a clef, tell you which.","Sur la portée, tous les pas se ressemblent. Ces trois notes montent de deux pas, de ligne à interligne puis d'interligne à ligne, mais l'un peut être un ton et l'autre seulement un demi-ton. Seuls les noms des notes, que donne une clé, le disent.",,
+lang/fr.json,learn.paths,"**Which path is yours?** The next lessons teach a **clef**: the sign at the start of the staff that names its lines and spaces.
+
+**Treble clef:** violin, flute, oboe, clarinet, saxophones, trumpet, French horn, recorder, guitar, ukulele, mandolin, and xylophone; soprano, alto, and tenor voices; the piano's right hand.
+
+**Bass clef:** cello, double bass, bassoon, trombone, euphonium, tuba, bass guitar, and timpani; baritone and bass voices; the piano's left hand.
+
+Not sure? Start with the treble clef. Pianists learn both.","**Quel chemin est le tien ?** Les prochaines leçons apprennent une **clé** : le signe au début de la portée qui donne leur nom aux lignes et aux interlignes.
+
+**Clé de sol :** violon, flûte, hautbois, clarinette, saxophones, trompette, cor, flûte à bec, guitare, ukulélé, mandoline et xylophone ; voix de soprano, d'alto et de ténor ; la main droite du piano.
+
+**Clé de fa :** violoncelle, contrebasse, basson, trombone, euphonium, tuba, guitare basse et timbales ; voix de baryton et de basse ; la main gauche du piano.
+
+Tu ne sais pas ? Commence par la clé de sol. Les pianistes apprennent les deux.",,
+lang/fr.json,music.staff,A staff,Une portée,,
+lang/fr.json,music.staff_one,A staff with one note,Une portée avec une note,,
+lang/fr.json,music.staff_notes,A staff with notes,Une portée avec des notes,,
+lang/fr.json,q.linespace,Is this note on a line or in a space?,Cette note est-elle sur une ligne ou dans un interligne ?,,
+lang/fr.json,q.whichline_line,Which line is this note on? Count from the bottom.,Sur quelle ligne est cette note ? Compte depuis le bas.,,
+lang/fr.json,q.whichline_space,Which space is this note in? Count from the bottom.,Dans quel interligne est cette note ? Compte depuis le bas.,,
+lang/fr.json,q.higher,Is the second note higher or lower than the first?,La deuxième note est-elle plus aiguë ou plus grave que la première ?,,
+lang/fr.json,q.direction,These two notes go up or down. Play two notes on the piano that go the same way.,Ces deux notes montent ou descendent. Joue au piano deux notes qui vont dans le même sens.,,
+lang/fr.json,q.stepskip,From the first note to the second: is it a step or a skip?,De la première note à la deuxième : est-ce un pas ou un saut ?,,
+lang/fr.json,q.playstep,The first note is lit on the piano. Play the second note.,La première note est allumée sur le piano. Joue la deuxième.,,
+lang/fr.json,q.group_two,Tap a black key in a group of two.,Touche une touche noire d'un groupe de deux.,,
+lang/fr.json,q.group_three,Tap a black key in a group of three.,Touche une touche noire d'un groupe de trois.,,
+lang/fr.json,q.whichgroup,Is the lit black key in a group of two or a group of three?,La touche noire allumée est-elle dans un groupe de deux ou de trois ?,,
+lang/fr.json,q.findname,Play a {name}.,Joue un {name}.,,
+lang/fr.json,q.namekey,What is the name of the lit key?,Comment s'appelle la touche allumée ?,,
+lang/fr.json,q.middlec,Play middle C.,Joue le do central.,,
+lang/fr.json,q.halfwhole,Are the two lit keys a half step or a whole step apart?,Les deux touches allumées sont-elles à un demi-ton ou à un ton l'une de l'autre ?,,
+lang/fr.json,q.playhalf.half-up,Play the key a half step higher than the lit key.,Joue la touche un demi-ton plus haut que la touche allumée.,,
+lang/fr.json,q.playhalf.half-down,Play the key a half step lower than the lit key.,Joue la touche un demi-ton plus bas que la touche allumée.,,
+lang/fr.json,q.playhalf.whole-up,Play the key a whole step higher than the lit key.,Joue la touche un ton plus haut que la touche allumée.,,
+lang/fr.json,q.playhalf.whole-down,Play the key a whole step lower than the lit key.,Joue la touche un ton plus bas que la touche allumée.,,
+lang/fr.json,a.line,On a line,Sur une ligne,,
+lang/fr.json,a.space,In a space,Dans un interligne,,
+lang/fr.json,a.higher,Higher,Plus aiguë,,
+lang/fr.json,a.lower,Lower,Plus grave,,
+lang/fr.json,a.step,A step,Un pas,,To the next line or space on the staff.
+lang/fr.json,a.skip,A skip,Un saut,,"From a line to the next line, or a space to the next space."
+lang/fr.json,a.half,A half step,Un demi-ton,,The music term for the smallest distance between two notes.
+lang/fr.json,a.whole,A whole step,Un ton,,The music term: two half steps.
+lang/fr.json,a.two,Two,Deux,,
+lang/fr.json,a.three,Three,Trois,,
+lang/fr.json,wrong_answer,Not quite. The answer is {answer}.,Pas tout à fait. La réponse est {answer}.,,"In the phoenix's speech bubble, just after an answer: as short as it can be, and kind. {answer} is a note name, or a few words like ""a half step""."
+lang/fr.json,hint.linespace,"On a line, the line goes through the middle of the note. In a space, the note sits between two lines.","Sur une ligne, la ligne passe par le milieu de la note. Dans un interligne, la note est entre deux lignes.",,
+lang/fr.json,hint.whichline,"Count from the bottom: the bottom line is line 1, and the bottom space is space 1.","Compte depuis le bas : la ligne du bas est la ligne 1, et l'interligne du bas l'interligne 1.",,
+lang/fr.json,hint.higher,The note higher up on the staff sounds higher.,La note la plus haute sur la portée est la plus aiguë.,,
+lang/fr.json,hint.direction,Up the staff is to the right on the piano; down the staff is to the left.,"Monter sur la portée, c'est aller vers la droite sur le piano ; descendre, vers la gauche.",,
+lang/fr.json,hint.stepskip,"A line to the next space, or a space to the next line, is a step. Line to line, or space to space, is a skip.","D'une ligne à l'interligne suivant, ou d'un interligne à la ligne suivante, c'est un pas. De ligne à ligne, ou d'interligne à interligne, c'est un saut.",,
+lang/fr.json,hint.playstep,A step is the next white key; a skip jumps over one white key. Up the staff is to the right.,"Un pas, c'est la touche blanche suivante ; un saut passe par-dessus une touche blanche. Monter sur la portée, c'est aller vers la droite.",,
+lang/fr.json,hint.group,"Look for black keys that sit together, two or three at a time.","Cherche les touches noires qui vont ensemble, par deux ou par trois.",,
+lang/fr.json,hint.whichgroup,"Count the black keys that sit together with the lit one, between the gaps.","Compte les touches noires qui vont avec celle qui est allumée, entre les espaces.",,
+lang/fr.json,hint.findname,"C is just left of two black keys, D between them, and E just right. F is just left of three black keys, G and A between them, and B just right.","Le do est juste à gauche de deux touches noires, le ré entre elles, le mi juste à droite. Le fa est juste à gauche de trois touches noires, le sol et le la entre elles, le si juste à droite.",,
+lang/fr.json,hint.namekey,"C is just left of two black keys, D between them, and E just right. F is just left of three black keys, G and A between them, and B just right.","Le do est juste à gauche de deux touches noires, le ré entre elles, le mi juste à droite. Le fa est juste à gauche de trois touches noires, le sol et le la entre elles, le si juste à droite.",,
+lang/fr.json,hint.middlec,"Middle C is the first key on the left of this piano, just left of the first two black keys.","Le do central est la première touche à gauche de ce piano, juste à gauche des deux premières touches noires.",,
+lang/fr.json,hint.halfwhole,A half step is the very next key. A whole step has one key in between. E to F and B to C have no black key between them.,"Un demi-ton, c'est la touche juste à côté. Un ton a une touche entre les deux. De mi à fa et de si à do, il n'y a pas de touche noire.",,
+lang/fr.json,hint.playhalf,"A half step is the very next key, black or white. A whole step skips one key.","Un demi-ton, c'est la touche juste à côté, noire ou blanche. Un ton saute une touche.",,
+lang/fr.json,keys.piano,Piano,Piano,,
+lang/fr.json,keys.k_white,A S D F G H J K L ; ',Q S D F G H J K L M Ù,,
+lang/fr.json,keys.t_white,Play the white keys,Jouer les touches blanches,,
+lang/fr.json,keys.k_black,W E T Y U O P,Z E T Y U O P,,
+lang/fr.json,keys.t_black,Play the black keys,Jouer les touches noires,,
+lang/fr.json,menu.units,Units,Unités,,Said by screen readers for the list of units on the website's menu.
+lang/fr.json,menu.rhythm_heading,Rhythm,Le rythme,,
+lang/fr.json,menu.pitch_heading,Pitch,Hauteur des notes,,
+lang/fr.json,menu.treble_heading,Treble clef,La clé de sol,,
+lang/fr.json,menu.bass_heading,Bass clef,La clé de fa,,
+lang/fr.json,piano.letters,Letter keys: {from} to {to},Touches lettres : de {from} à {to},,
+lang/fr.json,piano.key_plain,A key,Une touche,,
+lang/fr.json,music.treble,A treble clef staff,Une portée en clé de sol,,
+lang/fr.json,music.bass,A bass clef staff,Une portée en clé de fa,,
+lang/fr.json,lesson.treble-1,"The treble clef, G, and middle C","La clé de sol, le sol et le do central",,
+lang/fr.json,lesson.treble-1.about,"The treble clef curls round the line for G, and middle C sits on its own short line below the staff.","La clé de sol s'enroule autour de la ligne du sol, et le do central est sur sa petite ligne, sous la portée.",,
+lang/fr.json,lesson.treble-2,D and E,Ré et mi,,
+lang/fr.json,lesson.treble-2.about,Two steps up from middle C.,Deux pas au-dessus du do central.,,
+lang/fr.json,lesson.treble-3,F and A,Fa et la,,
+lang/fr.json,lesson.treble-3.about,"E to F, a half step, then A, a skip up past G: six notes in a row.","De mi à fa, un demi-ton, puis le la, un saut au-dessus du sol : six notes à la suite.",,
+lang/fr.json,lesson.treble-4,B and C,Si et do,,
+lang/fr.json,lesson.treble-4.about,"Up to the C in the third space, past the half step B to C.","Jusqu'au do du troisième interligne, après le demi-ton si-do.",,
+lang/fr.json,lesson.treble-5,The C major scale,La gamme de do majeur,,
+lang/fr.json,lesson.treble-5.about,"Eight notes, C to C, and the pattern of steps that makes a major scale.","Huit notes, de do à do, et la suite de pas qui fait une gamme majeure.",,
+lang/fr.json,lesson.treble-6,The top of the staff,Le haut de la portée,,
+lang/fr.json,lesson.treble-6.about,"D, E, and F, up to the top line.","Ré, mi et fa, jusqu'à la ligne du haut.",,
+lang/fr.json,lesson.treble-7,Ledger lines,Les lignes supplémentaires,,
+lang/fr.json,lesson.treble-7.about,"Notes above and below the staff, on short extra lines.","Les notes au-dessus et au-dessous de la portée, sur de petites lignes en plus.",,
+lang/fr.json,lesson.treble-r,Review: the treble clef,Révision : la clé de sol,,
+lang/fr.json,lesson.treble-r.about,"Every note on the treble staff and its ledger lines, checked together.","Toutes les notes de la portée en clé de sol et de ses lignes supplémentaires, contrôlées ensemble.",,
+lang/fr.json,lesson.bass-1,"The bass clef, F, and middle C","La clé de fa, le fa et le do central",,
+lang/fr.json,lesson.bass-1.about,"The bass clef's dots sit either side of the line for F, and middle C sits on its own short line above the staff.","Les deux points de la clé de fa entourent la ligne du fa, et le do central est sur sa petite ligne, au-dessus de la portée.",,
+lang/fr.json,lesson.bass-2,B and A,Si et la,,
+lang/fr.json,lesson.bass-2.about,Two steps down from middle C.,Deux pas au-dessous du do central.,,
+lang/fr.json,lesson.bass-3,G and E,Sol et mi,,
+lang/fr.json,lesson.bass-3.about,"G, a step down from A, then E, a skip down past F: six notes in a row.","Le sol, un pas sous le la, puis le mi, un saut plus bas par-dessus le fa : six notes à la suite.",,
+lang/fr.json,lesson.bass-4,D and C,Ré et do,,
+lang/fr.json,lesson.bass-4.about,Down to the C in the second space.,Jusqu'au do du deuxième interligne.,,
+lang/fr.json,lesson.bass-5,The C major scale,La gamme de do majeur,,
+lang/fr.json,lesson.bass-5.about,"Eight notes, C to C, and the pattern of steps that makes a major scale.","Huit notes, de do à do, et la suite de pas qui fait une gamme majeure.",,
+lang/fr.json,lesson.bass-6,The bottom of the staff,Le bas de la portée,,
+lang/fr.json,lesson.bass-6.about,"B, A, and G, down to the bottom line.","Si, la et sol, jusqu'à la ligne du bas.",,
+lang/fr.json,lesson.bass-7,Ledger lines,Les lignes supplémentaires,,
+lang/fr.json,lesson.bass-7.about,"Notes above and below the staff, on short extra lines.","Les notes au-dessus et au-dessous de la portée, sur de petites lignes en plus.",,
+lang/fr.json,lesson.bass-r,Review: the bass clef,Révision : la clé de fa,,
+lang/fr.json,lesson.bass-r.about,"Every note on the bass staff and its ledger lines, checked together.","Toutes les notes de la portée en clé de fa et de ses lignes supplémentaires, contrôlées ensemble.",,
+lang/fr.json,learn.mirror_clef,"Try it: play white keys on the piano below, and see where each note sits on this staff. Find the notes you know.","Essaie : joue des touches blanches sur le piano ci-dessous, et regarde où chaque note se place sur cette portée. Trouve les notes que tu connais.",,
+lang/fr.json,learn.scale_steps,"Above each note is the size of the step up to it: **1** for a whole step, **½** for a half step. A major scale always goes whole, whole, half, whole, whole, whole, half. That pattern is what makes it sound like a **major** scale.
+
+Starting on C, it's all white keys, so the C major scale has no sharps or flats.","Au-dessus de chaque note, la taille du pas pour y monter : **1** pour un ton, **½** pour un demi-ton. Une gamme majeure va toujours ton, ton, demi-ton, ton, ton, ton, demi-ton. C'est cette suite qui lui donne le son d'une gamme **majeure**.
+
+En partant de do, ce ne sont que des touches blanches : la gamme de do majeur n'a ni dièse ni bémol.",,
+lang/fr.json,learn.treble-1.1,"This is the **treble clef**. It's also called the **G clef**: its curl wraps round the **second line** from the bottom, and a note on that line is **G**, the G just above middle C.
+
+Press **Show me** to hear it, and see its key on the piano.","Voici la **clé de sol**. Sa boucle s'enroule autour de la **deuxième ligne** en partant du bas, et une note sur cette ligne est un **sol**, le sol juste au-dessus du do central.
+
+Appuie sur **Montre-moi** pour l'entendre, et voir sa touche sur le piano.",,
+lang/fr.json,learn.treble-1.2,"The clef names one line, and every other note is named from it: a step up from G is A, a step down is F, and so on through the letters.
+
+Here, G sits between its two neighbouring lines.","La clé nomme une ligne, et toutes les autres notes se nomment à partir d'elle : un pas au-dessus du sol, c'est la, un pas au-dessous, c'est fa, et ainsi de suite.
+
+Ici, le sol est entre ses deux lignes voisines.",,
+lang/fr.json,learn.treble-2.1,"**Middle C** sits on its own short line, just **below** the treble staff. It's the C you know from the piano: the first C to the left of G.","Le **do central** est sur sa propre petite ligne, juste **au-dessous** de la portée en clé de sol. C'est le do que tu connais sur le piano : le premier do à gauche du sol.",,
+lang/fr.json,learn.treble-2.2,"Step up from middle C: **D** hangs just below the bottom line, and **E** sits on the bottom line (line 1).
+
+C to D and D to E are whole steps: on the piano, a black key sits between each.","Monte d'un pas depuis le do central : le **ré** est accroché juste sous la ligne du bas, et le **mi** est sur la ligne du bas (ligne 1).
+
+De do à ré et de ré à mi, ce sont des tons : sur le piano, une touche noire est entre les deux.",,
+lang/fr.json,learn.treble-3.1,"**F** is in the first space, just above E. From E to F is only a **half step**: no black key between them, though on the staff it looks like any other step.","Le **fa** est dans le premier interligne, juste au-dessus du mi. De mi à fa, il n'y a qu'un **demi-ton** : pas de touche noire entre eux, même si sur la portée cela ressemble à n'importe quel pas.",,
+lang/fr.json,learn.treble-3.2,"Then a skip up from F, past G on the clef's own line: **A** is in the second space. You can now read six notes in a row, from middle C: C, D, E, F, G, and A.","Puis un saut vers le haut depuis le fa, par-dessus le sol, sur la ligne de la clé : le **la** est dans le deuxième interligne. Tu sais maintenant lire six notes à la suite, depuis le do central : do, ré, mi, fa, sol et la.",,
+lang/fr.json,learn.treble-4.1,"On up from A: **B** is on the middle line (line 3), and **C** in the third space.","En montant depuis le la : le **si** est sur la ligne du milieu (ligne 3), et le **do** dans le troisième interligne.",,
+lang/fr.json,learn.treble-4.2,"From B to C is the other **half step**: no black key between them. This C is an **octave** above middle C: eight notes up, with the same name.","De si à do, c'est l'autre **demi-ton** : pas de touche noire entre eux. Ce do est une **octave** au-dessus du do central : huit notes plus haut, avec le même nom.",,
+lang/fr.json,learn.treble-5.1,"You've read and played eight notes, from middle C to the C above: that's the **C major scale**. Press **Show me** to hear it.","Tu as lu et joué huit notes, du do central au do au-dessus : c'est la **gamme de do majeur**. Appuie sur **Montre-moi** pour l'entendre.",,
+lang/fr.json,learn.treble-6.1,"Above the third space: **D** on the fourth line, **E** in the top space, and **F** on the top line (line 5).","Au-dessus du troisième interligne : le **ré** sur la quatrième ligne, le **mi** dans l'interligne du haut, et le **fa** sur la ligne du haut (ligne 5).",,
+lang/fr.json,learn.treble-6.2,"Now the whole staff. The **lines**, from the bottom, are E, G, B, D, and F (""Every Good Boy Does Fine""). The **spaces** are F, A, C, and E: they spell ""FACE"".","Voici toute la portée. Les **lignes**, depuis le bas, sont mi, sol, si, ré et fa. Les **interlignes** sont fa, la, do et mi.",,
+lang/fr.json,learn.treble-7.1,"Notes above and below the staff go on short extra lines, called **ledger lines**. Middle C sits on one. Below it, **B** hangs under middle C's line, and **A** sits on a second ledger line.","Les notes au-dessus et au-dessous de la portée vont sur de petites lignes en plus, les **lignes supplémentaires**. Le do central est sur l'une d'elles. Au-dessous, le **si** est accroché sous la ligne du do central, et le **la** est sur une deuxième ligne supplémentaire.",,
+lang/fr.json,learn.treble-7.2,"Above the staff: **G** sits just above the top line, **A** on the first ledger line above, **B** above that, and **C** on the second ledger line, two octaves above middle C.
+
+The piano here is wider: if your keyboard's letters don't reach a key, move them with **Z** and **X**.","Au-dessus de la portée : le **sol** est juste au-dessus de la ligne du haut, le **la** sur la première ligne supplémentaire, le **si** au-dessus, et le **do** sur la deuxième ligne supplémentaire, deux octaves au-dessus du do central.
+
+Le piano est plus large ici : si les lettres de ton clavier n'atteignent pas une touche, déplace-les avec **W** et **X**.",,
+lang/fr.json,learn.bass-1.1,"This is the **bass clef**. It's also called the **F clef**: its two dots sit either side of the **fourth line** from the bottom, and a note on that line is **F**, the F just below middle C.
+
+Press **Show me** to hear it, and see its key on the piano.","Voici la **clé de fa**. Ses deux points entourent la **quatrième ligne** en partant du bas, et une note sur cette ligne est un **fa**, le fa juste au-dessous du do central.
+
+Appuie sur **Montre-moi** pour l'entendre, et voir sa touche sur le piano.",,
+lang/fr.json,learn.bass-1.2,"The clef names one line, and every other note is named from it: a step up from F is G, a step down is E, and so on through the letters.
+
+Here, F sits between its two neighbouring lines.","La clé nomme une ligne, et toutes les autres notes se nomment à partir d'elle : un pas au-dessus du fa, c'est sol, un pas au-dessous, c'est mi, et ainsi de suite.
+
+Ici, le fa est entre ses deux lignes voisines.",,
+lang/fr.json,learn.bass-2.1,"**Middle C** sits on its own short line, just **above** the bass staff. It's the same middle C as in the treble clef, and the same key on the piano: the first C to the right of F.","Le **do central** est sur sa propre petite ligne, juste **au-dessus** de la portée en clé de fa. C'est le même do central qu'en clé de sol, et la même touche sur le piano : le premier do à droite du fa.",,
+lang/fr.json,learn.bass-2.2,"Step down from middle C: **B** sits just above the top line, and **A** on the top line (line 5).
+
+From C down to B is only a **half step**: no black key between them, though on the staff it looks like any other step.","Descends d'un pas depuis le do central : le **si** est juste au-dessus de la ligne du haut, et le **la** sur la ligne du haut (ligne 5).
+
+De do à si, il n'y a qu'un **demi-ton** : pas de touche noire entre eux, même si sur la portée cela ressemble à n'importe quel pas.",,
+lang/fr.json,learn.bass-3.1,On down from A: **G** is in the top space. From A to G is a whole step.,"En descendant depuis le la : le **sol** est dans l'interligne du haut. De la à sol, c'est un ton.",,
+lang/fr.json,learn.bass-3.2,"Then a skip down from G, past F on the clef's own line: **E** is in the third space. From F to E is the other **half step**. You can now read six notes in a row, from E up to middle C: E, F, G, A, B, and C.","Puis un saut vers le bas depuis le sol, par-dessus le fa, sur la ligne de la clé : le **mi** est dans le troisième interligne. De fa à mi, c'est l'autre **demi-ton**. Tu sais maintenant lire six notes à la suite, du mi jusqu'au do central : mi, fa, sol, la, si et do.",,
+lang/fr.json,learn.bass-4.1,"On down from E: **D** is on the middle line (line 3), and **C** in the second space.","En descendant depuis le mi : le **ré** est sur la ligne du milieu (ligne 3), et le **do** dans le deuxième interligne.",,
+lang/fr.json,learn.bass-4.2,"This C is an **octave** below middle C: eight notes down, with the same name. Show me plays from middle C down to it.","Ce do est une **octave** au-dessous du do central : huit notes plus bas, avec le même nom. Montre-moi joue du do central jusqu'à lui.",,
+lang/fr.json,learn.bass-5.1,"You've read and played eight notes, from middle C down to the C below: that's the **C major scale**. Show me plays it going up, as scales are usually played.","Tu as lu et joué huit notes, du do central au do au-dessous : c'est la **gamme de do majeur**. Montre-moi la joue en montant, comme on joue d'habitude les gammes.",,
+lang/fr.json,learn.bass-6.1,"Below the second space: **B** on the second line, **A** in the bottom space, and **G** on the bottom line (line 1).
+
+The piano here is wider: if your keyboard's letters don't reach a key, move them with **Z** and **X**.","Au-dessous du deuxième interligne : le **si** sur la deuxième ligne, le **la** dans l'interligne du bas, et le **sol** sur la ligne du bas (ligne 1).
+
+Le piano est plus large ici : si les lettres de ton clavier n'atteignent pas une touche, déplace-les avec **W** et **X**.",,
+lang/fr.json,learn.bass-6.2,"Now the whole staff. The **lines**, from the bottom, are G, B, D, F, and A (""Good Boys Do Fine Always""). The **spaces** are A, C, E, and G (""All Cows Eat Grass"").","Voici toute la portée. Les **lignes**, depuis le bas, sont sol, si, ré, fa et la. Les **interlignes** sont la, do, mi et sol.",,
+lang/fr.json,learn.bass-7.1,"Notes above and below the staff go on short extra lines, called **ledger lines**. Below the staff: **F** hangs just under the bottom line, and **E** sits on the first ledger line below.","Les notes au-dessus et au-dessous de la portée vont sur de petites lignes en plus, les **lignes supplémentaires**. Sous la portée : le **fa** est accroché juste sous la ligne du bas, et le **mi** est sur la première ligne supplémentaire.",,
+lang/fr.json,learn.bass-7.2,"Above the staff: **B** sits just above the top line, middle **C** on the first ledger line, **D** above it, and **E** on the second ledger line.","Au-dessus de la portée : le **si** est juste au-dessus de la ligne du haut, le **do** central sur la première ligne supplémentaire, le **ré** au-dessus, et le **mi** sur la deuxième ligne supplémentaire.",,
+lang/fr.json,q.readplay,Play this note on the piano.,Joue cette note au piano.,,
+lang/fr.json,q.readname,What is this note's name?,Comment s'appelle cette note ?,,
+lang/fr.json,q.findnote,Which of these notes is {name}?,Laquelle de ces notes est un {name} ?,,
+lang/fr.json,q.staffhalf,From the first note to the second: a half step or a whole step?,De la première note à la deuxième : un demi-ton ou un ton ?,,
+lang/fr.json,a.first,The first,La première,,
+lang/fr.json,a.second,The second,La deuxième,,
+lang/fr.json,a.third,The third,La troisième,,
+lang/fr.json,hint.read_treble,"Find a note you know, and count steps from it: the treble clef curls round G (line 2), and middle C sits on its own short line below the staff.","Trouve une note que tu connais, et compte les pas à partir d'elle : la clé de sol s'enroule autour du sol (ligne 2), et le do central est sur sa petite ligne au-dessous de la portée.",,
+lang/fr.json,hint.read_bass,"Find a note you know, and count steps from it: the bass clef's dots sit either side of F (line 4), and middle C sits on its own short line above the staff.","Trouve une note que tu connais, et compte les pas à partir d'elle : les points de la clé de fa entourent le fa (ligne 4), et le do central est sur sa petite ligne au-dessus de la portée.",,
+lang/fr.json,hint.staffhalf,E to F and B to C are half steps. Every other step between white keys is a whole step.,"De mi à fa et de si à do, ce sont des demi-tons. Tous les autres pas entre touches blanches sont des tons.",,
+lang/fr.json,option.letters,Letters on the piano,Lettres sur le piano,,"Options: whether the piano's keys show the computer keyboard's letters. Until a learner presses a key on the computer keyboard, they don't, so a beginner doesn't take the letter on a key for its note's name."
+lang/fr.json,option.letters_auto,Once I play with the keyboard,Quand je joue au clavier,,
+lang/fr.json,option.letters_on,Always,Toujours,,
+lang/fr.json,option.letters_off,Never,Jamais,,
+lang/fr.json,menu.play-1,Play what you see,Joue ce que tu vois,,
+lang/fr.json,menu.play-2,Play in time,Joue en mesure,,
+lang/fr.json,menu.play-3,Longer notes,Des notes plus longues,,
+lang/fr.json,menu.play-4,A whole tune,Un air entier,,
+lang/fr.json,menu.play-r,Review: playing,Révision : jouer,,
+lang/fr.json,lesson.play-t1,Play what you see (treble clef),Joue ce que tu vois (clé de sol),,
+lang/fr.json,lesson.play-t1.about,"Read a tune on the treble staff and play it, one note at a time, with your right hand on C to G.","Lis un air sur la portée en clé de sol et joue-le, une note à la fois, la main droite de do à sol.",,
+lang/fr.json,lesson.play-t2,Play in time (treble clef),Joue en mesure (clé de sol),,
+lang/fr.json,lesson.play-t2.about,"The same tunes, each note on its beat, with the metronome.","Les mêmes airs, chaque note sur son temps, avec le métronome.",,
+lang/fr.json,lesson.play-t3,Longer notes (treble clef),Des notes plus longues (clé de sol),,
+lang/fr.json,lesson.play-t3.about,"Tunes with half notes and whole notes, held for all their beats.","Des airs avec des blanches et des rondes, tenues pendant tous leurs temps.",,
+lang/fr.json,lesson.play-t4,A whole tune (treble clef),Un air entier (clé de sol),,
+lang/fr.json,lesson.play-t4.about,"Eight bars, two to a line, with rests.","Huit mesures, deux par ligne, avec des silences.",,
+lang/fr.json,lesson.play-tr,Review: playing (treble clef),Révision : jouer (clé de sol),,
+lang/fr.json,lesson.play-tr.about,"Four tunes on the treble staff: one at your own pace, then three in time.","Quatre airs sur la portée en clé de sol : un à ton rythme, puis trois en mesure.",,
+lang/fr.json,lesson.play-b1,Play what you see (bass clef),Joue ce que tu vois (clé de fa),,
+lang/fr.json,lesson.play-b1.about,"Read a tune on the bass staff and play it, one note at a time, with your left hand on C to G.","Lis un air sur la portée en clé de fa et joue-le, une note à la fois, la main gauche de do à sol.",,
+lang/fr.json,lesson.play-b2,Play in time (bass clef),Joue en mesure (clé de fa),,
+lang/fr.json,lesson.play-b2.about,"The same tunes, each note on its beat, with the metronome.","Les mêmes airs, chaque note sur son temps, avec le métronome.",,
+lang/fr.json,lesson.play-b3,Longer notes (bass clef),Des notes plus longues (clé de fa),,
+lang/fr.json,lesson.play-b3.about,"Tunes with half notes and whole notes, held for all their beats.","Des airs avec des blanches et des rondes, tenues pendant tous leurs temps.",,
+lang/fr.json,lesson.play-b4,A whole tune (bass clef),Un air entier (clé de fa),,
+lang/fr.json,lesson.play-b4.about,"Eight bars, two to a line, with rests.","Huit mesures, deux par ligne, avec des silences.",,
+lang/fr.json,lesson.play-br,Review: playing (bass clef),Révision : jouer (clé de fa),,
+lang/fr.json,lesson.play-br.about,"Four tunes on the bass staff: one at your own pace, then three in time.","Quatre airs sur la portée en clé de fa : un à ton rythme, puis trois en mesure.",,
+lang/fr.json,learn.play-1.hand_treble,"To play a tune, put your **right hand** on five white keys: **thumb on middle C**, then one finger on each key up to **G**. Each finger now has its own note: C, D, E, F, and G.
+
+On a computer, the first five letter keys of the middle row play these same five notes. Press **Show me** to hear them.","Pour jouer un air, pose ta **main droite** sur cinq touches blanches : le **pouce sur le do central**, puis un doigt sur chaque touche jusqu'au **sol**. Chaque doigt a maintenant sa note : do, ré, mi, fa et sol.
+
+Sur un ordinateur, les cinq premières lettres de la rangée du milieu jouent ces cinq notes. Appuie sur **Montre-moi** pour les entendre.",,
+lang/fr.json,learn.play-1.hand_bass,"To play a tune, put your **left hand** on five white keys: **little finger on the C below middle C** (the second space of the bass staff), then one finger on each key up to **G**, under your thumb. Each finger now has its own note: C, D, E, F, and G.
+
+On a computer, the first five letter keys of the middle row play these same five notes. Press **Show me** to hear them.","Pour jouer un air, pose ta **main gauche** sur cinq touches blanches : le **petit doigt sur le do au-dessous du do central** (le deuxième interligne de la portée en clé de fa), puis un doigt sur chaque touche jusqu'au **sol**, sous ton pouce. Chaque doigt a maintenant sa note : do, ré, mi, fa et sol.
+
+Sur un ordinateur, les cinq premières lettres de la rangée du milieu jouent ces cinq notes. Appuie sur **Montre-moi** pour les entendre.",,
+lang/fr.json,learn.play-1.read,"A tune is notes one after another. Read the first note, play its key, then read the next. A step on the staff is the next finger; a skip jumps one.
+
+In this lesson the game **waits for each right key**, so take your time. Press **Show me** to see this tune played.","Un air, ce sont des notes l'une après l'autre. Lis la première note, joue sa touche, puis lis la suivante. Un pas sur la portée, c'est le doigt suivant ; un saut en saute un.
+
+Dans cette leçon, le jeu **attend chaque bonne touche** : prends ton temps. Appuie sur **Montre-moi** pour voir cet air joué.",,
+lang/fr.json,learn.play-2.1,"Now each note comes **on its beat**. Press **Listen**: a bar of clicks counts you in, then each quarter note gets one click.","Maintenant, chaque note arrive **sur son temps**. Appuie sur **Écouter** : une mesure de clics fait le décompte, puis chaque noire dure un clic.",,
+lang/fr.json,learn.play-2.2,"When you play, the clicks keep going and the notes don't wait. Play each note on its click, and while you play one, **look ahead** to the next.
+
+A wrong key on time still counts as wrong, so read first, then play.","Quand tu joues, les clics continuent et les notes n'attendent pas. Joue chaque note sur son clic et, pendant que tu en joues une, **regarde déjà** la suivante.
+
+Une mauvaise touche jouée en mesure compte quand même comme fausse : lis d'abord, puis joue.",,
+lang/fr.json,learn.play-3.1,Half notes and whole notes last longer. Press the key on the note's first beat and **keep holding it** while you count its beats. Press **Listen** to hear this tune.,Les blanches et les rondes durent plus longtemps. Appuie sur la touche au premier temps de la note et **garde-la enfoncée** pendant que tu comptes ses temps. Appuie sur **Écouter** pour entendre cet air.,,
+lang/fr.json,learn.play-4.1,"A **rest** is a beat (or more) of silence: count it, but don't play. Press **Listen** to hear this tune.","Un **silence**, c'est un temps (ou plus) sans son : compte-le, mais ne joue pas. Appuie sur **Écouter** pour entendre cet air.",,
+lang/fr.json,learn.play-4.2,"A whole tune has **eight bars**, two to a line. At the end of a line, go straight on to the start of the next, without stopping: the beat doesn't wait.","Un air entier a **huit mesures**, deux par ligne. À la fin d'une ligne, passe tout de suite au début de la suivante, sans t'arrêter : le temps n'attend pas.",,
+lang/fr.json,q.tune_read,"Play this tune. The game waits for each right key, and the note to play next is lit.","Joue cet air. Le jeu attend chaque bonne touche, et la note à jouer est allumée.",,
+lang/fr.json,q.tune_time,"Play this tune in time. Press Start, count along with the clicks, then play each note on its beat.","Joue cet air en mesure. Appuie sur Commencer, compte avec les clics, puis joue chaque note sur son temps.",,
+lang/fr.json,hint.tune_read,"Keep your hand on C to G, one finger for each note: a step is the next finger, a skip jumps one.","Garde ta main de do à sol, un doigt par note : un pas, c'est le doigt suivant ; un saut en saute un.",,
+lang/fr.json,hint.tune_time,"Count the clicks, play each note on its click, and look ahead to the next note.","Compte les clics, joue chaque note sur son clic, et regarde déjà la note suivante.",,
+lang/fr.json,hint.tune_hold,"Hold each long note down for all its beats, then move on.","Garde chaque note longue enfoncée pendant tous ses temps, puis continue.",,
+lang/fr.json,tune.wrong_key,Not that key.,Pas cette touche.,,"In the phoenix's speech bubble, just after an answer: as short as it can be, and kind. A piano key, not a key signature."
+lang/fr.json,tune.first,{hits} of {total} notes right the first time.,{hits} notes sur {total} justes du premier coup.,,
+lang/fr.json,tune.result,{hits} of {total} notes right and on time.,{hits} notes sur {total} justes et en mesure.,,
+lang/fr.json,tune.wrong [one],1 on the wrong key.,1 sur la mauvaise touche.,,
+lang/fr.json,tune.wrong [other],{n} on the wrong key.,{n} sur la mauvaise touche.,,
+lang/fr.json,tune.extra [one],1 extra key.,1 touche en trop.,,
+lang/fr.json,tune.extra [other],{n} extra keys.,{n} touches en trop.,,
+lang/fr.json,music.tune_treble,A tune on the treble staff,Un air sur la portée en clé de sol,,
+lang/fr.json,music.tune_bass,A tune on the bass staff,Un air sur la portée en clé de fa,,
+lang/fr.json,lesson.pitch-8,"Sharps, flats, and naturals","Dièses, bémols et bécarres",,
+lang/fr.json,lesson.pitch-8.about,"A sharp raises a note a half step, a flat lowers it, and a natural is the plain note.","Un dièse monte une note d'un demi-ton, un bémol la descend, et un bécarre, c'est la note simple.",,
+lang/fr.json,learn.pitch-8.1,"A **sharp** (♯) raises a note by a **half step**: to the very next key on the right. **F♯** (F sharp) is the black key just right of F, and **C♯** is the black key just right of C.
+
+Show me lights F with F♯, then C with C♯.","Un **dièse** (♯) monte une note d'un **demi-ton** : jusqu'à la touche juste à droite. **Fa♯** (fa dièse) est la touche noire juste à droite du fa, et **do♯** la touche noire juste à droite du do.
+
+Montre-moi allume le fa avec le fa♯, puis le do avec le do♯.",,
+lang/fr.json,learn.pitch-8.2,"A **flat** (♭) lowers a note by a half step: to the very next key on the left. **B♭** (B flat) is the black key just left of B, and **E♭** is the black key just left of E.
+
+Show me lights B with B♭, then E with E♭.","Un **bémol** (♭) descend une note d'un demi-ton : jusqu'à la touche juste à gauche. **Si♭** (si bémol) est la touche noire juste à gauche du si, et **mi♭** la touche noire juste à gauche du mi.
+
+Montre-moi allume le si avec le si♭, puis le mi avec le mi♭.",,
+lang/fr.json,learn.pitch-8.3,"So every black key has **two names**: the white key on its left, raised (a sharp), or the white key on its right, lowered (a flat). The key between F and G is **F♯**, and it's also **G♭**. The key between C and D is **C♯**, and also **D♭**.","Chaque touche noire a donc **deux noms** : la touche blanche à sa gauche, montée (un dièse), ou la touche blanche à sa droite, descendue (un bémol). La touche entre fa et sol est **fa♯**, et c'est aussi **sol♭**. La touche entre do et ré est **do♯**, et aussi **ré♭**.",,
+lang/fr.json,learn.pitch-8.4,"A **natural** (♮) means the plain note: no sharp and no flat. **F♮** (F natural) is the white key F again. A note with no sign is natural too, so ♮ is mostly used to cancel a sharp or a flat, as you'll see with the clefs.
+
+Show me lights F♯, then F♮.","Un **bécarre** (♮) veut dire la note simple : ni dièse ni bémol. **Fa♮** (fa bécarre) est de nouveau la touche blanche fa. Une note sans signe est naturelle aussi : le ♮ sert surtout à annuler un dièse ou un bémol, comme tu le verras avec les clés.
+
+Montre-moi allume le fa♯, puis le fa♮.",,
+lang/fr.json,q.playacc,Play {name}.,Joue {name}.,,
+lang/fr.json,hint.playacc,"♯ is the next key to the right, ♭ the next key to the left, and ♮ is the white key itself.","♯, c'est la touche juste à droite ; ♭, la touche juste à gauche ; ♮, la touche blanche elle-même.",,
+lang/fr.json,q.nameblack,Which is a name of the lit key?,Lequel de ces noms est celui de la touche allumée ?,,
+lang/fr.json,hint.nameblack,"A black key's sharp name comes from the white key on its left, and its flat name from the white key on its right.","Le nom en dièse d'une touche noire vient de la touche blanche à sa gauche, et son nom en bémol de la touche blanche à sa droite.",,
+lang/fr.json,your_turn,Your turn,À toi,,"A button, and the name of a question or two after a page."
+lang/fr.json,phase.turn,Your turn,À toi,,
+lang/fr.json,phase.turn_about,A question or two about the page you just read. It doesn't count: take your time.,Une question ou deux sur la page que tu viens de lire. Cela ne compte pas : prends ton temps.,,"Your turn: the question or two at the end of a Learn page, about that page only. Unscored."
+lang/fr.json,another_one,Another one,Un autre,,A button: another rhythm or tune to practise.
+lang/fr.json,try_ready,You're ready for the check.,Tu es prêt pour le contrôle.,,"Added after a rhythm or tune in Try, once two have gone well (80% or more)."
+lang/fr.json,try_count,Try {n},Essai {n},,"Which practice this is: Try 1, Try 2 ..."
+lang/fr.json,menu.clefs_heading,Clefs,Clés,,
+lang/fr.json,menu.playing_heading,Playing,Jouer,,
+lang/fr.json,menu.keys_heading,Key signatures,Armures,,Key signatures: the sharps or flats at the start of a staff.
+lang/fr.json,menu.sharps_heading,Sharps,Dièses,,
+lang/fr.json,menu.flats_heading,Flats,Bémols,,
+lang/fr.json,lesson.treble-8,Sharps and flats on the staff,Dièses et bémols sur la portée,,
+lang/fr.json,lesson.treble-8.about,A sign goes just before its note and lasts to the end of the bar; a natural cancels it.,Une altération se met juste avant sa note et dure jusqu'à la fin de la mesure ; un bécarre l'annule.,,
+lang/fr.json,lesson.bass-8,Sharps and flats on the staff,Dièses et bémols sur la portée,,
+lang/fr.json,lesson.bass-8.about,A sign goes just before its note and lasts to the end of the bar; a natural cancels it.,Une altération se met juste avant sa note et dure jusqu'à la fin de la mesure ; un bécarre l'annule.,,
+lang/fr.json,learn.acc.1,"On the staff, a **sharp** (♯), **flat** (♭), or **natural** (♮) goes just **before** its note, on the same line or space. A sharp plays the key a half step higher, and a flat the key a half step lower.","Sur la portée, un **dièse** (♯), un **bémol** (♭) ou un **bécarre** (♮) se met juste **avant** sa note, sur la même ligne ou dans le même interligne. Un dièse fait jouer la touche un demi-ton plus haut, un bémol la touche un demi-ton plus bas.",,
+lang/fr.json,learn.acc.2,"A sign lasts **until the end of the bar**: a note on the same line or space later in the bar is changed too, with no sign of its own.
+
+The **bar line** ends it: in the next bar, the note is back to normal.","Une altération dure **jusqu'à la fin de la mesure** : une note sur la même ligne ou dans le même interligne, plus loin dans la mesure, est changée aussi, sans signe à elle.
+
+La **barre de mesure** y met fin : dans la mesure suivante, la note redevient normale.",,
+lang/fr.json,learn.acc.3,A **natural** (♮) cancels a sharp or flat from earlier in the bar: the note is the white key again.,Un **bécarre** (♮) annule un dièse ou un bémol mis plus tôt dans la mesure : la note est de nouveau la touche blanche.,,
+lang/fr.json,q.readacc,"Play this note on the piano, with its sign.","Joue cette note au piano, avec son altération.",,
+lang/fr.json,q.barrule,"Play these notes on the piano, in order.","Joue ces notes au piano, dans l'ordre.",,
+lang/fr.json,q.keyname,Which major key has this key signature?,Quelle tonalité majeure a cette armure ?,,
+lang/fr.json,q.keyplay,"Play this note on the piano, as the key signature says.","Joue cette note au piano, comme le dit l'armure.",,
+lang/fr.json,q.scale,"Play the scale of {key} on the piano, one note at a time, up from its key note.","Joue la gamme de {key} au piano, une note à la fois, en montant depuis sa tonique.",,
+lang/fr.json,hint.readacc,"A sharp is the key a half step higher (just to the right), and a flat the key a half step lower (just to the left).","Un dièse, c'est la touche un demi-ton plus haut (juste à droite), et un bémol la touche un demi-ton plus bas (juste à gauche).",,
+lang/fr.json,hint.barrule,"A sign lasts to the end of the bar, for notes on the same line or space. A natural or a bar line ends it.","Une altération dure jusqu'à la fin de la mesure, pour les notes sur la même ligne ou dans le même interligne. Un bécarre ou une barre de mesure y met fin.",,
+lang/fr.json,hint.keyname_sharps,"With sharps, the key is a half step above the last sharp (the one furthest right).","Avec des dièses, la tonalité est un demi-ton au-dessus du dernier dièse (le plus à droite).",,
+lang/fr.json,hint.keyname_flats,"With flats, the key is the next-to-last flat. One flat is F major.","Avec des bémols, la tonalité est l'avant-dernier bémol. Un seul bémol, c'est fa majeur.",,
+lang/fr.json,hint.keyname_none,No sharps or flats: C major.,Ni dièse ni bémol : do majeur.,,
+lang/fr.json,hint.keyplay,Look at the key signature: is this note's line or space sharp or flat? Then play the key a half step higher or lower.,Regarde l'armure : la ligne ou l'interligne de cette note a-t-il un dièse ou un bémol ? Joue alors la touche un demi-ton plus haut ou plus bas.,,
+lang/fr.json,hint.scale,The key signature's sharps or flats count for every note with their names. Play each note in turn: the next one is marked.,Les dièses ou les bémols de l'armure comptent pour toutes les notes de ce nom. Joue chaque note à son tour : la suivante est marquée.,,
+lang/fr.json,hint.tune_key,The key signature's sharps or flats count for every note with their names. The note to play next is marked.,Les dièses ou les bémols de l'armure comptent pour toutes les notes de ce nom. La note à jouer est marquée.,,
+lang/fr.json,key.major,{name} major,{name} majeur,,"A major key's name: {name} is a note name with its sign, as the language writes it (""B♭"", ""si♭""). Used in questions and on buttons."
+lang/fr.json,option.clef,Clef for key signatures,Clé pour les armures,,"Options, only in the key signature lessons: which clef the learner reads them on. Every learner takes these lessons, in their own clef."
+lang/fr.json,clef.treble,Treble clef,Clé de sol,,
+lang/fr.json,clef.bass,Bass clef,Clé de fa,,
+lang/fr.json,clef.change,Choose your clef,Choisis ta clé,,
+lang/fr.json,clef.now_treble,These key signatures are on the treble clef.,Ces armures sont en clé de sol.,,
+lang/fr.json,clef.now_bass,These key signatures are on the bass clef.,Ces armures sont en clé de fa.,,
+lang/fr.json,music.treble_key,A treble clef staff with a key signature,Une portée en clé de sol avec une armure,,
+lang/fr.json,music.bass_key,A bass clef staff with a key signature,Une portée en clé de fa avec une armure,,
+lang/fr.json,music.circle,"The circle of fifths, with {key} marked","Le cercle des quintes, avec {key} en évidence",,
+lang/fr.json,circle.sharps,↻ sharps,↻ dièses,,In the middle of the circle of fifths: which way round the keys gain sharps (the arrow) and flats.
+lang/fr.json,circle.flats,↺ flats,↺ bémols,,
+lang/fr.json,lesson.sharps-1,G major (1 sharp),Sol majeur (1 dièse),,
+lang/fr.json,lesson.sharps-1.about,"Key signatures, the circle of fifths, and G major, with one sharp: F♯.","L'armure, le cercle des quintes et sol majeur, avec un dièse : fa♯.",,
+lang/fr.json,lesson.sharps-2,D major (2 sharps),Ré majeur (2 dièses),,
+lang/fr.json,lesson.sharps-2.about,"F♯ and C♯, and the shortcut for naming a sharp key.","Fa♯ et do♯, et le raccourci pour nommer une tonalité avec des dièses.",,
+lang/fr.json,lesson.sharps-3,A major (3 sharps),La majeur (3 dièses),,
+lang/fr.json,lesson.sharps-3.about,"F♯, C♯, and G♯, and the order sharps always come in.","Fa♯, do♯ et sol♯, et l'ordre des dièses.",,
+lang/fr.json,lesson.sharps-4,E major (4 sharps),Mi majeur (4 dièses),,
+lang/fr.json,lesson.sharps-4.about,"F♯, C♯, G♯, and D♯.","Fa♯, do♯, sol♯ et ré♯.",,
+lang/fr.json,lesson.sharps-r,Review: key signatures with sharps,Révision : armures avec des dièses,,
+lang/fr.json,lesson.sharps-r.about,"G, D, A, and E major, checked together.","Sol, ré, la et mi majeur, contrôlés ensemble.",,
+lang/fr.json,lesson.sharps-5,B major (5 sharps),Si majeur (5 dièses),,
+lang/fr.json,lesson.sharps-5.about,"Five sharps, the last one A♯.","Cinq dièses, le dernier la♯.",,
+lang/fr.json,lesson.sharps-6,F♯ major (6 sharps),Fa♯ majeur (6 dièses),,
+lang/fr.json,lesson.sharps-6.about,"Six sharps, with E♯.","Six dièses, avec mi♯.",,
+lang/fr.json,lesson.sharps-7,C♯ major (7 sharps),Do♯ majeur (7 dièses),,
+lang/fr.json,lesson.sharps-7.about,"Every note sharp, even B♯.","Toutes les notes en dièse, même si♯.",,
+lang/fr.json,lesson.flats-1,F major (1 flat),Fa majeur (1 bémol),,
+lang/fr.json,lesson.flats-1.about,"Key signatures, the circle of fifths, and F major, with one flat: B♭.","L'armure, le cercle des quintes et fa majeur, avec un bémol : si♭.",,
+lang/fr.json,lesson.flats-2,B♭ major (2 flats),Si♭ majeur (2 bémols),,
+lang/fr.json,lesson.flats-2.about,"B♭ and E♭, the shortcut for naming a flat key, and instruments in B♭.","Si♭ et mi♭, le raccourci pour nommer une tonalité avec des bémols, et les instruments en si♭.",,
+lang/fr.json,lesson.flats-3,E♭ major (3 flats),Mi♭ majeur (3 bémols),,
+lang/fr.json,lesson.flats-3.about,"B♭, E♭, and A♭, and the order flats always come in.","Si♭, mi♭ et la♭, et l'ordre des bémols.",,
+lang/fr.json,lesson.flats-4,A♭ major (4 flats),La♭ majeur (4 bémols),,
+lang/fr.json,lesson.flats-4.about,"B♭, E♭, A♭, and D♭.","Si♭, mi♭, la♭ et ré♭.",,
+lang/fr.json,lesson.flats-r,Review: key signatures with flats,Révision : armures avec des bémols,,
+lang/fr.json,lesson.flats-r.about,"F, B♭, E♭, and A♭ major, checked together.","Fa, si♭, mi♭ et la♭ majeur, contrôlés ensemble.",,
+lang/fr.json,lesson.flats-5,D♭ major (5 flats),Ré♭ majeur (5 bémols),,
+lang/fr.json,lesson.flats-5.about,"Five flats, the last one G♭.","Cinq bémols, le dernier sol♭.",,
+lang/fr.json,lesson.flats-6,G♭ major (6 flats),Sol♭ majeur (6 bémols),,
+lang/fr.json,lesson.flats-6.about,"Six flats, with C♭.","Six bémols, avec do♭.",,
+lang/fr.json,lesson.flats-7,C♭ major (7 flats),Do♭ majeur (7 bémols),,
+lang/fr.json,lesson.flats-7.about,"Every note flat, even F♭.","Toutes les notes en bémol, même fa♭.",,
+lang/fr.json,learn.sharps-1.signature,"A **key signature** is a group of sharps or flats at the start of every line, just after the clef. Each one counts for **every note with that name, in every octave**, all through the music. Only a sign in a bar changes it, and only until the bar line.
+
+This key signature has one sharp, on the line for **F**: every F is **F♯**.","L'**armure**, c'est un groupe de dièses ou de bémols au début de chaque ligne, juste après la clé. Chacun compte pour **toutes les notes de ce nom, à toutes les octaves**, tout au long de la musique. Seule une altération dans une mesure le change, et seulement jusqu'à la barre de mesure.
+
+Cette armure a un dièse, sur la ligne du **fa** : chaque fa est **fa♯**.",,
+lang/fr.json,learn.flats-1.signature,"A **key signature** is a group of sharps or flats at the start of every line, just after the clef. Each one counts for **every note with that name, in every octave**, all through the music. Only a sign in a bar changes it, and only until the bar line.
+
+This key signature has one flat, on the line for **B**: every B is **B♭**.","L'**armure**, c'est un groupe de dièses ou de bémols au début de chaque ligne, juste après la clé. Chacun compte pour **toutes les notes de ce nom, à toutes les octaves**, tout au long de la musique. Seule une altération dans une mesure le change, et seulement jusqu'à la barre de mesure.
+
+Cette armure a un bémol, sur la ligne du **si** : chaque si est **si♭**.",,
+lang/fr.json,learn.sharps-1.scale,"Why F♯? Build a major scale up from **G**: whole, whole, half, whole, whole, whole, half. From E to F is only a half step, but the pattern needs a whole step there, and then a half step up to G. So F becomes **F♯**.
+
+That's the key of **G major**, with one sharp. Violinists, guitarists, and recorder players often play in G major.","Pourquoi fa♯ ? Construis une gamme majeure en montant depuis **sol** : ton, ton, demi-ton, ton, ton, ton, demi-ton. De mi à fa, il n'y a qu'un demi-ton, mais il faut un ton à cet endroit, puis un demi-ton pour monter à sol. Le fa devient donc **fa♯**.
+
+C'est la tonalité de **sol majeur**, avec un dièse. Les violonistes, les guitaristes et les joueurs de flûte à bec jouent souvent en sol majeur.",,
+lang/fr.json,learn.sharps-1.circle,"The **circle of fifths** shows every major key. C major, with no sharps or flats, is at the top. Going clockwise, each key starts **a fifth higher** (five notes up the scale: C D E F **G**) and has **one more sharp**. G major is the first.
+
+There's no need to learn the circle by heart: it's a map to come back to.","Le **cercle des quintes** montre toutes les tonalités majeures. Do majeur, sans dièse ni bémol, est en haut. Dans le sens des aiguilles d'une montre, chaque tonalité commence **une quinte plus haut** (cinq notes plus haut dans la gamme : do ré mi fa **sol**) et a **un dièse de plus**. Sol majeur est la première.
+
+Pas besoin d'apprendre le cercle par cœur : c'est une carte à laquelle revenir.",,
+lang/fr.json,learn.sharps-2.scale,"**D major** has two sharps: **F♯** and **C♯**. The new one, C♯, is the 7th note of the scale, a half step below D, as the pattern needs.
+
+Sharps always come in the same order: F♯ first, then C♯. Violinists and fiddlers play in D major a lot.","**Ré majeur** a deux dièses : **fa♯** et **do♯**. Le nouveau, do♯, est la 7e note de la gamme, un demi-ton sous ré, comme le veut la suite.
+
+Les dièses viennent toujours dans le même ordre : fa♯ d'abord, puis do♯. Les violonistes jouent beaucoup en ré majeur.",,
+lang/fr.json,learn.sharps-2.circle,"D is a fifth above G on the circle: one more sharp.
+
+A **shortcut** for a key signature with sharps: the key is **a half step above the last sharp**. Here the last sharp is C♯, and a half step above it is D.","Ré est une quinte au-dessus de sol sur le cercle : un dièse de plus.
+
+Un **raccourci** pour une armure avec des dièses : la tonalité est **un demi-ton au-dessus du dernier dièse**. Ici, le dernier dièse est do♯, et un demi-ton au-dessus, c'est ré.",,
+lang/fr.json,learn.sharps-3.scale,"**A major** has three sharps: F♯, C♯, and **G♯**. The new one, G♯, is again the 7th note, a half step below A.
+
+String players and guitarists, and country and bluegrass music, often use A major.","**La majeur** a trois dièses : fa♯, do♯ et **sol♯**. Le nouveau, sol♯, est encore la 7e note, un demi-ton sous la.
+
+Les instruments à cordes, la guitare, la musique country et le bluegrass utilisent souvent la majeur.",,
+lang/fr.json,learn.sharps-3.circle,"A is a fifth above D. The last sharp is G♯, and a half step above it is A.
+
+Sharps always join in the order **F C G D A E B**. Some people remember it as ""Father Charles Goes Down And Ends Battle"".","La est une quinte au-dessus de ré. Le dernier dièse est sol♯, et un demi-ton au-dessus, c'est la.
+
+Les dièses arrivent toujours dans l'ordre **fa do sol ré la mi si**.",,
+lang/fr.json,learn.sharps-4.scale,"**E major** has four sharps: F♯, C♯, G♯, and **D♯**. Guitar and bass guitar music, and rock and blues, use E major a lot: the guitar's lowest string is E.","**Mi majeur** a quatre dièses : fa♯, do♯, sol♯ et **ré♯**. La musique pour guitare et guitare basse, le rock et le blues utilisent beaucoup mi majeur : la corde la plus grave de la guitare est un mi.",,
+lang/fr.json,learn.sharps-4.circle,"E is a fifth above A. The last sharp is D♯, and a half step above it is E.
+
+Next, the review checks the first four sharp keys together. The keys with five, six, and seven sharps come after it, if you want them.","Mi est une quinte au-dessus de la. Le dernier dièse est ré♯, et un demi-ton au-dessus, c'est mi.
+
+Ensuite, la révision contrôle ensemble les quatre premières tonalités avec des dièses. Celles à cinq, six et sept dièses viennent après, si tu veux.",,
+lang/fr.json,learn.sharps-5.scale,"**B major** has five sharps: F♯, C♯, G♯, D♯, and **A♯**. It's less common, but guitarists and pianists meet it.","**Si majeur** a cinq dièses : fa♯, do♯, sol♯, ré♯ et **la♯**. Elle est moins courante, mais les guitaristes et les pianistes la rencontrent.",,
+lang/fr.json,learn.sharps-5.circle,"B is a fifth above E. It shares its place on the circle with **C♭ major**, which has seven flats: the same keys on the piano, written another way. Music uses B major far more often.","Si est une quinte au-dessus de mi. Elle partage sa place sur le cercle avec **do♭ majeur**, qui a sept bémols : les mêmes touches au piano, écrites autrement. La musique utilise bien plus souvent si majeur.",,
+lang/fr.json,learn.sharps-6.scale,"**F♯ major** has six sharps: F♯, C♯, G♯, D♯, A♯, and **E♯**. E♯ is a white key: a half step above E, which is the key for F. It's written E♯ so that each letter comes once in the scale.","**Fa♯ majeur** a six dièses : fa♯, do♯, sol♯, ré♯, la♯ et **mi♯**. Mi♯ est une touche blanche : un demi-ton au-dessus de mi, c'est la touche du fa. On l'écrit mi♯ pour que chaque nom de note vienne une fois dans la gamme.",,
+lang/fr.json,learn.sharps-6.circle,"F♯ major is at the bottom of the circle, with **G♭ major** (six flats): the same keys on the piano, and the same music written two ways. Pianists meet both: most of their notes are black keys.","Fa♯ majeur est en bas du cercle, avec **sol♭ majeur** (six bémols) : les mêmes touches au piano, et la même musique écrite de deux façons. Les pianistes rencontrent les deux : la plupart de leurs notes sont des touches noires.",,
+lang/fr.json,learn.sharps-7.scale,"**C♯ major** has all seven sharps: every note is sharp, even **B♯**, played on the key for C. It's C major's scale, a half step higher.","**Do♯ majeur** a les sept dièses : toutes les notes sont en dièse, même **si♯**, joué sur la touche du do. C'est la gamme de do majeur, un demi-ton plus haut.",,
+lang/fr.json,learn.sharps-7.circle,"C♯ major shares its place with **D♭ major** (five flats): the same keys on the piano. Five flats are easier to read than seven sharps, so most music uses D♭ major instead.
+
+That's every key with sharps.","Do♯ majeur partage sa place avec **ré♭ majeur** (cinq bémols) : les mêmes touches au piano. Cinq bémols se lisent plus facilement que sept dièses, alors la plupart des musiques utilisent plutôt ré♭ majeur.
+
+Tu as vu toutes les tonalités avec des dièses.",,
+lang/fr.json,learn.flats-1.scale,"Why B♭? Build a major scale up from **F**: whole, whole, half, whole, whole, whole, half. From A to B is a whole step, but the pattern needs a half step there, and then a whole step up to C. So B becomes **B♭**.
+
+That's the key of **F major**, with one flat. Recorder players and bands often play in F major.","Pourquoi si♭ ? Construis une gamme majeure en montant depuis **fa** : ton, ton, demi-ton, ton, ton, ton, demi-ton. De la à si, il y a un ton, mais il faut un demi-ton à cet endroit, puis un ton pour monter à do. Le si devient donc **si♭**.
+
+C'est la tonalité de **fa majeur**, avec un bémol. Les joueurs de flûte à bec et les orchestres d'harmonie jouent souvent en fa majeur.",,
+lang/fr.json,learn.flats-1.circle,"The **circle of fifths** shows every major key. C major, with no sharps or flats, is at the top. Going counter-clockwise, each key starts **a fifth lower** (five notes down the scale: C B A G **F**) and has **one more flat**. F major is the first.
+
+There's no need to learn the circle by heart: it's a map to come back to.","Le **cercle des quintes** montre toutes les tonalités majeures. Do majeur, sans dièse ni bémol, est en haut. Dans le sens inverse des aiguilles d'une montre, chaque tonalité commence **une quinte plus bas** (cinq notes plus bas dans la gamme : do si la sol **fa**) et a **un bémol de plus**. Fa majeur est la première.
+
+Pas besoin d'apprendre le cercle par cœur : c'est une carte à laquelle revenir.",,
+lang/fr.json,learn.flats-2.scale,"**B♭ major** has two flats: B♭ and **E♭**. The new one, E♭, is the 4th note of the scale, as the pattern needs.
+
+Band music is often in B♭: trumpets, clarinets, and tenor saxophones are instruments **in B♭**. When they read C, the note that sounds is B♭, so they read other notes than a piano does for the same tune. Reading the notes is the same for everyone, and that's what Flame Music teaches.","**Si♭ majeur** a deux bémols : si♭ et **mi♭**. Le nouveau, mi♭, est la 4e note de la gamme, comme le veut la suite.
+
+La musique d'harmonie est souvent en si♭ : la trompette, la clarinette et le saxophone ténor sont des instruments **en si♭**. Quand ils lisent do, c'est un si♭ qu'on entend : pour le même air, ils lisent donc d'autres notes que le piano. Lire les notes, c'est pareil pour tout le monde, et c'est ce qu'apprend Musique Flame.",,
+lang/fr.json,learn.flats-2.circle,"B♭ is a fifth below F on the circle: one more flat.
+
+A **shortcut** for a key signature with flats: the key is the **next-to-last flat**. Here the flats are B♭ and E♭, and the key is B♭ major. One flat has no next-to-last: remember that one as F major.","Si♭ est une quinte sous fa sur le cercle : un bémol de plus.
+
+Un **raccourci** pour une armure avec des bémols : la tonalité est l'**avant-dernier bémol**. Ici, les bémols sont si♭ et mi♭, et la tonalité est si♭ majeur. Un seul bémol n'a pas d'avant-dernier : retiens-le comme fa majeur.",,
+lang/fr.json,learn.flats-3.scale,"**E♭ major** has three flats: B♭, E♭, and **A♭**. Bands and jazz use it a lot, and the alto saxophone is an instrument in E♭.","**Mi♭ majeur** a trois bémols : si♭, mi♭ et **la♭**. Les orchestres d'harmonie et le jazz l'utilisent beaucoup, et le saxophone alto est un instrument en mi♭.",,
+lang/fr.json,learn.flats-3.circle,"E♭ is a fifth below B♭. The next-to-last flat is E♭.
+
+Flats always join in the order **B E A D G C F**: the order of the sharps, backwards.","Mi♭ est une quinte sous si♭. L'avant-dernier bémol est mi♭.
+
+Les bémols arrivent toujours dans l'ordre **si mi la ré sol do fa** : l'ordre des dièses, à l'envers.",,
+lang/fr.json,learn.flats-4.scale,"**A♭ major** has four flats: B♭, E♭, A♭, and **D♭**. Gospel music, choirs, and pianists often use it.","**La♭ majeur** a quatre bémols : si♭, mi♭, la♭ et **ré♭**. Le gospel, les chorales et les pianistes l'utilisent souvent.",,
+lang/fr.json,learn.flats-4.circle,"A♭ is a fifth below E♭. The next-to-last flat is A♭.
+
+Next, the review checks the first four flat keys together. The keys with five, six, and seven flats come after it, if you want them.","La♭ est une quinte sous mi♭. L'avant-dernier bémol est la♭.
+
+Ensuite, la révision contrôle ensemble les quatre premières tonalités avec des bémols. Celles à cinq, six et sept bémols viennent après, si tu veux.",,
+lang/fr.json,learn.flats-5.scale,"**D♭ major** has five flats: B♭, E♭, A♭, D♭, and **G♭**. Pianists, and gospel and jazz music, use it: it sits well under the hands.","**Ré♭ majeur** a cinq bémols : si♭, mi♭, la♭, ré♭ et **sol♭**. Les pianistes, le gospel et le jazz l'utilisent : elle tombe bien sous les mains.",,
+lang/fr.json,learn.flats-5.circle,"D♭ is a fifth below A♭. It shares its place on the circle with **C♯ major** (seven sharps): the same keys on the piano. Music usually uses D♭, with its five flats.","Ré♭ est une quinte sous la♭. Elle partage sa place sur le cercle avec **do♯ majeur** (sept dièses) : les mêmes touches au piano. La musique utilise d'habitude ré♭, avec ses cinq bémols.",,
+lang/fr.json,learn.flats-6.scale,"**G♭ major** has six flats: B♭, E♭, A♭, D♭, G♭, and **C♭**. C♭ is a white key: a half step below C, which is the key for B. It's written C♭ so that each letter comes once in the scale.","**Sol♭ majeur** a six bémols : si♭, mi♭, la♭, ré♭, sol♭ et **do♭**. Do♭ est une touche blanche : un demi-ton sous do, c'est la touche du si. On l'écrit do♭ pour que chaque nom de note vienne une fois dans la gamme.",,
+lang/fr.json,learn.flats-6.circle,"G♭ major is at the bottom of the circle, with **F♯ major** (six sharps): the same keys on the piano, and the same music written two ways.","Sol♭ majeur est en bas du cercle, avec **fa♯ majeur** (six dièses) : les mêmes touches au piano, et la même musique écrite de deux façons.",,
+lang/fr.json,learn.flats-7.scale,"**C♭ major** has all seven flats: every note is flat, even **F♭**, played on the key for E. It's C major's scale, a half step lower.","**Do♭ majeur** a les sept bémols : toutes les notes sont en bémol, même **fa♭**, joué sur la touche du mi. C'est la gamme de do majeur, un demi-ton plus bas.",,
+lang/fr.json,learn.flats-7.circle,"C♭ major shares its place with **B major** (five sharps). Five sharps are easier to read than seven flats, so music hardly ever uses C♭ major.
+
+That's every key with flats.","Do♭ majeur partage sa place avec **si majeur** (cinq dièses). Cinq dièses se lisent plus facilement que sept bémols, alors la musique n'utilise presque jamais do♭ majeur.
+
+Tu as vu toutes les tonalités avec des bémols.",,
+lang/fr.json,menu.time_heading,Time signatures,Indications de mesure,,
+lang/fr.json,lesson.time-1,2/4 time,La mesure à 2/4,,
+lang/fr.json,lesson.time-1.about,"Two beats to a bar, as in marches.","Deux temps par mesure, comme dans les marches.",,
+lang/fr.json,lesson.time-2,Common time and cut time,Le C et le C barré,,
+lang/fr.json,lesson.time-2.about,"C means 4/4, and in cut time (¢ or 2/2) the half note gets the beat.","C veut dire 4/4, et avec le C barré (¢ ou 2/2), la blanche vaut un temps.",,
+lang/fr.json,lesson.time-3,6/8 time,La mesure à 6/8,,
+lang/fr.json,lesson.time-3.about,"Six eighth notes to a bar, counted in six, then felt in two.","Six croches par mesure, comptées en six, puis senties en deux.",,
+lang/fr.json,lesson.time-r,Review: time signatures,Révision : indications de mesure,,
+lang/fr.json,lesson.time-r.about,"2/4, cut time, 6/8, 3/4, and 4/4, checked together.","2/4, C barré, 6/8, 3/4 et 4/4, contrôlés ensemble.",,
+lang/fr.json,lesson.time-4,5/4 time,La mesure à 5/4,,
+lang/fr.json,lesson.time-4.about,"Five beats to a bar, felt as 3 + 2.","Cinq temps par mesure, sentis 3 + 2.",,
+lang/fr.json,learn.time-1.1,"In **2/4** time, each bar has **two beats**: count 1, 2. The bottom 4 still means a quarter note gets one beat, as in 4/4: only the bars are shorter.
+
+It's the time of marches and polkas: left, right, left, right.","En mesure à **2/4**, chaque mesure a **deux temps** : compte 1, 2. Le 4 du bas veut toujours dire qu'une noire vaut un temps, comme en 4/4 : seules les mesures sont plus courtes.
+
+C'est la mesure des marches et des polkas : gauche, droite, gauche, droite.",,
+lang/fr.json,learn.time-1.2,"Every note you know lasts as long as in 4/4. A half note fills a whole bar of 2/4, so a whole note, four beats, doesn't fit in a bar at all.","Chaque note que tu connais dure autant qu'en 4/4. Une blanche remplit toute une mesure à 2/4 : une ronde, quatre temps, n'y tient pas du tout.",,
+lang/fr.json,learn.time-2.1,"This **C** is a time signature too: it means **common time**, the same as **4/4**. It's the most common time signature, which is how it got its name: four quarter-note beats to a bar.","Ce **C** est aussi une indication de mesure : il veut dire **4/4**. En anglais, on l'appelle « common time », la mesure courante : c'est la plus fréquente, avec quatre noires par mesure.",,
+lang/fr.json,learn.time-2.2,"With a line through it, **¢** is **cut time**, the same as **2/2**: two beats to a bar, and the **half note gets the beat**. A whole note lasts 2 beats, and a quarter note half a beat: count 1 + 2 +.
+
+The notes look just as they do in 4/4: only the beat is different. The metronome clicks on the half notes.","Barré d'un trait, le **C barré** (¢) veut dire la même chose que **2/2** : deux temps par mesure, et **la blanche vaut un temps**. Une ronde dure 2 temps, et une noire un demi-temps : compte 1 + 2 +.
+
+Les notes s'écrivent comme en 4/4 : seul le temps change. Le métronome bat les blanches.",,
+lang/fr.json,learn.time-2.3,"**2/2** is cut time written with numbers: the top 2 is two beats to a bar, and the bottom 2 means a half note gets one beat.
+
+Cut time is for music that moves fast: marches, show tunes, and many hymns. Feeling two beats instead of four keeps it light, and easier to read at speed.","**2/2**, c'est le C barré écrit en chiffres : le 2 du haut, deux temps par mesure, et le 2 du bas, la blanche vaut un temps.
+
+On l'utilise pour la musique rapide : les marches, les comédies musicales et beaucoup de cantiques. Sentir deux temps au lieu de quatre la rend plus légère, et plus facile à lire vite.",,
+lang/fr.json,learn.time-3.1,"In **6/8** time, the bottom 8 means an **eighth note gets one count**, and there are six to a bar: count 1 2 3 4 5 6. The eighth notes are beamed in threes, 1 2 3 and 4 5 6, and counts 1 and 4 are the strongest.","En mesure à **6/8**, le 8 du bas veut dire que **la croche vaut un compte**, et il y en a six par mesure : compte 1 2 3 4 5 6. Les croches sont reliées par trois, 1 2 3 et 4 5 6, et les comptes 1 et 4 sont les plus forts.",,
+lang/fr.json,learn.time-3.2,"So in 6/8, a quarter note lasts **2 counts**, a dotted quarter note **3**, and a dotted half note fills the bar: **6**. A quarter note and an eighth note together, 1 2 3, give 6/8 its swing: long, short.","En 6/8, une noire dure donc **2 comptes**, une noire pointée **3**, et une blanche pointée remplit la mesure : **6**. Une noire et une croche ensemble, 1 2 3, donnent au 6/8 son balancement : long, court.",,
+lang/fr.json,learn.time-3.3,"Played at a normal speed, 6/8 is **felt in two**: two beats to a bar, each a **dotted quarter note**, on counts 1 and 4. Now the metronome clicks just on those.
+
+Jigs, lullabies, and many songs are in 6/8. In Practise and the check, the metronome clicks in two, and the count shows all six.","Jouée à une vitesse normale, la mesure à 6/8 se **sent en deux** : deux temps par mesure, chacun une **noire pointée**, sur les comptes 1 et 4. Maintenant, le métronome ne bat que ceux-là.
+
+Les gigues, les berceuses et beaucoup de chansons sont en 6/8. Pour t'entraîner et au contrôle, le métronome bat en deux, et le compte montre les six.",,
+lang/fr.json,learn.time-4.1,"**5/4** time has **five beats** to a bar. Five is hard to feel as one group, so it's usually felt as **3 + 2**: beats 1 and 4 are a little stronger, and the metronome clicks a little higher on both.
+
+It's rare, but some well-known music uses it, like the jazz tune ""Take Five"".","La mesure à **5/4** a **cinq temps**. Cinq, c'est difficile à sentir d'un seul bloc, alors on la sent souvent en **3 + 2** : les temps 1 et 4 sont un peu plus forts, et le métronome sonne un peu plus aigu sur les deux.
+
+Elle est rare, mais certaines musiques connues l'utilisent, comme le morceau de jazz « Take Five ».",,
+lang/fr.json,learn.time-4.2,"A long note stays inside its group: here, the first bar's half note comes on beat 4, at the start of the 2, not across beats 3 and 4. Count 1 2 3, 4 5, and the bar falls into place.","Une note longue reste dans son groupe : ici, la blanche de la première mesure tombe sur le temps 4, au début du 2, pas à cheval sur les temps 3 et 4. Compte 1 2 3, 4 5, et la mesure se met en place.",,
+lang/fr.json,q.bar_in,"In {meter} time, how many beats does this bar add up to?","En {meter}, combien de temps dure cette mesure au total ?",,
+lang/fr.json,q.value_note_counts,"In 6/8, how many counts (eighth notes) does the note marked ▼ last?","En 6/8, combien de comptes (de croches) dure la note marquée ▼ ?",,
+lang/fr.json,q.value_rest_counts,"In 6/8, how many counts (eighth notes) does the rest marked ▼ last?","En 6/8, combien de comptes (de croches) dure le silence marqué ▼ ?",,
+lang/fr.json,q.meter,Which time signature fits this bar?,Quelle indication de mesure convient à cette mesure ?,,
+lang/fr.json,q.symbol,Which time signature means the same as this one?,Quelle indication de mesure veut dire la même chose que celle-ci ?,,
+lang/fr.json,hint.bar_cut,"In cut time, a half note is 1 beat, a whole note 2, and a quarter note ½. Rests count too.","En C barré, une blanche vaut 1 temps, une ronde 2, et une noire ½. Les silences comptent aussi.",,
+lang/fr.json,hint.value_counts,"In 6/8, an eighth note is 1 count, a quarter note 2, a dotted quarter note 3, and a dotted half note 6.","En 6/8, une croche vaut 1 compte, une noire 2, une noire pointée 3, et une blanche pointée 6.",,
+lang/fr.json,hint.meter,Add up the beats in the bar: a quarter note is 1. A time signature's top number is how many beats a bar has.,"Additionne les temps de la mesure : une noire vaut 1. Le chiffre du haut d'une indication de mesure, c'est le nombre de temps par mesure.",,
+lang/fr.json,hint.symbol,"C is common time, the same as 4/4. With a line through it, it's cut time: 2/2.","C veut dire 4/4. Barré d'un trait, c'est le C barré : 2/2.",,
+lang/fr.json,music.time_signature,A time signature on a one-line staff,Une indication de mesure sur une portée d'une ligne,,
+lang/fr.json,_names [Flame Music],Flame Music,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Flame],Flame,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

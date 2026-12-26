@@ -65,6 +65,8 @@ CONTRAST = """() => {
   // What's behind the words: every colour of a gradient (the worst counts), or the burnt part's darkest and lightest browns
   function back(el) {
     for (; el; el = el.parentElement) {
+      // (where you are, "Check · 1 of 6", is in #dark, but up on the parchment when something's played)
+      if (el.id === "where" && el.closest("[data-view=bottom]")) { el = document.getElementById("paper"); }
       if (el.id === "dark") return [[59, 32, 21], [36, 18, 11]];
       var s = getComputedStyle(el), g = s.backgroundImage.indexOf("gradient") >= 0 && s.backgroundImage.match(/rgba?\\([^)]*\\)/g);
       if (g) return g.map(rgb);
@@ -111,6 +113,14 @@ def check_themes(page, base, shots):
         frame.wait_for_function(ITEM_READY)
         bad += frame.evaluate(CONTRAST)
         shot(page, shots, "check-%s" % theme)
+        # Questions come in any order: go on until both layouts (answer buttons, and something played) were looked at
+        game, seen = Play(page, frame, "theme"), set()
+        while len(seen) < 2 and frame.evaluate("!document.getElementById('work').hidden"):
+            seen.add(frame.evaluate("document.getElementById('stage').getAttribute('data-view')"))
+            bad += frame.evaluate(CONTRAST)
+            kolibri_play.do_item(game)
+            frame.wait_for_function(ITEM_READY + " || !document.getElementById('done').hidden")
+        assert len(seen) == 2, seen
         frame = testing.open_game(page, server_for_theme("pitch-7"))
         frame.evaluate("document.documentElement.setAttribute('data-theme', %r)" % theme)
         frame.wait_for_selector("#learn:not([hidden])")
