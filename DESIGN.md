@@ -463,3 +463,4 @@ so this game can't teach it to someone who can't see the staff.
 
 - Flame Music: see `LICENSE` and `edugame.json`.
 - abcjs: MIT, © Paul Rosen and Gregory Dyke (`vendor/abcjs/LICENSE.txt`).
+- The pictures: see `CREDITS.md` (`docs/PICTURES.md` says how they're made).

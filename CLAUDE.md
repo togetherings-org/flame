@@ -22,7 +22,12 @@
   with none) is numbered from 1 with its own "x of y done" (`"numbers": "heading"` in `pages.menu`); a review has
   `"review": true` (the whole row, a ★, not counted), and a lesson to take or leave after it `"optional": true`.
 - A new lesson needs: its data in `js/lessons.js`, its package in `edugame.json` (with `config.menu.group`, its
-  unit's card, and `heading`, its section), its board name in `scoring.boards.names`, and its words in every `lang/*.json`.
+  unit's card, and `heading`, its section), its board name in `scoring.boards.names`, its picture (docs/PICTURES.md),
+  and its words in every `lang/*.json`.
+- **Pictures** (the icon, the wide logos, and a wide one for each lesson and unit): `docs/PICTURES.md`.
+  `python tools/pictures.py` draws them all; never edit them by hand. **A new lesson needs a line in `lessons()` there**
+  (its picture may be waiting in `planned()`), and GitHub's checks fail without it. The owner approved how they look: ask
+  before changing a template, and show a new lesson's picture first. The F is a bass clef, so it never goes with a treble clef.
 - The browser test answers questions from `#music`'s `data-answer` (a button) or `data-play` (keys to play): keep
   them when changing questions.
 - Focus moves only just after the learner tapped or pressed a key (`focus()` in game.js,
